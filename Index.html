@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD SMART PHYSICS | Janith Dulajith - A/L Physics</title>
+    
+    <!-- Google Fonts (Sinhala & English Modern Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;800&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS Files -->
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dark-theme">
+
+    <!-- ==========================================
+         1. PRELOADER (3-4 Seconds JD Logo Loader)
+    =========================================== -->
+    <div id="jd-preloader">
+        <div class="loader-wrapper">
+            <div class="neon-ring-red"></div>
+            <div class="neon-ring-green"></div>
+            <div class="loader-logo-box">
+                <!-- JD Logo මෙතනට load වේ -->
+                <img src="assets/images/jd-logo.jpeg" alt="JD Smart Physics Logo" class="loader-logo">
+            </div>
+        </div>
+        <p class="loader-brand-text">JD SMART PHYSICS</p>
+        <div class="loader-progress-bar">
+            <div class="loader-progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- Background Ambient Glow Orbs (Glassmorphism effect එක කැපී පෙනීමට) -->
+    <div class="ambient-glow glow-red"></div>
+    <div class="ambient-glow glow-green"></div>
+
+    <!-- ==========================================
+         2. NAVIGATION BAR
+    =========================================== -->
+    <header class="glass-navbar">
+        <div class="nav-container">
+            <!-- Brand Logo & Name -->
+            <a href="#home" class="brand-box">
+                <img src="assets/images/jd-logo.jpeg" alt="JD Logo" class="nav-logo">
+                <div class="brand-title">
+                    <span class="jd-text">JD SMART</span>
+                    <span class="physics-text">PHYSICS</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-si="මුල් පිටුව" data-en="Home">මුල් පිටුව</a>
+                <a href="#about" class="nav-link" data-si="ගුරුවරයා ගැන" data-en="About Sir">ගුරුවරයා ගැන</a>
+                <a href="#institutes" class="nav-link" data-si="ආයතන සහ සිතියම්" data-en="Institutes & Maps">ආයතන සහ සිතියම්</a>
+                <a href="#schedule" class="nav-link" data-si="කාලසටහන සහ ගාස්තු" data-en="Time Table & Fees">කාලසටහන සහ ගාස්තු</a>
+                <a href="#contact" class="nav-link" data-si="සම්බන්ධ වන්න" data-en="Contact">සම්බන්ධ වන්න</a>
+            </nav>
+
+            <!-- Action Controls (Language Switcher & Phase 2 Auth Buttons) -->
+            <div class="nav-actions">
+                <!-- Language Toggle Button -->
+                <button id="langToggleBtn" class="glass-btn lang-btn" title="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span id="currentLangLabel">EN</span>
+                </button>
+
+                <!-- Phase 2 Ready: Login & Register Buttons -->
+                <div class="auth-buttons">
+                    <a href="login.html" class="glass-btn btn-login" data-si="පිවිසෙන්න" data-en="Login">පිවිසෙන්න</a>
+                    <a href="login.html?mode=register" class="glass-btn btn-register" data-si="ලියාපදිංචි වන්න" data-en="Register">ලියාපදිංචි වන්න</a>
+                </div>
+
+                <!-- Mobile Hamburger Menu Icon -->
+                <button class="mobile-menu-toggle" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         3. HERO SECTION
+    =========================================== -->
+    <section id="home" class="hero-section">
+        <div class="container hero-grid">
+            <!-- Hero Left Content -->
+            <div class="hero-content">
+                <div class="neon-badge">
+                    <span class="pulse-dot"></span>
+                    <span data-si="උසස් පෙළ භෞතික විද්‍යාව | සිංහල මාධ්‍යය" data-en="G.C.E. A/L PHYSICS | SINHALA MEDIUM">උසස් පෙළ භෞතික විද්‍යාව | සිංහල මාධ්‍යය</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span data-si="භෞතික විද්‍යාවේ" data-en="Master the Art of">භෞතික විද්‍යාවේ</span> <br>
+                    <span class="gradient-text">SMART</span> 
+                    <span data-si="විප්ලවය" data-en="Physics">විප්ලවය</span>
+                </h1>
+
+                <p class="hero-subtitle" data-si="වසර 12ක අඛණ්ඩ ඉගැන්වීමේ පළපුරුද්ද සමඟින්, සංකීර්ණ භෞතික විද්‍යා සංකල්ප ඉතා සරලව, තර්කානුකූලව සහ ප්‍රායෝගිකව අවබෝධ කරගෙන ඔබේ A සිහිනය යථාර්ථයක් කරගන්න." data-en="With 12 years of proven teaching excellence, master complex Physics concepts logically and practically to turn your 'A' grade dream into reality.">
+                    වසර 12ක අඛණ්ඩ ඉගැන්වීමේ පළපුරුද්ද සමඟින්, සංකීර්ණ භෞතික විද්‍යා සංකල්ප ඉතා සරලව, තර්කානුකූලව සහ ප්‍රායෝගිකව අවබෝධ කරගෙන ඔබේ A සිහිනය යථාර්ථයක් කරගන්න.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#schedule" class="neon-btn primary-green">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span data-si="පන්ති කාලසටහන බලන්න" data-en="View Class Schedule">පන්ති කාලසටහන බලන්න</span>
+                    </a>
+                    <a href="#contact" class="neon-btn outline-red">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span data-si="WhatsApp සම්බන්ධ වන්න" data-en="Connect via WhatsApp">WhatsApp සම්බන්ධ වන්න</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Glass Bar -->
+                <div class="glass-card hero-stats">
+                    <div class="stat-item">
+                        <h3 class="neon-green-text">12+</h3>
+                        <p data-si="වසරක පළපුරුද්ද" data-en="Years Experience">වසරක පළපුරුද්ද</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="neon-red-text">B.Sc.</h3>
+                        <p data-si="ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාලය" data-en="USJ Graduate">ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාලය</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="neon-green-text">100%</h3>
+                        <p data-si="විෂය නිර්දේශ ආවරණය" data-en="Syllabus Coverage">විෂය නිර්දේශ ආවරණය</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right Content (Teacher Photo with Glass Frame) -->
+            <div class="hero-image-wrapper">
+                <div class="glass-photo-frame">
+                    <div class="frame-glow-border"></div>
+                    <!-- ජනිත් දුලජිත් සර්ගේ ඡායාරූපය -->
+                    <img src="assets/images/teacher-profile.jpeg" alt="Janith Dulajith - A/L Physics" class="teacher-hero-img">
+                    
+                    <!-- Floating Glass Name Tag -->
+                    <div class="glass-name-badge">
+                        <h4>Janith Dulajith</h4>
+                        <span>B.Sc. (USJ) | A/L Physics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. ABOUT TEACHER SECTION (Bio & Qualifications)
+    =========================================== -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-si="ඔබේ දේශකවරයා" data-en="YOUR LECTURER">ඔබේ දේශකවරයා</span>
+                <h2 class="section-title" data-si="ජනිත් දුලජිත් (Janith Dulajith)" data-en="Janith Dulajith">ජනිත් දුලජිත් (Janith Dulajith)</h2>
+            </div>
+
+            <div class="glass-card about-grid">
+                <div class="about-bio">
+                    <h3 data-si="කටපාඩම් කිරීම වෙනුවට තර්කානුකූලව භෞතික විද්‍යාව ඉගෙන ගනිමු" data-en="Learn Physics Logically Instead of Memorizing">
+                        කටපාඩම් කිරීම වෙනුවට තර්කානුකූලව භෞතික විද්‍යාව ඉගෙන ගනිමු
+                    </h3>
+                    <p data-si="ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාලයේ (University of Sri Jayewardenepura) විද්‍යාවේදී (B.Sc.) උපාධිධාරියෙකු වන ජනිත් දුලජිත් සර්, වසර 12කට අධික කාලයක් පුරා උසස් පෙළ භෞතික විද්‍යා ක්ෂේත්‍රයේ විශිෂ්ට ප්‍රතිඵල බිහිකළ ප්‍රවීණ දේශකවරයෙකි." data-en="A Bachelor of Science (B.Sc.) graduate from the University of Sri Jayewardenepura, Janith Dulajith is a renowned A/L Physics lecturer with over 12 years of experience producing island-best results.">
+                        ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාලයේ (University of Sri Jayewardenepura) විද්‍යාවේදී (B.Sc.) උපාධිධාරියෙකු වන ජනිත් දුලජිත් සර්, වසර 12කට අධික කාලයක් පුරා උසස් පෙළ භෞතික විද්‍යා ක්ෂේත්‍රයේ විශිෂ්ට ප්‍රතිඵල බිහිකළ ප්‍රවීණ දේශකවරයෙකි.
+                    </p>
+                    <p data-si="ඕනෑම මට්ටමක සිටින සිසුවෙකුට භෞතික විද්‍යාවේ මූලික සිද්ධාන්ත (Theory) ඉතා සරලව ග්‍රහණය කර ගැනීමට හැකි වන පරිදි සැකසූ විශේෂ 'Smart Teaching' ක්‍රමවේදය, කෙටි ක්‍රම (Short Methods) සහ විභාග ඉලක්කගත ප්‍රශ්න පත්‍ර සාකච්ඡාව (Paper Class) ඔහුගේ ඉගැන්වීමේ සුවිශේෂීත්වයයි." data-en="His signature 'Smart Teaching' methodology breaks down complex theories into simple, understandable concepts, paired with time-saving short methods and exam-targeted paper discussions.">
+                        ඕනෑම මට්ටමක සිටින සිසුවෙකුට භෞතික විද්‍යාවේ මූලික සිද්ධාන්ත (Theory) ඉතා සරලව ග්‍රහණය කර ගැනීමට හැකි වන පරිදි සැකසූ විශේෂ 'Smart Teaching' ක්‍රමවේදය, කෙටි ක්‍රම (Short Methods) සහ විභාග ඉලක්කගත ප්‍රශ්න පත්‍ර සාකච්ඡාව (Paper Class) ඔහුගේ ඉගැන්වීමේ සුවිශේෂීත්වයයි.
+                    </p>
+
+                    <div class="feature-highlights">
+                        <div class="f-box">
+                            <i class="fa-solid fa-graduation-cap neon-green-text"></i>
+                            <span data-si="B.Sc. උපාධිධාරී (ජ'පුර)" data-en="B.Sc. Graduate (USJ)">B.Sc. උපාධිධාරී (ජ'පුර)</span>
+                        </div>
+                        <div class="f-box">
+                            <i class="fa-solid fa-bolt neon-red-text"></i>
+                            <span data-si="Smart කෙටි ක්‍රම (Short Tricks)" data-en="Smart Short Methods">Smart කෙටි ක්‍රම (Short Tricks)</span>
+                        </div>
+                        <div class="f-box">
+                            <i class="fa-solid fa-laptop-code neon-green-text"></i>
+                            <span data-si="Physical & Online පන්ති" data-en="Physical & Online Classes">Physical & Online පන්ති</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. INSTITUTES & GOOGLE MAPS SECTION
+    =========================================== -->
+    <section id="institutes" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-si="පන්ති පැවැත්වෙන ආයතන" data-en="CLASS LOCATIONS">පන්ති පැවැත්වෙන ආයතන</span>
+                <h2 class="section-title" data-si="Physical සහ Online පන්ති මධ්‍යස්ථාන" data-en="Physical & Online Class Centers">Physical සහ Online පන්ති මධ්‍යස්ථාන</h2>
+            </div>
+
+            <div class="institutes-grid">
+                
+                <!-- Institute 1: SAKYA - GAMPAHA -->
+                <div class="glass-card institute-card">
+                    <div class="inst-header">
+                        <div class="inst-logo-placeholder">
+                            <!-- Sakya ආයතනයේ Logo එක මෙතනට දාන්න -->
+                            <img src="assets/images/sakya-logo.png" alt="Sakya Gampaha Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="logo-fallback" style="display:none;">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>SAKYA LOGO</span>
+                            </div>
+                        </div>
+                        <div class="inst-info">
+                            <h3>SAKYA ACADEMY</h3>
+                            <p class="city-badge neon-red-bg"><i class="fa-solid fa-location-dot"></i> ගම්පහ (Gampaha)</p>
+                        </div>
+                    </div>
+                    
+                    <p class="inst-desc" data-si="ගම්පහ නගරයේ ප්‍රධානතම අධ්‍යාපන ආයතනය වන සක්‍යා ආයතනයේදී සියලුම සිද්ධාන්ත සහ පුනරීක්ෂණ පන්ති පැවැත්වේ." data-en="All Theory and Revision classes are conducted at Sakya Academy, Gampaha.">
+                        ගම්පහ නගරයේ ප්‍රධානතම අධ්‍යාපන ආයතනය වන සක්‍යා ආයතනයේදී සියලුම සිද්ධාන්ත සහ පුනරීක්ෂණ පන්ති පැවැත්වේ.
+                    </p>
+
+                    <!-- Google Map Embed: Gampaha -->
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Sakya%20Gampaha&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="220" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <a href="https://maps.google.com/?q=Sakya+Gampaha" target="_blank" class="map-direction-btn">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                        <span data-si="Google Map හරහා මාර්ගය බලන්න" data-en="Get Directions on Google Maps">Google Map හරහා මාර්ගය බලන්න</span>
+                    </a>
+                </div>
+
+                <!-- Institute 2: SAHETHRA - DOMPE -->
+                <div class="glass-card institute-card">
+                    <div class="inst-header">
+                        <div class="inst-logo-placeholder">
+                            <!-- Sahethra ආයතනයේ Logo එක මෙතනට දාන්න -->
+                            <img src="assets/images/sahethra-logo.jpg" alt="Sahethra Dompe Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="logo-fallback" style="display:none;">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>SAHETHRA LOGO</span>
+                            </div>
+                        </div>
+                        <div class="inst-info">
+                            <h3>SAHETHRA INSTITUTE</h3>
+                            <p class="city-badge neon-green-bg"><i class="fa-solid fa-location-dot"></i> දොම්පේ (Dompe)</p>
+                        </div>
+                    </div>
+
+                    <p class="inst-desc" data-si="දොම්පේ සහ අවට ප්‍රදේශවල සිසුන් වෙනුවෙන් සහේත්‍රා අධ්‍යාපන ආයතනයේදී Physical පන්ති පැවැත්වේ." data-en="Physical classes are conducted at Sahethra Institute for students in and around Dompe.">
+                        දොම්පේ සහ අවට ප්‍රදේශවල සිසුන් වෙනුවෙන් සහේත්‍රා අධ්‍යාපන ආයතනයේදී Physical පන්ති පැවැත්වේ.
+                    </p>
+
+                    <!-- Google Map Embed: Dompe -->
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Dompe%20Sri%20Lanka&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="220" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <a href="https://maps.google.com/?q=Dompe+Sri+Lanka" target="_blank" class="map-direction-btn">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                        <span data-si="Google Map හරහා මාර්ගය බලන්න" data-en="Get Directions on Google Maps">Google Map හරහා මාර්ගය බලන්න</span>
+                    </a>
+                </div>
+
+                <!-- Online Platform Card (Zoom & YouTube) -->
+                <div class="glass-card institute-card online-card">
+                    <div class="inst-header">
+                        <div class="inst-logo-placeholder online-icon-box">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div class="inst-info">
+                            <h3>ONLINE LIVE & RECORDED</h3>
+                            <p class="city-badge neon-red-bg"><i class="fa-solid fa-video"></i> Zoom & YouTube</p>
+                        </div>
+                    </div>
+
+                    <p class="inst-desc" data-si="දිවයිනේ ඕනෑම ප්‍රදේශයක සිටින සිසුන්ට Zoom Live පන්ති හරහා සජීවීව සම්බන්ධ වීමට සහ YouTube හරහා පාඩම් නැරඹීමට පහසුකම් ඇත." data-en="Students island-wide can join live interactive sessions via Zoom and access lesson recordings via YouTube.">
+                        දිවයිනේ ඕනෑම ප්‍රදේශයක සිටින සිසුන්ට Zoom Live පන්ති හරහා සජීවීව සම්බන්ධ වීමට සහ YouTube හරහා පාඩම් නැරඹීමට පහසුකම් ඇත.
+                    </p>
+
+                    <div class="online-features-list">
+                        <div class="o-item"><i class="fa-solid fa-check neon-green-text"></i> <span data-si="සජීවී Zoom පන්ති (Live Interactive)" data-en="Live Interactive Zoom Classes">සජීවී Zoom පන්ති (Live Interactive)</span></div>
+                        <div class="o-item"><i class="fa-solid fa-check neon-green-text"></i> <span data-si="YouTube විශේෂ පාඩම් මාලා" data-en="YouTube Special Lesson Series">YouTube විශේෂ පාඩම් මාලා</span></div>
+                        <div class="o-item"><i class="fa-solid fa-check neon-green-text"></i> <span data-si="නිවසටම Tutes කුරියර් (Courier) පහසුකම්" data-en="Island-wide Tute Courier Service">නිවසටම Tutes කුරියර් (Courier) පහසුකම්</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. TIME TABLE & FEES SECTION (Ready to Fill Format)
+    =========================================== -->
+    <section id="schedule" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-si="කාලසටහන සහ ගාස්තු" data-en="SCHEDULE & FEES">කාලසටහන සහ ගාස්තු</span>
+                <h2 class="section-title" data-si="පන්ති කාලසටහන සහ පන්ති ගාස්තු" data-en="Class Time Table & Fee Structure">පන්ති කාලසටහන සහ පන්ති ගාස්තු</h2>
+            </div>
+
+            <!-- Time Table Glass Container -->
+            <div class="glass-card table-wrapper">
+                <div class="table-top-bar">
+                    <h3><i class="fa-regular fa-clock neon-green-text"></i> <span data-si="සතිපතා පන්ති කාලසටහන" data-en="Weekly Class Time Table">සතිපතා පන්ති කාලසටහන</span></h3>
+                    <span class="update-note" data-si="* පහත වගුවේ විස්තර ඔබට පසුව පහසුවෙන් යාවත්කාලීන කළ හැක" data-en="* Schedule details can be easily updated later">* පහත වගුවේ විස්තර ඔබට පසුව පහසුවෙන් යාවත්කාලීන කළ හැක</span>
+                </div>
+
+                <div class="responsive-table">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th data-si="ශ්‍රේණිය / කණ්ඩායම" data-en="Batch / Grade">ශ්‍රේණිය / කණ්ඩායම</th>
+                                <th data-si="පන්ති වර්ගය" data-en="Class Type">පන්ති වර්ගය</th>
+                                <th data-si="ආයතනය / මාධ්‍යය" data-en="Institute / Mode">ආයතනය / මාධ්‍යය</th>
+                                <th data-si="දිනය" data-en="Day">දිනය</th>
+                                <th data-si="වේලාව" data-en="Time">වේලාව</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetableBody">
+                            <!-- Row 1 Placeholder -->
+                            <tr>
+                                <td><span class="batch-tag">2026 A/L</span></td>
+                                <td data-si="Theory / Revision (පුරවන්න)" data-en="Theory / Revision (To be filled)">Theory / Revision (පුරවන්න)</td>
+                                <td>Sakya - Gampaha</td>
+                                <td class="placeholder-cell">[දිනය ඇතුළත් කරන්න]</td>
+                                <td class="placeholder-cell">[වේලාව ඇතුළත් කරන්න]</td>
+                            </tr>
+                            <!-- Row 2 Placeholder -->
+                            <tr>
+                                <td><span class="batch-tag">2027 A/L</span></td>
+                                <td data-si="Theory (පුරවන්න)" data-en="Theory (To be filled)">Theory (පුරවන්න)</td>
+                                <td>Sahethra - Dompe</td>
+                                <td class="placeholder-cell">[දිනය ඇතුළත් කරන්න]</td>
+                                <td class="placeholder-cell">[වේලාව ඇතුළත් කරන්න]</td>
+                            </tr>
+                            <!-- Row 3 Placeholder -->
+                            <tr>
+                                <td><span class="batch-tag">2028 A/L</span></td>
+                                <td data-si="Theory (පුරවන්න)" data-en="Theory (To be filled)">Theory (පුරවන්න)</td>
+                                <td>Online (Zoom Live)</td>
+                                <td class="placeholder-cell">[දිනය ඇතුළත් කරන්න]</td>
+                                <td class="placeholder-cell">[වේලාව ඇතුළත් කරන්න]</td>
+                            </tr>
+                            <!-- Row 4 Placeholder -->
+                            <tr>
+                                <td><span class="batch-tag">All Batches</span></td>
+                                <td data-si="Paper Class (පුරවන්න)" data-en="Paper Class (To be filled)">Paper Class (පුරවන්න)</td>
+                                <td>Physical & Online</td>
+                                <td class="placeholder-cell">[දිනය ඇතුළත් කරන්න]</td>
+                                <td class="placeholder-cell">[වේලාව ඇතුළත් කරන්න]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Class Fees Cards (Ready to Fill Format) -->
+            <div class="fees-grid">
+                <!-- Fee Card 1 -->
+                <div class="glass-card fee-card">
+                    <div class="fee-header">
+                        <h4 data-si="සිද්ධාන්ත පන්ති (Theory)" data-en="Theory Class">සිද්ධාන්ත පන්ති (Theory)</h4>
+                        <span class="fee-badge neon-green-text">Monthly</span>
+                    </div>
+                    <div class="fee-amount">
+                        <span class="currency">Rs.</span>
+                        <span class="amount">---- /=</span>
+                    </div>
+                    <ul class="fee-details">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="මුද්‍රිත නිබන්ධන (Printed Tutes)" data-en="Printed Tutes Included">මුද්‍රිත නිබන්ධන (Printed Tutes)</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="විෂය ඒකක ආවරණය" data-en="Full Unit Coverage">විෂය ඒකක ආවරණය</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="විස්තර පසුව එක් කරන්න" data-en="Add details later">විස්තර පසුව එක් කරන්න</span></li>
+                    </ul>
+                </div>
+
+                <!-- Fee Card 2 -->
+                <div class="glass-card fee-card featured-fee">
+                    <div class="fee-header">
+                        <h4 data-si="පුනරීක්ෂණ + ප්‍රශ්න පත්‍ර (Revision + Paper)" data-en="Revision + Paper Class">පුනරීක්ෂණ + ප්‍රශ්න පත්‍ර (Revision + Paper)</h4>
+                        <span class="fee-badge neon-red-text">Monthly</span>
+                    </div>
+                    <div class="fee-amount">
+                        <span class="currency">Rs.</span>
+                        <span class="amount">---- /=</span>
+                    </div>
+                    <ul class="fee-details">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="සම්පූර්ණ පුනරීක්ෂණ නිබන්ධන" data-en="Complete Revision Tutes">සම්පූර්ණ පුනරීක්ෂණ නිබන්ධන</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="ඉලක්කගත ප්‍රශ්න පත්‍ර (Model Papers)" data-en="Targeted Model Papers">ඉලක්කගත ප්‍රශ්න පත්‍ර (Model Papers)</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="විස්තර පසුව එක් කරන්න" data-en="Add details later">විස්තර පසුව එක් කරන්න</span></li>
+                    </ul>
+                </div>
+
+                <!-- Fee Card 3 -->
+                <div class="glass-card fee-card">
+                    <div class="fee-header">
+                        <h4 data-si="ප්‍රශ්න පත්‍ර පන්තිය (Paper Class Only)" data-en="Paper Class Only">ප්‍රශ්න පත්‍ර පන්තිය (Paper Class Only)</h4>
+                        <span class="fee-badge neon-green-text">Monthly</span>
+                    </div>
+                    <div class="fee-amount">
+                        <span class="currency">Rs.</span>
+                        <span class="amount">---- /=</span>
+                    </div>
+                    <ul class="fee-details">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="MCQ, Structured & Essay සාකච්ඡාව" data-en="MCQ, Structured & Essay Discussion">MCQ, Structured & Essay සාකච්ඡාව</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="කාල කළමනාකරණ පුහුණුව" data-en="Time Management Training">කාල කළමනාකරණ පුහුණුව</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-si="විස්තර පසුව එක් කරන්න" data-en="Add details later">විස්තර පසුව එක් කරන්න</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. CONTACT & SOCIAL MEDIA SECTION
+    =========================================== -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="glass-card contact-container">
+                <div class="contact-info-side">
+                    <span class="section-tag" data-si="සම්බන්ධ වන්න" data-en="GET IN TOUCH">සම්බන්ධ වන්න</span>
+                    <h2 data-si="පන්ති පිළිබඳ වැඩි විස්තර සඳහා අමතන්න" data-en="Contact Us for Class Inquiries">පන්ති පිළිබඳ වැඩි විස්තර සඳහා අමතන්න</h2>
+                    <p data-si="පන්ති වේලාවන්, Online ලියාපදිංචි වීම් සහ අනෙකුත් ඕනෑම ගැටළුවක් සඳහා පහත මාධ්‍යයන් ඔස්සේ අප හා සම්බන්ධ වන්න." data-en="Reach out to us via WhatsApp, Hotline, or our official social media channels for registration and inquiries.">
+                        පන්ති වේලාවන්, Online ලියාපදිංචි වීම් සහ අනෙකුත් ඕනෑම ගැටළුවක් සඳහා පහත මාධ්‍යයන් ඔස්සේ අප හා සම්බන්ධ වන්න.
+                    </p>
+
+                    <div class="contact-methods">
+                        <!-- Phone / Hotline -->
+                        <a href="tel:+94700000000" class="contact-box">
+                            <div class="c-icon neon-red-bg"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <span class="c-label" data-si="දුරකථන අංකය (Hotline)" data-en="Hotline Number">දුරකථන අංකය (Hotline)</span>
+                                <h4 class="c-value">+94 77 508 1599</h4>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/94775081599" target="_blank" class="contact-box">
+                            <div class="c-icon neon-green-bg"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div>
+                                <span class="c-label">WhatsApp</span>
+                                <h4 class="c-value">+94 77 508 1599</h4>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Media Links Grid -->
+                <div class="social-links-side">
+                    <h3 data-si="අපගේ නිල සමාජ මාධ්‍ය ජාලා" data-en="Official Social Channels">අපගේ නිල සමාජ මාධ්‍ය ජාලා</h3>
+                    <div class="social-cards-grid">
+                        <!-- YouTube -->
+                        <a href="#" target="_blank" class="glass-social-btn yt-btn">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>YouTube Channel</span>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="#" target="_blank" class="glass-social-btn fb-btn">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>Facebook Page</span>
+                        </a>
+                        <!-- Telegram -->
+                        <a href="#" target="_blank" class="glass-social-btn tg-btn">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Telegram Group</span>
+                        </a>
+                        <!-- WhatsApp Channel -->
+                        <a href="#" target="_blank" class="glass-social-btn wa-btn">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp Channel</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. FOOTER
+    =========================================== -->
+    <footer class="glass-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="assets/images/jd-logo.jpeg" alt="JD Logo" class="footer-logo">
+                <div>
+                    <h4>JD SMART PHYSICS</h4>
+                    <p>Janith Dulajith | B.Sc. (USJ)</p>
+                </div>
+            </div>
+            <p class="copyright">
+                &copy; 2026 JD SMART PHYSICS. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Action Button -->
+    <a href="https://wa.me/94775081599" target="_blank" class="floating-whatsapp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Files -->
+    <script src="js/lang.js"></script>
+    <script src="js/schedule-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

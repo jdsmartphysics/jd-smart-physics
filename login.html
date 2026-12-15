@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal Login & Register | JD SMART PHYSICS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;800&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main Theme CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ==========================================
+           LOGIN & REGISTER PAGE SPECIFIC STYLES
+        ========================================== */
+        .auth-page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 105px 18px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 470px;
+            padding: 36px 32px;
+            border-radius: 26px;
+            background: rgba(16, 20, 31, 0.68);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65),
+                        0 0 30px rgba(255, 42, 85, 0.12),
+                        0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .auth-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 42, 85, 0.45);
+            box-shadow: 0 0 20px rgba(255, 42, 85, 0.25);
+        }
+
+        .auth-header h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .auth-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Mode Switcher Tabs (Login / Register) */
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 6px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 24px;
+        }
+
+        .auth-tab-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .auth-tab-btn.active {
+            background: linear-gradient(135deg, rgba(255, 42, 85, 0.28), rgba(0, 255, 136, 0.2));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        }
+
+        .auth-panel {
+            display: none;
+            animation: fadeSlideIn 0.35s ease;
+        }
+
+        .auth-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Inputs */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #dce2f0;
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.field-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .glass-input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .glass-input:focus {
+            border-color: var(--neon-green);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.2);
+        }
+
+        .phone-prefix {
+            position: absolute;
+            left: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            border-right: 1px solid var(--glass-border);
+            padding-right: 9px;
+        }
+
+        .glass-input.phone-field {
+            padding-left: 66px;
+        }
+
+        /* Google Sign-In Button */
+        .google-auth-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 13px 18px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #111827;
+            border: none;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .google-auth-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.22);
+        }
+
+        .google-auth-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .divider-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+        }
+
+        .divider-line::before,
+        .divider-line::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        .submit-neon-btn {
+            width: 100%;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #00e67a, #00b862);
+            color: #040806;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.32);
+            transition: var(--transition-fast);
+        }
+
+        .submit-neon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(0, 255, 136, 0.55);
+        }
+
+        .submit-neon-btn.red-btn {
+            background: linear-gradient(135deg, #ff2a55, #d91b42);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 42, 85, 0.35);
+        }
+
+        .submit-neon-btn.red-btn:hover {
+            box-shadow: 0 0 28px rgba(255, 42, 85, 0.6);
+        }
+
+        /* Register Step Indicator */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+
+        .step-pill.active {
+            color: var(--neon-green);
+        }
+
+        .step-pill.done {
+            color: #ffffff;
+        }
+
+        .step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .step-pill.active .step-num {
+            background: var(--neon-green);
+            color: #050806;
+            font-weight: 800;
+        }
+
+        .step-pill.done .step-num {
+            background: var(--neon-red);
+            color: #ffffff;
+        }
+
+        /* Connected Google Account Pill */
+        .google-connected-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            margin-bottom: 18px;
+        }
+
+        .google-avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .google-connected-info h4 {
+            font-size: 0.88rem;
+            color: #ffffff;
+        }
+
+        .google-connected-info span {
+            font-size: 0.76rem;
+            color: var(--neon-green);
+        }
+
+        /* 6-Digit OTP Input Boxes */
+        .otp-inputs-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin: 12px 0 18px;
+        }
+
+        .otp-box {
+            width: 100%;
+            height: 48px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border-highlight);
+            color: #ffffff;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .otp-box:focus {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 14px rgba(255, 42, 85, 0.35);
+        }
+
+        .status-toast {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-toast.info {
+            display: flex;
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            color: var(--neon-green);
+        }
+
+        .status-toast.error {
+            display: flex;
+            background: rgba(255, 42, 85, 0.14);
+            border: 1px solid rgba(255, 42, 85, 0.4);
+            color: #ff859d;
+        }
+
+        .phase2-note {
+            margin-top: 20px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 26px 20px;
+            }
+            .otp-box {
+                height: 42px;
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <!-- Background Ambient Glows -->
+    <div class="ambient-glow glow-red"></div>
+    <div class="ambient-glow glow-green"></div>
+
+    <!-- Top Minimal Glass Navbar -->
+    <header class="glass-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-box">
+                <img src="assets/images/jd-logo.jpeg" alt="JD Logo" class="nav-logo">
+                <div class="brand-title">
+                    <span class="jd-text">JD SMART</span>
+                    <span class="physics-text">PHYSICS</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <button id="langToggleBtn" class="glass-btn lang-btn" title="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span id="currentLangLabel">EN</span>
+                </button>
+                <a href="index.html" class="glass-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-si="මුල් පිටුවට" data-en="Back to Home">මුල් පිටුවට</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Auth Container -->
+    <main class="auth-page-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="assets/images/jd-logo.jpeg" alt="JD Smart Physics" class="auth-logo">
+                <h2 data-si="ශිෂ්‍ය ද්වාරය (Student Portal)" data-en="Student Portal">ශිෂ්‍ය ද්වාරය (Student Portal)</h2>
+                <p data-si="Notes, Past Papers සහ Video Lessons සඳහා පිවිසෙන්න" data-en="Access PDF Tutes, Past Papers & Video Lessons">
+                    Notes, Past Papers සහ Video Lessons සඳහා පිවිසෙන්න
+                </p>
+            </div>
+
+            <!-- Login / Register Tab Switcher -->
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" id="tabLogin" data-si="පිවිසෙන්න (Login)" data-en="Login">
+                    පිවිසෙන්න (Login)
+                </button>
+                <button type="button" class="auth-tab-btn" id="tabRegister" data-si="ලියාපදිංචිය (Register)" data-en="Register">
+                    ලියාපදිංචිය (Register)
+                </button>
+            </div>
+
+            <!-- ==========================================
+                 PANEL 1: LOGIN
+            =========================================== -->
+            <div class="auth-panel active" id="panelLogin">
+                <button type="button" class="google-auth-btn" id="googleLoginBtn">
+                    <!-- Google SVG Icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                        <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+                    </svg>
+                    <span data-si="Google මගින් පිවිසෙන්න" data-en="Continue with Google">Google මගින් පිවිසෙන්න</span>
+                </button>
+
+                <div class="divider-line">
+                    <span data-si="හෝ දුරකථන අංකයෙන්" data-en="OR WITH PHONE">හෝ දුරකථන අංකයෙන්</span>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label data-si="දුරකථන අංකය (Mobile Number)" data-en="Mobile Number">දුරකථන අංකය (Mobile Number)</label>
+                        <div class="input-wrapper">
+                            <span class="phone-prefix">+94</span>
+                            <input type="tel" class="glass-input phone-field" placeholder="7X XXX XXXX" maxlength="9" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-si="මුරපදය (Password)" data-en="Password">මුරපදය (Password)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock field-icon"></i>
+                            <input type="password" class="glass-input" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-neon-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span data-si="ගිණුමට පිවිසෙන්න" data-en="Sign In to Portal">ගිණුමට පිවිසෙන්න</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- ==========================================
+                 PANEL 2: REGISTER (Google Sign-In -> Phone OTP)
+            =========================================== -->
+            <div class="auth-panel" id="panelRegister">
+                <!-- 2-Step Progress Indicator -->
+                <div class="step-indicator">
+                    <div class="step-pill active" id="step1Pill">
+                        <span class="step-num">1</span>
+                        <span data-si="Google ගිණුම" data-en="Google Account">Google ගිණුම</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--text-dim);"></i>
+                    <div class="step-pill" id="step2Pill">
+                        <span class="step-num">2</span>
+                        <span data-si="දුරකථන තහවුරුව" data-en="Phone Verify">දුරකථන තහවුරුව</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Direct Google Sign-Up -->
+                <div id="registerStep1">
+                    <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;"
+                       data-si="ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ දුරකථන අංකය තහවුරු කිරීමට අවස්ථාව ලැබේ."
+                       data-en="First connect your Google account to register. You will then verify your mobile number via SMS OTP.">
+                        ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ දුරකථන අංකය තහවුරු කිරීමට අවස්ථාව ලැබේ.
+                    </p>
+
+                    <button type="button" class="google-auth-btn" id="googleRegisterBtn">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                            <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+                        </svg>
+                        <span data-si="Google සමඟ ලියාපදිංචි වන්න" data-en="Sign up with Google">Google සමඟ ලියාපදිංචි වන්න</span>
+                    </button>
+                </div>
+
+                <!-- STEP 2: Phone Number Verification (Unlocked after Google Sign-In) -->
+                <div id="registerStep2" style="display: none;">
+                    <div class="google-connected-card">
+                        <div class="google-avatar-circle" id="googleUserInitial">S</div>
+                        <div class="google-connected-info">
+                            <h4 id="googleUserName">Student Google Account</h4>
+                            <span id="googleUserEmail"><i class="fa-solid fa-circle-check"></i> Google Connected</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-si="A/L විභාග වර්ෂය (Exam Batch)" data-en="A/L Exam Batch">A/L විභාග වර්ෂය (Exam Batch)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-graduation-cap field-icon"></i>
+                            <select class="glass-input" id="studentBatchSelect" style="background-color: #121724;">
+                                <option value="2026">2026 A/L</option>
+                                <option value="2027" selected>2027 A/L</option>
+                                <option value="2028">2028 A/L</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-si="දුරකථන අංකය ඇතුළත් කරන්න (WhatsApp / Mobile)" data-en="Enter Mobile Number (WhatsApp / SMS)">දුරකථන අංකය ඇතුළත් කරන්න (WhatsApp / Mobile)</label>
+                        <div class="input-wrapper">
+                            <span class="phone-prefix">+94</span>
+                            <input type="tel" id="regPhoneInput" class="glass-input phone-field" placeholder="7X XXX XXXX" maxlength="9">
+                        </div>
+                    </div>
+
+                    <button type="button" class="submit-neon-btn red-btn" id="sendOtpBtn">
+                        <i class="fa-solid fa-comment-sms"></i>
+                        <span data-si="තහවුරු කිරීමේ කේතය (OTP) එවන්න" data-en="Send Verification Code (OTP)">තහවුරු කිරීමේ කේතය (OTP) එවන්න</span>
+                    </button>
+
+                    <!-- OTP Verification Box (Shown after Send OTP clicked) -->
+                    <div id="otpVerifyBox" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--glass-border);">
+                        <label style="font-size: 0.82rem; color: #dce2f0; display: block;"
+                               data-si="ඔබගේ දුරකථනයට ලැබුණු ඉලක්කම් 6 කේතය ඇතුළත් කරන්න:"
+                               data-en="Enter the 6-digit OTP sent to your mobile:">
+                            ඔබගේ දුරකථනයට ලැබුණු ඉලක්කම් 6 කේතය ඇතුළත් කරන්න:
+                        </label>
+
+                        <div class="otp-inputs-row">
+                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
+                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
+                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
+                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
+                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
+                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
+                        </div>
+
+                        <button type="button" class="submit-neon-btn" id="verifyOtpBtn">
+                            <i class="fa-solid fa-shield-check"></i>
+                            <span data-si="තහවුරු කර ලියාපදිංචිය අවසන් කරන්න" data-en="Verify & Complete Registration">තහවුරු කර ලියාපදිංචිය අවසන් කරන්න</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status / Feedback Message -->
+            <div class="status-toast" id="authStatusToast"></div>
+
+            <!-- Phase 2 Backend Integration Note -->
+            <div class="phase2-note" data-si="🚀 Phase 2 Student Portal: Firebase Google Auth & SMS OTP සම්බන්ධ කිරීමට සූදානම් කර ඇත."
+                 data-en="🚀 Phase 2 Student Portal: UI ready for Firebase Google Auth & Phone OTP integration.">
+                🚀 Phase 2 Student Portal: Firebase Google Auth & SMS OTP සම්බන්ධ කිරීමට සූදානම් කර ඇත.
+            </div>
+        </div>
+    </main>
+
+    <!-- Language Script -->
+    <script src="js/lang.js"></script>
+
+    <!-- Auth UI Interaction Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabLogin = document.getElementById("tabLogin");
+            const tabRegister = document.getElementById("tabRegister");
+            const panelLogin = document.getElementById("panelLogin");
+            const panelRegister = document.getElementById("panelRegister");
+            const toast = document.getElementById("authStatusToast");
+
+            // URL එකේ ?mode=register තිබේ නම් Register tab එක open කරන්න
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("mode") === "register") {
+                switchTab("register");
+            }
+
+            tabLogin.addEventListener("click", () => switchTab("login"));
+            tabRegister.addEventListener("click", () => switchTab("register"));
+
+            function switchTab(mode) {
+                hideToast();
+                if (mode === "register") {
+                    tabRegister.classList.add("active");
+                    tabLogin.classList.remove("active");
+                    panelRegister.classList.add("active");
+                    panelLogin.classList.remove("active");
+                } else {
+                    tabLogin.classList.add("active");
+                    tabRegister.classList.remove("active");
+                    panelLogin.classList.add("active");
+                    panelRegister.classList.remove("active");
+                }
+            }
+
+            function showToast(msg, type = "info") {
+                toast.textContent = msg;
+                toast.className = `status-toast ${type}`;
+            }
+
+            function hideToast() {
+                toast.className = "status-toast";
+                toast.textContent = "";
+            }
+
+            // Step 1 -> Step 2: Google Sign-Up Simulation (Phase 2 හිදී Firebase signInWithPopup යොදයි)
+            const googleRegisterBtn = document.getElementById("googleRegisterBtn");
+            googleRegisterBtn.addEventListener("click", () => {
+                hideToast();
+                document.getElementById("registerStep1").style.display = "none";
+                document.getElementById("registerStep2").style.display = "block";
+
+                document.getElementById("step1Pill").classList.remove("active");
+                document.getElementById("step1Pill").classList.add("done");
+                document.getElementById("step2Pill").classList.add("active");
+
+                showToast("Google ගිණුම සම්බන්ධ විය. දැන් ඔබගේ දුරකථන අංකය තහවුරු කරන්න.", "info");
+            });
+
+            // Send OTP Button
+            const sendOtpBtn = document.getElementById("sendOtpBtn");
+            sendOtpBtn.addEventListener("click", () => {
+                const phoneVal = document.getElementById("regPhoneInput").value.trim();
+                if (!/^\d{9}$/.test(phoneVal)) {
+                    showToast("කරුණාකර නිවැරදි ඉලක්කම් 9ක දුරකථන අංකයක් ඇතුළත් කරන්න (උදා: 712345678).", "error");
+                    return;
+                }
+                document.getElementById("otpVerifyBox").style.display = "block";
+                showToast(`+94 ${phoneVal} අංකයට OTP කේතය යවන ලදී.`, "info");
+                document.querySelector(".otp-box")?.focus();
+            });
+
+            // OTP Auto-Focus Next Box
+            const otpBoxes = document.querySelectorAll(".otp-box");
+            otpBoxes.forEach((box, idx) => {
+                box.addEventListener("input", (e) => {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, "");
+                    if (e.target.value && idx < otpBoxes.length - 1) {
+                        otpBoxes[idx + 1].focus();
+                    }
+                });
+                box.addEventListener("keydown", (e) => {
+                    if (e.key === "Backspace" && !e.target.value && idx > 0) {
+                        otpBoxes[idx - 1].focus();
+                    }
+                });
+            });
+
+            // Verify OTP & Complete Registration
+            document.getElementById("verifyOtpBtn").addEventListener("click", () => {
+                const code = Array.from(otpBoxes).map((b) => b.value).join("");
+                if (code.length < 6) {
+                    showToast("කරුණාකර ඉලක්කම් 6ක OTP කේතය සම්පූර්ණයෙන් ඇතුළත් කරන්න.", "error");
+                    return;
+                }
+                showToast("දුරකථන අංකය තහවුරු විය! Phase 2 Dashboard සම්බන්ධ කළ පසු ඔබව යොමු කෙරේ.", "info");
+            });
+
+            // Login Form & Google Login Placeholder
+            document.getElementById("loginForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                showToast("Phase 2 Backend සම්බන්ධ කළ පසු Student Dashboard වෙත පිවිසිය හැක.", "info");
+            });
+
+            document.getElementById("googleLoginBtn").addEventListener("click", () => {
+                showToast("Phase 2 Firebase Google Login සම්බන්ධ කිරීමට සූදානම්.", "info");
+            });
+        });
+    </script>
+</body>
+</html>

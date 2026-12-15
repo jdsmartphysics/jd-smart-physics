@@ -1,0 +1,189 @@
+/* ==========================================
+   JD SMART PHYSICS - CUSTOM PRELOADER (3-4s)
+   Center JD Logo + Neon Red & Green Rings
+========================================== */
+
+#jd-preloader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0e121d 0%, #050609 75%, #030406 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Preloader එක සඟවන විට (main.js මගින් add කරයි) */
+#jd-preloader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+/* Main Loader Ring & Logo Wrapper */
+.loader-wrapper {
+    position: relative;
+    width: 165px;
+    height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+/* Outer Neon Red Rotating Ring */
+.neon-ring-red {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #ff2a55;
+    border-right-color: rgba(255, 42, 85, 0.35);
+    box-shadow: 0 0 22px rgba(255, 42, 85, 0.45),
+                inset 0 0 14px rgba(255, 42, 85, 0.25);
+    animation: spinClockwise 1.8s linear infinite;
+}
+
+/* Inner Neon Green Counter-Rotating Ring */
+.neon-ring-green {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-bottom-color: #00ff88;
+    border-left-color: rgba(0, 255, 136, 0.35);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4),
+                inset 0 0 12px rgba(0, 255, 136, 0.2);
+    animation: spinCounterClockwise 1.35s linear infinite;
+}
+
+/* Center JD Logo Glass Box */
+.loader-logo-box {
+    position: relative;
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    background: rgba(18, 22, 34, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.75),
+                0 0 18px rgba(255, 42, 85, 0.18),
+                0 0 18px rgba(0, 255, 136, 0.16);
+    animation: logoPulse 2.2s ease-in-out infinite;
+}
+
+.loader-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* Brand Name Text Under Loader */
+.loader-brand-text {
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 3.5px;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.35),
+                 0 0 24px rgba(255, 42, 85, 0.25);
+    margin-bottom: 16px;
+    animation: textGlowPulse 2s ease-in-out infinite alternate;
+}
+
+/* 3.5s Progress Bar */
+.loader-progress-bar {
+    width: 190px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.loader-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff2a55, #00ff88);
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.55);
+    animation: progressFill35s 3.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* ==========================================
+   KEYFRAME ANIMATIONS
+========================================== */
+@keyframes spinClockwise {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(0.96);
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.7),
+                    0 0 16px rgba(255, 42, 85, 0.22);
+    }
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 32px rgba(0, 0, 0, 0.8),
+                    0 0 24px rgba(0, 255, 136, 0.35);
+    }
+}
+
+@keyframes textGlowPulse {
+    0% { opacity: 0.75; }
+    100% { opacity: 1; }
+}
+
+@keyframes progressFill35s {
+    0% { width: 0%; }
+    45% { width: 58%; }
+    85% { width: 90%; }
+    100% { width: 100%; }
+}
+
+/* Mobile Adjustments for Loader */
+@media (max-width: 480px) {
+    .loader-wrapper {
+        width: 140px;
+        height: 140px;
+    }
+
+    .neon-ring-green {
+        inset: 12px;
+    }
+
+    .loader-logo-box {
+        width: 86px;
+        height: 86px;
+        padding: 11px;
+    }
+
+    .loader-brand-text {
+        font-size: 0.9rem;
+        letter-spacing: 2.5px;
+    }
+
+    .loader-progress-bar {
+        width: 160px;
+    }
+}
