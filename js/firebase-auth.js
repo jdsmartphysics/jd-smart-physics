@@ -14,7 +14,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-// JD SMART PHYSICS Firebase Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBj51Myb0uuR3nwGsrGGtYn1um3XrCnQok",
   authDomain: "jd-smart-physics.firebaseapp.com",
@@ -25,14 +24,12 @@ const firebaseConfig = {
   measurementId: "G-71LNL4QQ3P"
 };
 
-// Initialize Firebase & Services
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
-// Language-aware helper
 const isEn = () => (document.documentElement.getAttribute("lang") || "si") === "en";
 
 const toastEl = document.getElementById("authStatusToast");
@@ -44,7 +41,6 @@ function showStatus(msgSi, msgEn, type = "info") {
 
 let pendingGoogleUser = null;
 
-// Move Register UI from Step 1 (Google) -> Step 2 (WhatsApp / Mobile Details)
 function openRegisterStep2(user) {
   pendingGoogleUser = user;
 
@@ -59,31 +55,35 @@ function openRegisterStep2(user) {
   step1Pill?.classList.add("done");
   step2Pill?.classList.add("active");
 
-  const displayName = user.displayName || "Student";
+  const displayName = user.displayName || "";
   const initialEl = document.getElementById("googleUserInitial");
   const nameEl = document.getElementById("googleUserName");
   const emailEl = document.getElementById("googleUserEmail");
+  const fullNameInput = document.getElementById("studentFullNameInput");
 
-  if (initialEl) initialEl.textContent = displayName.charAt(0).toUpperCase();
-  if (nameEl) nameEl.textContent = displayName;
+  if (initialEl) initialEl.textContent = (displayName || "S").charAt(0).toUpperCase();
+  if (nameEl) nameEl.textContent = displayName || "Google Account";
   if (emailEl) {
     emailEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${user.email || "Google Connected"}`;
   }
+  if (fullNameInput && !fullNameInput.value) {
+    fullNameInput.value = displayName;
+  }
 }
 
-// Save student record to Firestore & redirect to Dashboard
-async function completeStudentSession(user, phoneE164, batch) {
-  const cleanDigits = phoneE164.replace(/\D/g, "");
-  const whatsappLink = cleanDigits ? `https://wa.me/${cleanDigits}` : "";
-
+async function completeStudentSession(user, data) {
+  const cleanDigits = (data.phone || "").replace(/\D/g, "");
   const studentRecord = {
     uid: user.uid,
-    name: user.displayName || "Student",
+    studentCode: `JD-${user.uid.slice(0, 6).toUpperCase()}`,
+    name: data.name || user.displayName || "Student",
     email: user.email || "",
-    phone: phoneE164,
-    whatsappLink: whatsappLink,
-    batch: batch || "2027",
-    verifiedVia: "google+whatsapp",
+    photoURL: user.photoURL || "",
+    phone: data.phone || "",
+    whatsappLink: cleanDigits ? `https://wa.me/${cleanDigits}` : "",
+    batch: data.batch || "2027",
+    school: data.school || "",
+    role: "student",
     updatedAt: new Date().toISOString()
   };
 
@@ -110,14 +110,14 @@ async function completeStudentSession(user, phoneE164, batch) {
   }
 
   showStatus(
-    "ලියාපදිංචිය සාර්ථකයි! Student Dashboard වෙත යොමු කෙරේ...",
-    "Registration complete! Redirecting to Student Dashboard...",
+    "ලියාපදිංචිය සාර්ථකයි! ඔබගේ Student Dashboard වෙත යොමු කෙරේ...",
+    "Success! Redirecting to your Student Dashboard...",
     "info"
   );
 
   setTimeout(() => {
     window.location.href = "portal/dashboard.html";
-  }, 800);
+  }, 700);
 }
 
 // 1. Google Register (Step 1 -> Step 2)
@@ -128,15 +128,15 @@ document.getElementById("googleRegisterBtn")?.addEventListener("click", async ()
     const user = result.user;
 
     const snap = await getDoc(doc(db, "students", user.uid));
-    if (snap.exists() && snap.data().phone) {
-      await completeStudentSession(user, snap.data().phone, snap.data().batch || "2027");
+    if (snap.exists() && snap.data().phone && snap.data().name) {
+      await completeStudentSession(user, snap.data());
       return;
     }
 
     openRegisterStep2(user);
     showStatus(
-      "Google ගිණුම සම්බන්ධ විය. දැන් ඔබගේ WhatsApp අංකය ඇතුළත් කර තහවුරු කරන්න.",
-      "Google connected. Now enter and confirm your WhatsApp number.",
+      "Google ගිණුම සම්බන්ධ විය. දැන් ඔබගේ විස්තර පුරවා ලියාපදිංචිය අවසන් කරන්න.",
+      "Google connected. Now fill in your details to finish registration.",
       "info"
     );
   } catch (error) {
@@ -162,18 +162,14 @@ document.getElementById("googleLoginBtn")?.addEventListener("click", async () =>
       document.getElementById("tabRegister")?.click();
       openRegisterStep2(user);
       showStatus(
-        "කරුණාකර පළමුව ඔබගේ WhatsApp දුරකථන අංකය ඇතුළත් කරන්න.",
-        "Please enter your WhatsApp mobile number first.",
+        "කරුණාකර පළමුව ඔබගේ නම සහ WhatsApp අංකය ඇතුළත් කර ලියාපදිංචිය සම්පූර්ණ කරන්න.",
+        "Please complete your name and WhatsApp number first.",
         "error"
       );
       return;
     }
 
-    await completeStudentSession(
-      user,
-      existingData.phone,
-      existingData.batch || "2027"
-    );
+    await completeStudentSession(user, existingData);
   } catch (error) {
     showStatus(
       `පිවිසීම අසාර්ථකයි: ${error.code || error.message}`,
@@ -183,8 +179,8 @@ document.getElementById("googleLoginBtn")?.addEventListener("click", async () =>
   }
 });
 
-// 3. Confirm WhatsApp / Mobile Number & Complete Registration
-document.getElementById("sendOtpBtn")?.addEventListener("click", async () => {
+// 3. Complete Registration Form Submit
+document.getElementById("completeRegisterBtn")?.addEventListener("click", async () => {
   const activeUser = pendingGoogleUser || auth.currentUser;
   if (!activeUser) {
     showStatus(
@@ -195,12 +191,23 @@ document.getElementById("sendOtpBtn")?.addEventListener("click", async () => {
     return;
   }
 
+  const fullName = (document.getElementById("studentFullNameInput")?.value || "").trim();
+  const batch = document.getElementById("studentBatchSelect")?.value || "2027";
+  const school = (document.getElementById("studentSchoolInput")?.value || "").trim();
   const rawPhone = (document.getElementById("regPhoneInput")?.value || "").replace(/\D/g, "");
   const nineDigits = rawPhone.length === 10 && rawPhone.startsWith("0")
     ? rawPhone.slice(1)
     : rawPhone;
 
-  // Validate Sri Lankan mobile prefix (070, 071, 072, 074, 075, 076, 077, 078)
+  if (fullName.length < 2) {
+    showStatus(
+      "කරුණාකර ශිෂ්‍යයාගේ සම්පූර්ණ නම ඇතුළත් කරන්න.",
+      "Please enter the student's full name.",
+      "error"
+    );
+    return;
+  }
+
   if (!/^7[01245678]\d{7}$/.test(nineDigits)) {
     showStatus(
       "නිවැරදි ශ්‍රී ලංකා WhatsApp / Mobile අංකයක් ඇතුළත් කරන්න (උදා: 712345678).",
@@ -210,19 +217,18 @@ document.getElementById("sendOtpBtn")?.addEventListener("click", async () => {
     return;
   }
 
-  const phoneE164 = `+94${nineDigits}`;
-  const batch = document.getElementById("studentBatchSelect")?.value || "2027";
-
-  const btn = document.getElementById("sendOtpBtn");
+  const btn = document.getElementById("completeRegisterBtn");
   if (btn) btn.disabled = true;
 
-  showStatus(
-    `${phoneE164} WhatsApp අංකය සුරකිමින් පවතී...`,
-    `Saving ${phoneE164} WhatsApp number...`,
-    "info"
-  );
+  showStatus("ඔබගේ ගිණුම සකසමින් පවතී...", "Creating your student account...", "info");
 
-  await completeStudentSession(activeUser, phoneE164, batch);
+  await completeStudentSession(activeUser, {
+    name: fullName,
+    batch,
+    school,
+    phone: `+94${nineDigits}`
+  });
+
   if (btn) btn.disabled = false;
 });
 
