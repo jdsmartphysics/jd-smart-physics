@@ -228,7 +228,7 @@
         }
 
         /* ==========================================
-           4. SECTION HEADERS & FILTER BAR
+           4. SECTION HEADERS & 11 UNITS GRID
         ========================================== */
         .sec-banner-bar {
             display: flex;
@@ -255,9 +255,6 @@
             margin-top: 2px;
         }
 
-        /* ==========================================
-           5. 11 UNITS (LESSONS) GRID
-        ========================================== */
         .units-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -346,7 +343,7 @@
         }
 
         /* ==========================================
-           6. UNIT DETAIL VIEW (10 SUB-PARTS + PLAYER)
+           5. UNIT DETAIL VIEW (10 SUB-PARTS + PLAYER)
         ========================================== */
         .unit-detail-view {
             display: none;
@@ -491,7 +488,7 @@
         }
 
         /* ==========================================
-           7. FREE CLASSES & VIDEOS + TUTES CARDS
+           6. FREE CLASSES & TUTES CARDS
         ========================================== */
         .resources-grid {
             display: grid;
@@ -573,45 +570,215 @@
         }
 
         /* ==========================================
-           8. PHASE 3: PAYMENT & ENROLLMENT SECTION
+           7. PHASE 3 CARD PAYMENT, DISCOUNT & 3D CARD
         ========================================== */
-        .payment-layout-grid {
+        .payment-main-grid {
             display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 22px;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 24px;
+            align-items: start;
         }
 
-        @media (max-width: 900px) {
-            .payment-layout-grid {
+        @media (max-width: 980px) {
+            .payment-main-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        .pay-box-card {
+        .pay-panel-card {
             padding: 24px;
             border-radius: 22px;
             background: rgba(16, 20, 31, 0.78);
+            backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        .bank-detail-row {
+        .pack-offer-banner {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            padding: 11px 14px;
-            border-radius: 12px;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 42, 85, 0.18), rgba(0, 255, 136, 0.16));
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            margin-bottom: 18px;
+        }
+
+        .unit-select-chips {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 9px;
+            max-height: 240px;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-bottom: 16px;
+        }
+
+        .unit-check-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 11px;
+            border-radius: 11px;
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            margin-bottom: 10px;
-            font-size: 0.86rem;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            font-size: 0.79rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: var(--transition-fast);
         }
 
-        .bank-detail-row span {
-            color: var(--text-muted);
+        .unit-check-label:hover {
+            border-color: rgba(0, 255, 136, 0.4);
         }
 
-        .bank-detail-row strong {
+        .unit-check-label input {
+            accent-color: var(--neon-green);
+        }
+
+        .promo-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .promo-row input {
+            flex: 1;
+            padding: 11px 14px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: #ffffff;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .price-summary-box {
+            padding: 16px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 18px;
+        }
+
+        .price-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
+
+        .price-line.total {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            padding-top: 8px;
+            margin-top: 8px;
+            margin-bottom: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* 3D Credit/Debit Card Flip Visual */
+        .card-3d-scene {
+            width: 100%;
+            max-width: 390px;
+            height: 225px;
+            margin: 0 auto 22px;
+            perspective: 1100px;
+        }
+
+        .card-3d-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 20px;
+        }
+
+        .card-3d-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #161c2e 0%, #0b0f19 55%, #1d1122 100%);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 255, 136, 0.15);
+        }
+
+        .card-face-back {
+            transform: rotateY(180deg);
+            padding: 0;
+            overflow: hidden;
+            justify-content: flex-start;
+        }
+
+        .card-mag-strip {
+            width: 100%;
+            height: 40px;
+            background: #04060a;
+            margin-top: 22px;
+        }
+
+        .card-cvv-zone {
+            padding: 16px 24px;
+        }
+
+        .card-cvv-bar {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0b0f19;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 12px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .card-number-display {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            letter-spacing: 2.2px;
+            color: #ffffff;
+            word-spacing: 4px;
+        }
+
+        .card-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .card-meta-lbl {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .card-meta-val {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.8px;
         }
 
         .pay-input-group {
@@ -620,7 +787,7 @@
 
         .pay-input-group label {
             display: block;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #dce2f0;
             margin-bottom: 6px;
@@ -638,6 +805,55 @@
             font-size: 0.9rem;
         }
 
+        .card-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Neon Green Payment Success Animation Overlay */
+        .payment-success-box {
+            display: none;
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 18px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.55);
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.25);
+            margin-top: 16px;
+            animation: popSuccess 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .payment-success-box.show {
+            display: block;
+        }
+
+        @keyframes popSuccess {
+            0% { opacity: 0; transform: scale(0.88); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .neon-check-ring {
+            width: 74px;
+            height: 74px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.16);
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 28px rgba(0, 255, 136, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-green);
+            font-size: 2.1rem;
+            animation: pulseNeon 1.6s infinite;
+        }
+
+        @keyframes pulseNeon {
+            0%, 100% { box-shadow: 0 0 22px rgba(0, 255, 136, 0.55); }
+            50% { box-shadow: 0 0 38px rgba(0, 255, 136, 0.9); }
+        }
+
         .history-item {
             display: flex;
             align-items: center;
@@ -650,17 +866,8 @@
             font-size: 0.83rem;
         }
 
-        .badge-pending {
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(250, 204, 21, 0.18);
-            color: #fde047;
-            font-weight: 700;
-            font-size: 0.74rem;
-        }
-
-        .badge-approved {
-            padding: 3px 10px;
+        .badge-paid-green {
+            padding: 4px 10px;
             border-radius: 999px;
             background: rgba(0, 255, 136, 0.18);
             color: var(--neon-green);
@@ -754,12 +961,12 @@
                     </button>
                     <button type="button" class="res-btn" id="quickPayTopBtn">
                         <i class="fa-solid fa-credit-card"></i>
-                        <span data-si="පන්ති ගාස්තු ගෙවන්න (Pay)" data-en="Pay Class Fees">පන්ති ගාස්තු ගෙවන්න (Pay)</span>
+                        <span data-si="Card Payment (Pay Now)" data-en="Card Payment (Pay Now)">Card Payment (Pay Now)</span>
                     </button>
                 </div>
             </div>
 
-            <!-- 2. Quick Overview Stats -->
+            <!-- 2. Quick Overview Stats (Includes Total Paid Cost) -->
             <div class="dash-stats-grid">
                 <div class="dash-stat-card">
                     <div class="stat-icon-box green"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -781,15 +988,15 @@
                     <div class="stat-icon-box green"><i class="fa-solid fa-unlock-keyhole"></i></div>
                     <div class="dash-stat-info">
                         <span data-si="සක්‍රිය පාඩම් (Unlocked Units)" data-en="Unlocked Units">සක්‍රිය පාඩම් (Unlocked Units)</span>
-                        <h3 id="statUnlockedCount">Unit 01 (Free Preview)</h3>
+                        <h3 id="statUnlockedCount">1 / 11 Units Active</h3>
                     </div>
                 </div>
 
                 <div class="dash-stat-card">
-                    <div class="stat-icon-box red"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="stat-icon-box green"><i class="fa-solid fa-coins"></i></div>
                     <div class="dash-stat-info">
-                        <span data-si="ගෙවීම් තත්ත්වය (Phase 3)" data-en="Payment Status">ගෙවීම් තත්ත්වය (Phase 3)</span>
-                        <h3 id="statPaymentStatus">Free / Active</h3>
+                        <span data-si="මේ වන විට ගෙවූ මුළු මුදල" data-en="Total Paid Cost">මේ වන විට ගෙවූ මුළු මුදල</span>
+                        <h3 id="statTotalPaidCost" style="color: var(--neon-green);">Rs. 0 /=</h3>
                     </div>
                 </div>
             </div>
@@ -809,8 +1016,8 @@
                     <span data-si="PDF Tutes & Past Papers" data-en="PDF Tutes & Past Papers">PDF Tutes & Past Papers</span>
                 </button>
                 <button type="button" class="p-tab-btn" data-target="secPayments">
-                    <i class="fa-solid fa-wallet" style="color: #38bdf8;"></i>
-                    <span data-si="Payments & Enrollment (Phase 3)" data-en="Payments & Enrollment (Phase 3)">Payments & Enrollment (Phase 3)</span>
+                    <i class="fa-solid fa-credit-card" style="color: #38bdf8;"></i>
+                    <span data-si="Card Payment & Offers (Phase 3)" data-en="Card Payment & Offers (Phase 3)">Card Payment & Offers (Phase 3)</span>
                 </button>
             </div>
 
@@ -818,7 +1025,6 @@
                  TAB 1: PAID CLASSES & VIDEOS (11 UNITS -> 10 SUB-PARTS)
             ========================================================== -->
             <div class="p-section active" id="secPaidUnits">
-                <!-- Units Overview List -->
                 <div id="unitsListContainer">
                     <div class="sec-banner-bar">
                         <div>
@@ -826,14 +1032,14 @@
                                 data-en="A/L Physics - All 11 Syllabus Units (Paid Class & Video Lessons)">
                                 A/L භෞතික විද්‍යාව - සම්පූර්ණ පාඩම් 11 (Paid Class & Video Lessons)
                             </h2>
-                            <p data-si="ඕනෑම පාඩමක් මත click කර එම පාඩමට අදාළ අනු කොටස් (Parts 01 - 10) වීඩියෝ පාඩම් නරඹන්න."
-                               data-en="Click on any unit below to access its 10 structured video episodes (Parts 01 - 10).">
-                                ඕනෑම පාඩමක් මත click කර එම පාඩමට අදාළ අනු කොටස් (Parts 01 - 10) වීඩියෝ පාඩම් නරඹන්න.
+                            <p data-si="එක් පාඩමක් Rs. 4,000 /= • Full Pack (පාඩම් 11ම) 50% OFF (Rs. 22,000 /=). පාඩමක් click කර අනු කොටස් 10 නරඹන්න."
+                               data-en="Rs. 4,000 per unit • 50% OFF Full Pack (All 11 Units = Rs. 22,000). Click a unit to view 10 sub-parts.">
+                                එක් පාඩමක් Rs. 4,000 /= • Full Pack (පාඩම් 11ම) 50% OFF (Rs. 22,000 /=). පාඩමක් click කර අනු කොටස් 10 නරඹන්න.
                             </p>
                         </div>
-                        <button type="button" class="res-btn red" onclick="switchPortalTab('secPayments')">
+                        <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPayments')">
                             <i class="fa-solid fa-lock-open"></i>
-                            <span data-si="පාඩම් Unlock කරගන්න" data-en="Unlock Units / Pay">පාඩම් Unlock කරගන්න</span>
+                            <span data-si="පාඩම් Unlock කරගන්න (Card Pay)" data-en="Unlock Units (Card Pay)">පාඩම් Unlock කරගන්න (Card Pay)</span>
                         </button>
                     </div>
 
@@ -848,7 +1054,6 @@
                     </button>
 
                     <div class="lesson-workspace-grid">
-                        <!-- Left: Video Player Stage -->
                         <div class="video-stage-card">
                             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
                                 <span class="unit-num-pill" id="detailUnitBadge">UNIT 01</span>
@@ -870,13 +1075,12 @@
                                     Part 01 of 10 • HD Video Lesson
                                 </span>
                                 <button type="button" class="res-btn red" id="unlockThisUnitBtn" style="display:none;">
-                                    <i class="fa-solid fa-lock-open"></i>
-                                    <span data-si="මෙම පාඩම Unlock කරන්න (Pay)" data-en="Unlock This Unit">මෙම පාඩම Unlock කරන්න (Pay)</span>
+                                    <i class="fa-solid fa-credit-card"></i>
+                                    <span data-si="මෙම පාඩම Unlock කරන්න (Rs. 4,000)" data-en="Unlock Unit (Rs. 4,000)">මෙම පාඩම Unlock කරන්න (Rs. 4,000)</span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Right: 10 Sub-parts List -->
                         <div class="subparts-list-card">
                             <h3 style="color:#fff; font-size:1.05rem; margin-bottom:4px;" data-si="පාඩමේ අනු කොටස් 10 (Sub-Lessons)" data-en="10 Sub-Lessons (Episodes)">
                                 පාඩමේ අනු කොටස් 10 (Sub-Lessons)
@@ -932,7 +1136,7 @@
                                 විභාගයට අනිවාර්ය ප්‍රායෝගික පරීක්ෂණ සියල්ල පැහැදිලි විවරණ සහිතව නොමිලේ නරඹන්න.
                             </p>
                         </div>
-                        <button type="button" class="res-btn red" onclick="openUnitDetail(0)">
+                        <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPaidUnits'); window.openUnitDetail(0);">
                             <i class="fa-brands fa-youtube"></i>
                             <span data-si="Unit 01 Free Preview නරඹන්න" data-en="Watch Unit 01 Free Preview">Unit 01 Free Preview නරඹන්න</span>
                         </button>
@@ -993,99 +1197,187 @@
             </div>
 
             <!-- =========================================================
-                 TAB 4: PHASE 3 - PAYMENTS & ENROLLMENT FOUNDATION
+                 TAB 4: PHASE 3 - CARD PAYMENT, DISCOUNTS & 3D CARD
             ========================================================== -->
             <div class="p-section" id="secPayments">
                 <div class="sec-banner-bar">
                     <div>
-                        <h2 data-si="🚀 Phase 3: පන්ති ගාස්තු ගෙවීම් සහ පාඩම් සක්‍රිය කිරීම (Payments & Enrollment)"
-                            data-en="🚀 Phase 3: Class Fee Payments & Unit Activation">
-                            🚀 Phase 3: පන්ති ගාස්තු ගෙවීම් සහ පාඩම් සක්‍රිය කිරීම (Payments & Enrollment)
+                        <h2 data-si="Credit / Debit Card Payment & Course Enrollment"
+                            data-en="Credit / Debit Card Payment & Course Enrollment">
+                            Credit / Debit Card Payment & Course Enrollment
                         </h2>
-                        <p data-si="පහත බැංකු ගිණුමට මුදල් තැන්පත් කර රිසිට්පත් විස්තර ඇතුළත් කරන්න. තහවුරු කළ වහාම ඔබගේ Paid Videos සක්‍රිය වේ."
-                           data-en="Deposit class fees to the bank account below and submit your receipt reference to unlock Paid Videos.">
-                            පහත බැංකු ගිණුමට මුදල් තැන්පත් කර රිසිට්පත් විස්තර ඇතුළත් කරන්න. තහවුරු කළ වහාම ඔබගේ Paid Videos සක්‍රිය වේ.
+                        <p data-si="එක් පාඩමක් Rs. 4,000 /= • පාඩම් 11ම එකවර ගන්නා Full Pack එකට 50% OFF (Rs. 22,000 /=)."
+                           data-en="Rs. 4,000 per unit • 50% OFF Full Pack (All 11 Units = Rs. 22,000).">
+                            එක් පාඩමක් Rs. 4,000 /= • පාඩම් 11ම එකවර ගන්නා Full Pack එකට 50% OFF (Rs. 22,000 /=).
                         </p>
+                    </div>
+                    <div class="s-badge batch">
+                        <i class="fa-solid fa-coins"></i>
+                        <span data-si="මේ වන විට ගෙවූ මුළු මුදල:" data-en="Total Paid Cost:">මේ වන විට ගෙවූ මුළු මුදල:</span>
+                        <strong id="payTabTotalCost" style="color: var(--neon-green);">Rs. 0 /=</strong>
                     </div>
                 </div>
 
-                <div class="payment-layout-grid">
-                    <!-- Left: Bank Details & Payment Packages -->
-                    <div class="pay-box-card">
-                        <h3 style="color:#fff; margin-bottom:14px;"><i class="fa-solid fa-building-columns neon-green-text"></i> <span data-si="බැංකු තැන්පතු විස්තර (Bank Details)" data-en="Bank Deposit Details">බැංකු තැන්පතු විස්තර (Bank Details)</span></h3>
-
-                        <div class="bank-detail-row">
-                            <span>Bank Name</span>
-                            <strong>Bank of Ceylon / Commercial Bank (Update)</strong>
-                        </div>
-                        <div class="bank-detail-row">
-                            <span>Account Name</span>
-                            <strong>Janith Dulajith (JD Smart Physics)</strong>
-                        </div>
-                        <div class="bank-detail-row">
-                            <span>Account Number</span>
-                            <strong style="color:var(--neon-green); font-family:var(--font-display);">XXXX-XXXX-XXXX</strong>
-                        </div>
-                        <div class="bank-detail-row">
-                            <span>Your Student Reference</span>
-                            <strong id="payRefStudentCode" style="color:#ff859d; font-family:var(--font-display);">JD-000000</strong>
+                <div class="payment-main-grid">
+                    <!-- Left: Select Units / Full Pack + Discount Code + Price Summary -->
+                    <div class="pay-panel-card">
+                        <div class="pack-offer-banner">
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--neon-green); text-transform:uppercase;">
+                                    <i class="fa-solid fa-bolt"></i> SPECIAL FULL PACK OFFER - 50% OFF
+                                </div>
+                                <div style="font-size:0.95rem; font-weight:700; color:#fff; margin-top:2px;">
+                                    All 11 Units Pack — <s style="color:var(--text-muted); font-size:0.82rem;">Rs. 44,000</s> <span style="color:var(--neon-green);">Rs. 22,000 /=</span>
+                                </div>
+                            </div>
+                            <button type="button" class="res-btn" id="selectFullPackBtn" style="padding: 8px 14px; font-size: 0.78rem;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Select All 11 (50% OFF)
+                            </button>
                         </div>
 
-                        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:12px;">
-                            * Online transfer කරන විට Reference එකට ඔබගේ <strong>Student ID</strong> එක ඇතුළත් කරන්න.
-                        </p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label style="font-size:0.84rem; font-weight:700; color:#fff;">
+                                පාඩම් තෝරන්න (Rs. 4,000 / පාඩම):
+                            </label>
+                            <button type="button" id="clearUnitsBtn" style="background:none; border:none; color:#ff859d; font-size:0.78rem; cursor:pointer; font-weight:700;">
+                                Clear All
+                            </button>
+                        </div>
 
-                        <h4 style="color:#fff; margin:20px 0 10px; font-size:0.95rem;" data-si="ඔබේ ගෙවීම් ඉතිහාසය (Payment History)" data-en="Your Payment Submissions">ඔබේ ගෙවීම් ඉතිහාසය (Payment History)</h4>
+                        <div class="unit-select-chips" id="paymentUnitsChecklist"></div>
+
+                        <!-- Discount / Promo Code Box -->
+                        <label style="font-size:0.82rem; font-weight:700; color:#dce2f0; display:block; margin-bottom:6px;">
+                            Discount / Promo Code
+                        </label>
+                        <div class="promo-row">
+                            <input type="text" id="promoCodeInput" placeholder="JANITHSIROFF / SMARTPHYSICSFREE">
+                            <button type="button" class="glass-btn" id="applyPromoBtn" style="border-color: rgba(0,255,136,0.45); color: var(--neon-green); font-weight:700;">
+                                Apply
+                            </button>
+                        </div>
+                        <div id="promoFeedbackMsg" style="font-size:0.78rem; margin-top:-10px; margin-bottom:14px; color:var(--neon-green);"></div>
+
+                        <!-- Price Breakdown -->
+                        <div class="price-summary-box">
+                            <div class="price-line">
+                                <span>Selected Units (<span id="summaryUnitCount">0</span>)</span>
+                                <span id="summaryBasePrice">Rs. 0 /=</span>
+                            </div>
+                            <div class="price-line">
+                                <span>Pack / Promo Discount (<span id="summaryDiscountLabel">0%</span>)</span>
+                                <span id="summaryDiscountAmt" style="color:#ff859d;">- Rs. 0 /=</span>
+                            </div>
+                            <div class="price-line total">
+                                <span>Final Payable Amount</span>
+                                <span id="summaryFinalPrice">Rs. 0 /=</span>
+                            </div>
+                        </div>
+
+                        <h4 style="color:#fff; font-size:0.92rem; margin-bottom:8px;">ගෙවීම් ඉතිහාසය (Payment History)</h4>
                         <div id="paymentHistoryList">
                             <p style="font-size:0.8rem; color:var(--text-muted);">තවමත් ගෙවීම් වාර්තා නොමැත.</p>
                         </div>
                     </div>
 
-                    <!-- Right: Submit Payment Receipt Form -->
-                    <div class="pay-box-card">
-                        <h3 style="color:#fff; margin-bottom:14px;"><i class="fa-solid fa-receipt neon-red-text"></i> <span data-si="ගෙවීම් තහවුරු කිරීම (Submit Payment)" data-en="Submit Payment Confirmation">ගෙවීම් තහවුරු කිරීම (Submit Payment)</span></h3>
-
-                        <div class="pay-input-group">
-                            <label data-si="පන්තිය හෝ පාඩම තෝරන්න (Select Class / Unit)" data-en="Select Class Package or Unit">පන්තිය හෝ පාඩම තෝරන්න (Select Class Package / Unit)</label>
-                            <select id="payPackageSelect" style="background-color:#121724;">
-                                <option value="ALL_UNITS_MONTHLY">All 11 Units - Monthly Full Access (Theory + Revision)</option>
-                                <option value="unit01">Unit 01: මිනුම් (Measurement)</option>
-                                <option value="unit02">Unit 02: යාන්ත්‍ර විද්‍යාව (Mechanics)</option>
-                                <option value="unit03">Unit 03: දෝලන හා තරංග (Oscillations & Waves)</option>
-                                <option value="unit04">Unit 04: තාප භෞතික විද්‍යාව (Thermal Physics)</option>
-                                <option value="unit05">Unit 05: ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර (Gravitational Fields)</option>
-                                <option value="unit06">Unit 06: ස්ථිති විද්‍යුත් ක්ෂේත්‍ර (Electrostatic Fields)</option>
-                                <option value="unit07">Unit 07: චුම්බක ක්ෂේත්‍ර (Magnetic Fields)</option>
-                                <option value="unit08">Unit 08: ධාරා විද්‍යුතය (Current Electricity)</option>
-                                <option value="unit09">Unit 09: ඉලෙක්ට්‍රොනික විද්‍යාව (Electronics)</option>
-                                <option value="unit10">Unit 10: පදාර්ථයේ යාන්ත්‍රික ගුණ (Mechanical Properties)</option>
-                                <option value="unit11">Unit 11: පදාර්ථය හා විකිරණය (Matter & Radiation)</option>
-                            </select>
+                    <!-- Right: Interactive 3D Card + Credit/Debit Card Form -->
+                    <div class="pay-panel-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                            <h3 style="color:#fff; font-size:1.05rem;">
+                                <i class="fa-regular fa-credit-card neon-green-text"></i> Credit / Debit Card Details
+                            </h3>
+                            <div style="display:flex; gap:8px; font-size:1.25rem; color:#e2e8f0;">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <i class="fa-brands fa-cc-mastercard"></i>
+                            </div>
                         </div>
 
-                        <div class="pay-input-group">
-                            <label data-si="ගෙවූ මුදල (Amount - Rs.)" data-en="Paid Amount (Rs.)">ගෙවූ මුදල (Amount - Rs.)</label>
-                            <input type="number" id="payAmountInput" placeholder="උදා: 2500">
+                        <!-- 3D Flipping Card -->
+                        <div class="card-3d-scene">
+                            <div class="card-3d-inner" id="card3dInner">
+                                <!-- Front Face -->
+                                <div class="card-face">
+                                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                                        <span style="font-family:var(--font-display); font-size:0.72rem; color:var(--neon-green); letter-spacing:1.2px;">
+                                            JD SMART CARD
+                                        </span>
+                                        <i class="fa-solid fa-wifi" style="transform: rotate(90deg); color: rgba(255,255,255,0.65);"></i>
+                                    </div>
+
+                                    <div class="card-number-display" id="displayCardNumber">
+                                        •••• •••• •••• ••••
+                                    </div>
+
+                                    <div class="card-bottom-row">
+                                        <div>
+                                            <span class="card-meta-lbl">Card Holder</span>
+                                            <span class="card-meta-val" id="displayCardHolder">STUDENT NAME</span>
+                                        </div>
+                                        <div style="text-align:right;">
+                                            <span class="card-meta-lbl">Expires</span>
+                                            <span class="card-meta-val" id="displayCardExpiry">MM/YY</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Back Face (Flips when CVV is entered/focused) -->
+                                <div class="card-face card-face-back">
+                                    <div class="card-mag-strip"></div>
+                                    <div class="card-cvv-zone">
+                                        <span class="card-meta-lbl" style="margin-bottom:5px;">CVV / CVC</span>
+                                        <div class="card-cvv-bar" id="displayCardCvv">•••</div>
+                                        <div style="margin-top:14px; font-size:0.7rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                                            <span>Authorized Credit / Debit</span>
+                                            <span style="color:var(--neon-green);">3D SECURE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="pay-input-group">
-                            <label data-si="ගෙවීමේ ක්‍රමය (Payment Method)" data-en="Payment Method">ගෙවීමේ ක්‍රමය (Payment Method)</label>
-                            <select id="payMethodSelect" style="background-color:#121724;">
-                                <option value="Online Bank Transfer">Online Bank Transfer (CEFT / SLIPS)</option>
-                                <option value="Bank Cash Deposit">Bank Cash Deposit Slip</option>
-                                <option value="Card / Online Gateway">Card Payment (Coming Soon)</option>
-                            </select>
-                        </div>
+                        <form id="cardPaymentForm">
+                            <div class="pay-input-group">
+                                <label>Cardholder Name (කාඩ්පතේ නම)</label>
+                                <input type="text" id="cardHolderInput" placeholder="e.g. KASUN PERERA" required>
+                            </div>
 
-                        <div class="pay-input-group">
-                            <label data-si="රිසිට්පත් අංකය / Reference Number" data-en="Receipt / Reference Number">රිසිට්පත් අංකය / Reference Number</label>
-                            <input type="text" id="payRefInput" placeholder="උදා: TXN982341 / Bank Branch">
-                        </div>
+                            <div class="pay-input-group">
+                                <label>Card Number (Credit / Debit Card Number)</label>
+                                <input type="text" id="cardNumberInput" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" required>
+                            </div>
 
-                        <button type="button" class="res-btn" id="submitPaymentBtn" style="width:100%; padding:13px;">
-                            <i class="fa-brands fa-whatsapp"></i>
-                            <span data-si="ගෙවීම සුරකින්න & WhatsApp වෙත Slip යවන්න" data-en="Save Payment & Send Slip via WhatsApp">ගෙවීම සුරකින්න & WhatsApp වෙත Slip යවන්න</span>
-                        </button>
+                            <div class="card-2col">
+                                <div class="pay-input-group">
+                                    <label>Expiry Date (MM/YY)</label>
+                                    <input type="text" id="cardExpiryInput" placeholder="08/28" maxlength="5" inputmode="numeric" required>
+                                </div>
+                                <div class="pay-input-group">
+                                    <label>CVV (පිටුපස ඉලක්කම් 3)</label>
+                                    <input type="text" id="cardCvvInput" placeholder="123" maxlength="4" inputmode="numeric" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="res-btn" id="payWithCardBtn" style="width:100%; padding:14px; font-size:0.95rem;">
+                                <i class="fa-solid fa-lock"></i>
+                                <span id="payBtnText">Pay Now</span>
+                            </button>
+                        </form>
+
+                        <!-- Neon Green Payment Success Animation -->
+                        <div class="payment-success-box" id="paymentSuccessBox">
+                            <div class="neon-check-ring">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h3 style="color:var(--neon-green); font-size:1.25rem; font-weight:800; margin-bottom:6px;">
+                                Payment Successful!
+                            </h3>
+                            <p id="successPaidAmountText" style="color:#ffffff; font-size:1rem; font-weight:700; margin-bottom:6px;">
+                                Paid: Rs. 0 /=
+                            </p>
+                            <p style="color:var(--text-muted); font-size:0.82rem;">
+                                ඔබගේ තෝරාගත් පාඩම් සක්‍රිය කර මුළු ගෙවූ මුදල Dashboard එකට එක් කරන ලදී.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1144,10 +1436,10 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // ============================================================
-        // 11 A/L PHYSICS UNITS DATA (EACH WITH 10 SUB-PARTS / EPISODES)
-        // ඔබට පසුව youtubeId: "VIDEO_ID" දැමූ විට කෙලින්ම Player එකේ Play වේ
-        // ============================================================
+        const UNIT_PRICE = 4000; // Rs. 4,000 per unit
+        const FULL_PACK_PRICE = 22000; // 50% OFF on 11 units (44,000 -> 22,000)
+
+        // 11 A/L Physics Units (Each with 10 sub-parts)
         const PHYSICS_UNITS = [
             { id: "unit01", num: "UNIT 01", si: "මිනුම්", en: "Measurement", freeAll: true },
             { id: "unit02", num: "UNIT 02", si: "යාන්ත්‍ර විද්‍යාව", en: "Mechanics", freeAll: false },
@@ -1167,14 +1459,27 @@
                 titleSi: `කොටස ${String(idx + 1).padStart(2, "0")} - ${u.si} (Theory & Examples)`,
                 titleEn: `Part ${String(idx + 1).padStart(2, "0")} - ${u.en} Lesson`,
                 duration: "1 hr 45 min",
-                isFreePreview: u.freeAll || idx === 0, // Unit 01 සම්පූර්ණයෙන්ම සහ අනෙක් පාඩම් වල Part 01 නොමිලේ
-                youtubeId: "" // YouTube Video ID එක මෙතනට දාන්න (උදා: "dQw4w9WgXcQ")
+                isFreePreview: u.freeAll || idx === 0,
+                youtubeId: ""
             }))
         }));
 
         let currentUser = null;
-        let currentProfile = {};
+        let currentProfile = { totalPaidCost: 0, enrolledUnits: [] };
         let activeUnitIndex = 0;
+        let selectedUnitIds = new Set();
+        let activePromo = null; // { code, type: 'percent10' | 'free100' }
+
+        function formatRs(val) {
+            return `Rs. ${Number(val || 0).toLocaleString("en-US")} /=`;
+        }
+
+        function updateTotalPaidUI(amount) {
+            const total = Number(amount || 0);
+            currentProfile.totalPaidCost = total;
+            document.getElementById("statTotalPaidCost").textContent = formatRs(total);
+            document.getElementById("payTabTotalCost").textContent = formatRs(total);
+        }
 
         function isUnitUnlocked(unit) {
             if (unit.freeAll) return true;
@@ -1196,7 +1501,7 @@
                             <span class="unit-num-pill">${unit.num}</span>
                             <span class="unit-status-pill ${unlocked ? "unlocked" : "locked"}">
                                 <i class="fa-solid ${unlocked ? "fa-lock-open" : "fa-lock"}"></i>
-                                ${unlocked ? (unit.freeAll ? "Free Full Access" : "Unlocked") : "Part 01 Free / Paid"}
+                                ${unlocked ? (unit.freeAll ? "Free Full Access" : "Unlocked") : "Rs. 4,000 / Part 01 Free"}
                             </span>
                         </div>
                         <div>
@@ -1237,7 +1542,9 @@
                 accessBadge.innerHTML = `<i class="fa-solid fa-lock"></i> Part 01 Free • Parts 02-10 Paid`;
                 unlockBtn.style.display = "inline-flex";
                 unlockBtn.onclick = () => {
-                    document.getElementById("payPackageSelect").value = unit.id;
+                    selectedUnitIds = new Set([unit.id]);
+                    renderPaymentChecklist();
+                    recalculatePayment();
                     window.switchPortalTab("secPayments");
                 };
             }
@@ -1289,10 +1596,10 @@
                     <i class="fa-solid fa-lock" style="font-size:3rem; color:var(--neon-red); margin-bottom:12px;"></i>
                     <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi} (Locked)</h3>
                     <p style="color:var(--text-muted); font-size:0.86rem; max-width:430px; margin-bottom:16px;">
-                        මෙම අනු කොටස නැරඹීමට <strong>${unit.num} (${unit.si})</strong> පාඩම සඳහා පන්ති ගාස්තු ගෙවා Unlock කරගන්න.
+                        මෙම අනු කොටස නැරඹීමට <strong>${unit.num} (${unit.si})</strong> පාඩම (Rs. 4,000) හෝ Full Pack (50% OFF) Unlock කරගන්න.
                     </p>
-                    <button type="button" class="res-btn red" onclick="document.getElementById('payPackageSelect').value='${unit.id}'; window.switchPortalTab('secPayments');">
-                        <i class="fa-solid fa-credit-card"></i> දැන්ම Unlock කරන්න (Phase 3 Payment)
+                    <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPayments');">
+                        <i class="fa-solid fa-credit-card"></i> Card Payment වෙත යන්න
                     </button>
                 `;
                 return;
@@ -1339,17 +1646,266 @@
             window.switchPortalTab("secPayments");
         });
 
+        // ============================================================
+        // PAYMENT SELECTION, 50% FULL PACK & PROMO CODES
+        // ============================================================
+        function renderPaymentChecklist() {
+            const box = document.getElementById("paymentUnitsChecklist");
+            if (!box) return;
+            box.innerHTML = PHYSICS_UNITS.map((u) => {
+                const checked = selectedUnitIds.has(u.id) ? "checked" : "";
+                return `
+                    <label class="unit-check-label">
+                        <input type="checkbox" class="pay-unit-cb" value="${u.id}" ${checked}>
+                        <span>${u.num}: ${u.si}</span>
+                    </label>
+                `;
+            }).join("");
+
+            box.querySelectorAll(".pay-unit-cb").forEach((cb) => {
+                cb.addEventListener("change", () => {
+                    if (cb.checked) selectedUnitIds.add(cb.value);
+                    else selectedUnitIds.delete(cb.value);
+                    recalculatePayment();
+                });
+            });
+        }
+
+        function recalculatePayment() {
+            const count = selectedUnitIds.size;
+            const rawTotal = count * UNIT_PRICE;
+            const isFull11 = count === PHYSICS_UNITS.length;
+
+            // Base price: if all 11 selected, apply 50% off pack price (Rs. 22,000)
+            let subtotal = isFull11 ? FULL_PACK_PRICE : rawTotal;
+            let packDiscount = isFull11 ? (rawTotal - FULL_PACK_PRICE) : 0;
+            let promoDiscount = 0;
+            let discountDesc = isFull11 ? "50% Full Pack" : "0%";
+
+            if (count > 0 && activePromo) {
+                if (activePromo.type === "free100") {
+                    promoDiscount = subtotal;
+                    discountDesc = isFull11 ? "50% Pack + 100% Promo" : "100% FREE";
+                } else if (activePromo.type === "percent10") {
+                    promoDiscount = Math.round(subtotal * 0.10);
+                    discountDesc = isFull11 ? "50% Pack + 10% Promo" : "10% OFF";
+                }
+            }
+
+            const totalDiscount = packDiscount + promoDiscount;
+            const finalPayable = Math.max(0, subtotal - promoDiscount);
+
+            document.getElementById("summaryUnitCount").textContent = count;
+            document.getElementById("summaryBasePrice").textContent = formatRs(rawTotal);
+            document.getElementById("summaryDiscountLabel").textContent = discountDesc;
+            document.getElementById("summaryDiscountAmt").textContent = `- ${formatRs(totalDiscount)}`;
+            document.getElementById("summaryFinalPrice").textContent = formatRs(finalPayable);
+            document.getElementById("payBtnText").textContent = `Pay ${formatRs(finalPayable)}`;
+        }
+
+        document.getElementById("selectFullPackBtn")?.addEventListener("click", () => {
+            selectedUnitIds = new Set(PHYSICS_UNITS.map((u) => u.id));
+            renderPaymentChecklist();
+            recalculatePayment();
+        });
+
+        document.getElementById("clearUnitsBtn")?.addEventListener("click", () => {
+            selectedUnitIds.clear();
+            renderPaymentChecklist();
+            recalculatePayment();
+        });
+
+        document.getElementById("applyPromoBtn")?.addEventListener("click", () => {
+            const code = (document.getElementById("promoCodeInput").value || "").trim().toUpperCase();
+            const fb = document.getElementById("promoFeedbackMsg");
+
+            if (code === "JANITHSIROFF") {
+                activePromo = { code, type: "percent10" };
+                fb.style.color = "var(--neon-green)";
+                fb.textContent = "✓ JANITHSIROFF Applied: 10% Discount Activated!";
+            } else if (code === "SMARTPHYSICSFREE") {
+                activePromo = { code, type: "free100" };
+                fb.style.color = "var(--neon-green)";
+                fb.textContent = "✓ SMARTPHYSICSFREE Applied: Payment Price is now Rs. 0 /= (FREE)!";
+            } else if (!code) {
+                activePromo = null;
+                fb.textContent = "";
+            } else {
+                activePromo = null;
+                fb.style.color = "#ff859d";
+                fb.textContent = "Invalid promo code. Try JANITHSIROFF or SMARTPHYSICSFREE.";
+            }
+            recalculatePayment();
+        });
+
+        // ============================================================
+        // INTERACTIVE 3D CARD LIVE AUTO-FILL & FLIP
+        // ============================================================
+        const card3dInner = document.getElementById("card3dInner");
+        const cardHolderInput = document.getElementById("cardHolderInput");
+        const cardNumberInput = document.getElementById("cardNumberInput");
+        const cardExpiryInput = document.getElementById("cardExpiryInput");
+        const cardCvvInput = document.getElementById("cardCvvInput");
+
+        cardHolderInput?.addEventListener("input", () => {
+            const val = cardHolderInput.value.trim().toUpperCase();
+            document.getElementById("displayCardHolder").textContent = val || "STUDENT NAME";
+        });
+
+        cardNumberInput?.addEventListener("input", (e) => {
+            const digits = e.target.value.replace(/\D/g, "").slice(0, 16);
+            const grouped = digits.replace(/(.{4})/g, "$1 ").trim();
+            e.target.value = grouped;
+
+            const padded = digits.padEnd(16, "•");
+            const visualGroups = padded.match(/.{1,4}/g) || ["••••", "••••", "••••", "••••"];
+            document.getElementById("displayCardNumber").textContent = visualGroups.join(" ");
+        });
+
+        cardExpiryInput?.addEventListener("input", (e) => {
+            let digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+            if (digits.length >= 3) {
+                digits = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+            }
+            e.target.value = digits;
+            document.getElementById("displayCardExpiry").textContent = digits || "MM/YY";
+        });
+
+        cardCvvInput?.addEventListener("focus", () => {
+            card3dInner?.classList.add("flipped");
+        });
+
+        cardCvvInput?.addEventListener("blur", () => {
+            card3dInner?.classList.remove("flipped");
+        });
+
+        cardCvvInput?.addEventListener("input", (e) => {
+            const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+            e.target.value = digits;
+            card3dInner?.classList.add("flipped");
+            document.getElementById("displayCardCvv").textContent = digits || "•••";
+        });
+
+        // ============================================================
+        // CARD PAYMENT SUBMIT + NEON GREEN SUCCESS + TOTAL PAID UPDATE
+        // ============================================================
+        document.getElementById("cardPaymentForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            if (selectedUnitIds.size === 0) {
+                alert("කරුණාකර අවම වශයෙන් එක් පාඩමක් හෝ Full Pack එක තෝරන්න.");
+                return;
+            }
+
+            const count = selectedUnitIds.size;
+            const rawTotal = count * UNIT_PRICE;
+            const isFull11 = count === PHYSICS_UNITS.length;
+            let subtotal = isFull11 ? FULL_PACK_PRICE : rawTotal;
+            let finalPayable = subtotal;
+
+            if (activePromo?.type === "free100") finalPayable = 0;
+            else if (activePromo?.type === "percent10") finalPayable = Math.round(subtotal * 0.90);
+
+            const last4 = (cardNumberInput.value.replace(/\D/g, "").slice(-4)) || "0000";
+            const unitListArr = Array.from(selectedUnitIds);
+            const updatedEnrolled = Array.from(new Set([...(currentProfile.enrolledUnits || []), ...unitListArr]));
+            const newTotalPaid = Number(currentProfile.totalPaidCost || 0) + finalPayable;
+
+            const paymentRecord = {
+                uid: currentUser.uid,
+                studentCode: currentProfile.studentCode || "",
+                studentName: currentProfile.name || "",
+                batch: currentProfile.batch || "2027",
+                units: unitListArr,
+                isFullPack: isFull11,
+                promoCode: activePromo ? activePromo.code : "",
+                amount: finalPayable,
+                cardLast4: last4,
+                method: "Credit/Debit Card",
+                status: "paid",
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                await addDoc(collection(db, "payments"), paymentRecord);
+
+                const updatedProfile = {
+                    ...currentProfile,
+                    enrolledUnits: updatedEnrolled,
+                    totalPaidCost: newTotalPaid,
+                    updatedAt: new Date().toISOString()
+                };
+
+                await setDoc(doc(db, "students", currentUser.uid), updatedProfile, { merge: true });
+                localStorage.setItem("jd_student_profile", JSON.stringify(updatedProfile));
+                currentProfile = updatedProfile;
+
+                renderUnitsGrid();
+                updateTotalPaidUI(newTotalPaid);
+                await loadPaymentHistory(currentUser.uid);
+
+                // Show Neon Green Success Animation
+                const successBox = document.getElementById("paymentSuccessBox");
+                document.getElementById("successPaidAmountText").textContent = `Paid: ${formatRs(finalPayable)}`;
+                successBox.classList.add("show");
+                card3dInner?.classList.remove("flipped");
+            } catch (err) {
+                alert("Payment processing error: " + err.message);
+            }
+        });
+
+        async function loadPaymentHistory(uid) {
+            const listEl = document.getElementById("paymentHistoryList");
+            if (!listEl) return;
+            try {
+                const q = query(collection(db, "payments"), where("uid", "==", uid));
+                const snap = await getDocs(q);
+                if (snap.empty) return;
+
+                let sumPaid = 0;
+                const rows = snap.docs.map((d) => {
+                    const p = d.data();
+                    sumPaid += Number(p.amount || 0);
+                    const label = p.isFullPack
+                        ? "All 11 Units (50% OFF Full Pack)"
+                        : `${(p.units || []).length} Unit(s)`;
+                    return `
+                        <div class="history-item">
+                            <div>
+                                <strong style="color:#fff;">${label}</strong>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">${formatRs(p.amount)} • Card •••• ${p.cardLast4 || ""}</div>
+                            </div>
+                            <span class="badge-paid-green"><i class="fa-solid fa-check"></i> Paid</span>
+                        </div>
+                    `;
+                });
+
+                listEl.innerHTML = rows.join("");
+                const baseCost = Number(currentProfile.totalPaidCost || 0);
+                if (sumPaid > baseCost) {
+                    updateTotalPaidUI(sumPaid);
+                }
+            } catch (err) {
+                console.warn("Payment history notice:", err);
+            }
+        }
+
         function renderProfile(profile) {
-            currentProfile = profile;
-            const name = profile.name || "Student";
-            const batch = profile.batch || "2027";
-            const school = (profile.school || "").trim();
-            const phone = profile.phone || "";
-            const code = profile.studentCode || "JD-STUDENT";
+            currentProfile = {
+                totalPaidCost: 0,
+                enrolledUnits: [],
+                ...profile
+            };
+
+            const name = currentProfile.name || "Student";
+            const batch = currentProfile.batch || "2027";
+            const school = (currentProfile.school || "").trim();
+            const phone = currentProfile.phone || "";
+            const code = currentProfile.studentCode || "JD-STUDENT";
 
             document.getElementById("dashStudentName").textContent = name;
             document.getElementById("dashStudentCode").textContent = code;
-            document.getElementById("payRefStudentCode").textContent = code;
             document.getElementById("dashBatchBadge").innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${batch} A/L`;
             document.getElementById("statBatchDisplay").textContent = `${batch} A/L Physics`;
 
@@ -1364,97 +1920,20 @@
             document.getElementById("dashPhoneText").textContent = phone || "Not Set";
 
             const avatarEl = document.getElementById("dashAvatar");
-            if (profile.photoURL) {
-                avatarEl.innerHTML = `<img src="${profile.photoURL}" alt="${name}">`;
+            if (currentProfile.photoURL) {
+                avatarEl.innerHTML = `<img src="${currentProfile.photoURL}" alt="${name}">`;
             } else {
                 avatarEl.textContent = name.charAt(0).toUpperCase();
             }
 
+            updateTotalPaidUI(currentProfile.totalPaidCost || 0);
             renderUnitsGrid();
         }
 
-        async function loadPaymentHistory(uid) {
-            const listEl = document.getElementById("paymentHistoryList");
-            if (!listEl) return;
-            try {
-                const q = query(collection(db, "payments"), where("uid", "==", uid));
-                const snap = await getDocs(q);
-                if (snap.empty) return;
+        // Initialize payment UI defaults
+        renderPaymentChecklist();
+        recalculatePayment();
 
-                let approvedExists = false;
-                listEl.innerHTML = snap.docs.map((d) => {
-                    const p = d.data();
-                    if (p.status === "approved") approvedExists = true;
-                    return `
-                        <div class="history-item">
-                            <div>
-                                <strong style="color:#fff;">${p.packageLabel || p.packageId}</strong>
-                                <div style="font-size:0.75rem; color:var(--text-muted);">Rs. ${p.amount} • Ref: ${p.reference}</div>
-                            </div>
-                            <span class="${p.status === "approved" ? "badge-approved" : "badge-pending"}">
-                                ${p.status === "approved" ? "Approved" : "Pending Review"}
-                            </span>
-                        </div>
-                    `;
-                }).join("");
-
-                if (approvedExists) {
-                    document.getElementById("statPaymentStatus").textContent = "Verified Paid";
-                }
-            } catch (err) {
-                console.warn("Payment history load notice:", err);
-            }
-        }
-
-        // Submit Payment (Phase 3)
-        document.getElementById("submitPaymentBtn")?.addEventListener("click", async () => {
-            if (!currentUser) return;
-            const pkgSelect = document.getElementById("payPackageSelect");
-            const packageId = pkgSelect.value;
-            const packageLabel = pkgSelect.options[pkgSelect.selectedIndex].text;
-            const amount = document.getElementById("payAmountInput").value.trim();
-            const method = document.getElementById("payMethodSelect").value;
-            const reference = document.getElementById("payRefInput").value.trim();
-
-            if (!amount || !reference) {
-                alert("කරුණාකර ගෙවූ මුදල (Amount) සහ රිසිට්පත් අංකය (Reference) ඇතුළත් කරන්න.");
-                return;
-            }
-
-            const paymentPayload = {
-                uid: currentUser.uid,
-                studentCode: currentProfile.studentCode || "",
-                studentName: currentProfile.name || "",
-                studentPhone: currentProfile.phone || "",
-                batch: currentProfile.batch || "2027",
-                packageId,
-                packageLabel,
-                amount: Number(amount),
-                method,
-                reference,
-                status: "pending",
-                createdAt: serverTimestamp()
-            };
-
-            try {
-                await addDoc(collection(db, "payments"), paymentPayload);
-                await loadPaymentHistory(currentUser.uid);
-
-                const waMsg = encodeURIComponent(
-                    `JD SMART PHYSICS - Payment Confirmation\n` +
-                    `Student: ${paymentPayload.studentName} (${paymentPayload.studentCode})\n` +
-                    `Batch: ${paymentPayload.batch} A/L\n` +
-                    `Package: ${packageLabel}\n` +
-                    `Amount: Rs. ${amount}\n` +
-                    `Ref: ${reference}`
-                );
-                window.open(`https://wa.me/94775081599?text=${waMsg}`, "_blank");
-            } catch (err) {
-                alert("Payment save error: " + err.message);
-            }
-        });
-
-        // Cached instant render
         const cached = localStorage.getItem("jd_student_profile");
         if (cached) {
             try { renderProfile(JSON.parse(cached)); } catch (_) {}
@@ -1462,7 +1941,6 @@
             renderUnitsGrid();
         }
 
-        // Firebase Auth State
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 window.location.href = "../login.html";
@@ -1482,7 +1960,6 @@
             }
         });
 
-        // Logout
         document.getElementById("logoutBtn")?.addEventListener("click", async () => {
             localStorage.removeItem("jd_student_profile");
             await signOut(auth);
