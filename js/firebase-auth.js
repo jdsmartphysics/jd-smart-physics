@@ -4,9 +4,6 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
-  linkWithPhoneNumber,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
@@ -46,31 +43,8 @@ function showStatus(msgSi, msgEn, type = "info") {
 }
 
 let pendingGoogleUser = null;
-let phoneConfirmationResult = null;
-let recaptchaVerifier = null;
 
-// Invisible reCAPTCHA setup for Send OTP button
-function ensureRecaptcha() {
-  const sendBtn = document.getElementById("sendOtpBtn");
-  if (!sendBtn) return null;
-
-  if (!recaptchaVerifier) {
-    recaptchaVerifier = new RecaptchaVerifier(auth, "sendOtpBtn", {
-      size: "invisible",
-      callback: () => {},
-      "expired-callback": () => {
-        showStatus(
-          "reCAPTCHA කාලය ඉකුත් විය. නැවත උත්සාහ කරන්න.",
-          "reCAPTCHA expired. Please try again.",
-          "error"
-        );
-      }
-    });
-  }
-  return recaptchaVerifier;
-}
-
-// Move Register UI from Step 1 (Google) -> Step 2 (Phone OTP)
+// Move Register UI from Step 1 (Google) -> Step 2 (WhatsApp / Mobile Details)
 function openRegisterStep2(user) {
   pendingGoogleUser = user;
 
@@ -97,14 +71,19 @@ function openRegisterStep2(user) {
   }
 }
 
-// Save student record and redirect to Dashboard
+// Save student record to Firestore & redirect to Dashboard
 async function completeStudentSession(user, phoneE164, batch) {
+  const cleanDigits = phoneE164.replace(/\D/g, "");
+  const whatsappLink = cleanDigits ? `https://wa.me/${cleanDigits}` : "";
+
   const studentRecord = {
     uid: user.uid,
     name: user.displayName || "Student",
     email: user.email || "",
-    phone: phoneE164 || user.phoneNumber || "",
+    phone: phoneE164,
+    whatsappLink: whatsappLink,
     batch: batch || "2027",
+    verifiedVia: "google+whatsapp",
     updatedAt: new Date().toISOString()
   };
 
@@ -121,12 +100,18 @@ async function completeStudentSession(user, phoneE164, batch) {
       { merge: true }
     );
   } catch (err) {
-    console.warn("Firestore save notice:", err);
+    console.error("Firestore save error:", err);
+    showStatus(
+      `දත්ත සුරැකීමේ දෝෂයකි: ${err.code || err.message}`,
+      `Database save error: ${err.code || err.message}`,
+      "error"
+    );
+    return;
   }
 
   showStatus(
-    "සාර්ථකව තහවුරු විය! Student Dashboard වෙත යොමු කෙරේ...",
-    "Verified! Redirecting to Student Dashboard...",
+    "ලියාපදිංචිය සාර්ථකයි! Student Dashboard වෙත යොමු කෙරේ...",
+    "Registration complete! Redirecting to Student Dashboard...",
     "info"
   );
 
@@ -150,8 +135,8 @@ document.getElementById("googleRegisterBtn")?.addEventListener("click", async ()
 
     openRegisterStep2(user);
     showStatus(
-      "Google ගිණුම සම්බන්ධ විය. දැන් ඔබගේ දුරකථන අංකයට OTP එවන්න.",
-      "Google connected. Now send OTP to your mobile number.",
+      "Google ගිණුම සම්බන්ධ විය. දැන් ඔබගේ WhatsApp අංකය ඇතුළත් කර තහවුරු කරන්න.",
+      "Google connected. Now enter and confirm your WhatsApp number.",
       "info"
     );
   } catch (error) {
@@ -173,12 +158,12 @@ document.getElementById("googleLoginBtn")?.addEventListener("click", async () =>
     const snap = await getDoc(doc(db, "students", user.uid));
     const existingData = snap.exists() ? snap.data() : {};
 
-    if (!existingData.phone && !user.phoneNumber) {
+    if (!existingData.phone) {
       document.getElementById("tabRegister")?.click();
       openRegisterStep2(user);
       showStatus(
-        "කරුණාකර පළමුව ඔබගේ දුරකථන අංකය තහවුරු කරන්න.",
-        "Please verify your mobile number first.",
+        "කරුණාකර පළමුව ඔබගේ WhatsApp දුරකථන අංකය ඇතුළත් කරන්න.",
+        "Please enter your WhatsApp mobile number first.",
         "error"
       );
       return;
@@ -186,7 +171,7 @@ document.getElementById("googleLoginBtn")?.addEventListener("click", async () =>
 
     await completeStudentSession(
       user,
-      existingData.phone || user.phoneNumber,
+      existingData.phone,
       existingData.batch || "2027"
     );
   } catch (error) {
@@ -198,94 +183,47 @@ document.getElementById("googleLoginBtn")?.addEventListener("click", async () =>
   }
 });
 
-// 3. Send SMS OTP (+94 format)
+// 3. Confirm WhatsApp / Mobile Number & Complete Registration
 document.getElementById("sendOtpBtn")?.addEventListener("click", async () => {
+  const activeUser = pendingGoogleUser || auth.currentUser;
+  if (!activeUser) {
+    showStatus(
+      "කරුණාකර පළමුව Google ගිණුම සම්බන්ධ කරන්න.",
+      "Please connect your Google account first.",
+      "error"
+    );
+    return;
+  }
+
   const rawPhone = (document.getElementById("regPhoneInput")?.value || "").replace(/\D/g, "");
   const nineDigits = rawPhone.length === 10 && rawPhone.startsWith("0")
     ? rawPhone.slice(1)
     : rawPhone;
 
-  if (!/^7\d{8}$/.test(nineDigits)) {
+  // Validate Sri Lankan mobile prefix (070, 071, 072, 074, 075, 076, 077, 078)
+  if (!/^7[01245678]\d{7}$/.test(nineDigits)) {
     showStatus(
-      "නිවැරදි ශ්‍රී ලංකා දුරකථන අංකයක් ඇතුළත් කරන්න (උදා: 712345678).",
-      "Enter a valid Sri Lankan mobile number (e.g., 712345678).",
+      "නිවැරදි ශ්‍රී ලංකා WhatsApp / Mobile අංකයක් ඇතුළත් කරන්න (උදා: 712345678).",
+      "Enter a valid Sri Lankan WhatsApp / Mobile number (e.g., 712345678).",
       "error"
     );
     return;
   }
 
   const phoneE164 = `+94${nineDigits}`;
+  const batch = document.getElementById("studentBatchSelect")?.value || "2027";
 
-  try {
-    const verifier = ensureRecaptcha();
-    showStatus(
-      `${phoneE164} අංකයට OTP කේතය යවමින් පවතී...`,
-      `Sending OTP to ${phoneE164}...`,
-      "info"
-    );
+  const btn = document.getElementById("sendOtpBtn");
+  if (btn) btn.disabled = true;
 
-    if (auth.currentUser) {
-      phoneConfirmationResult = await linkWithPhoneNumber(auth.currentUser, phoneE164, verifier);
-    } else {
-      phoneConfirmationResult = await signInWithPhoneNumber(auth, phoneE164, verifier);
-    }
+  showStatus(
+    `${phoneE164} WhatsApp අංකය සුරකිමින් පවතී...`,
+    `Saving ${phoneE164} WhatsApp number...`,
+    "info"
+  );
 
-    const otpBox = document.getElementById("otpVerifyBox");
-    if (otpBox) otpBox.style.display = "block";
-    document.querySelector(".otp-box")?.focus();
-
-    showStatus(
-      `${phoneE164} වෙත SMS OTP කේතය යවන ලදී.`,
-      `6-digit OTP sent to ${phoneE164}.`,
-      "info"
-    );
-  } catch (error) {
-    showStatus(
-      `OTP යැවීමට නොහැකි විය: ${error.code || error.message}`,
-      `Failed to send OTP: ${error.code || error.message}`,
-      "error"
-    );
-  }
-});
-
-// 4. Verify 6-Digit OTP & Finish Registration
-document.getElementById("verifyOtpBtn")?.addEventListener("click", async () => {
-  const otpBoxes = document.querySelectorAll(".otp-box");
-  const code = Array.from(otpBoxes).map((b) => b.value.trim()).join("");
-
-  if (code.length < 6) {
-    showStatus(
-      "කරුණාකර ඉලක්කම් 6ක OTP කේතය ඇතුළත් කරන්න.",
-      "Please enter all 6 OTP digits.",
-      "error"
-    );
-    return;
-  }
-
-  if (!phoneConfirmationResult) {
-    showStatus(
-      "මුලින්ම OTP කේතය යවන්න.",
-      "Please request an OTP code first.",
-      "error"
-    );
-    return;
-  }
-
-  try {
-    showStatus("OTP කේතය තහවුරු කරමින් පවතී...", "Verifying OTP code...", "info");
-    const cred = await phoneConfirmationResult.confirm(code);
-    const activeUser = cred.user || pendingGoogleUser || auth.currentUser;
-    const batch = document.getElementById("studentBatchSelect")?.value || "2027";
-    const phoneE164 = activeUser?.phoneNumber || "";
-
-    await completeStudentSession(activeUser, phoneE164, batch);
-  } catch (error) {
-    showStatus(
-      `වැරදි OTP කේතයකි හෝ කාලය ඉකුත් වී ඇත (${error.code || ""}).`,
-      `Invalid or expired OTP (${error.code || ""}).`,
-      "error"
-    );
-  }
+  await completeStudentSession(activeUser, phoneE164, batch);
+  if (btn) btn.disabled = false;
 });
 
 onAuthStateChanged(auth, () => {});
