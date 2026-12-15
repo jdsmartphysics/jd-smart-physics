@@ -262,7 +262,6 @@
         }
 
         .unit-card {
-            padding: 22px;
             border-radius: 20px;
             background: rgba(16, 20, 31, 0.74);
             border: 1px solid var(--glass-border);
@@ -273,13 +272,54 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
         }
 
         .unit-card:hover {
             transform: translateY(-4px);
             border-color: rgba(0, 255, 136, 0.5);
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 136, 0.14);
+        }
+
+        .unit-thumb-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #080c14;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .unit-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .unit-thumb-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 0.76rem;
+        }
+
+        .unit-thumb-placeholder i {
+            font-size: 1.8rem;
+            color: rgba(0, 255, 136, 0.55);
+        }
+
+        .unit-card-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            justify-content: space-between;
         }
 
         .unit-card-top {
@@ -291,9 +331,9 @@
 
         .unit-num-pill {
             font-family: var(--font-display);
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            padding: 5px 12px;
+            padding: 4px 11px;
             border-radius: 999px;
             background: rgba(0, 255, 136, 0.14);
             color: var(--neon-green);
@@ -301,7 +341,7 @@
         }
 
         .unit-status-pill {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 999px;
@@ -321,14 +361,14 @@
         }
 
         .unit-card h3 {
-            font-size: 1.06rem;
+            font-size: 1.04rem;
             font-weight: 700;
             color: #ffffff;
             line-height: 1.4;
         }
 
         .unit-card .unit-en-sub {
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: var(--text-muted);
         }
 
@@ -336,9 +376,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-top: 12px;
+            padding-top: 10px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #cbd5e1;
         }
 
@@ -406,7 +446,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 24px;
+            padding: 20px;
             margin-bottom: 16px;
             position: relative;
         }
@@ -417,12 +457,22 @@
             border: none;
         }
 
+        .stage-thumb-preview {
+            max-height: 145px;
+            width: auto;
+            max-width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
         .subparts-list-card {
             padding: 20px;
             border-radius: 22px;
             background: rgba(16, 20, 31, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            max-height: 620px;
+            max-height: 640px;
             overflow-y: auto;
         }
 
@@ -431,7 +481,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 13px 15px;
+            padding: 11px 13px;
             border-radius: 14px;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -456,39 +506,42 @@
             gap: 12px;
         }
 
-        .ep-num {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.08);
+        .subpart-mini-thumb {
+            width: 56px;
+            height: 34px;
+            border-radius: 7px;
+            background: #090d16;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: var(--font-display);
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: #ffffff;
             flex-shrink: 0;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--neon-green);
         }
 
-        .subpart-item.playing .ep-num {
-            background: var(--neon-green);
-            color: #040806;
+        .subpart-mini-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .subpart-title h4 {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #ffffff;
             margin-bottom: 2px;
         }
 
         .subpart-title span {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--text-muted);
         }
 
         /* ==========================================
-           6. FREE CLASSES & TUTES CARDS
+           6. FREE VIDEOS & TUTES CARDS
         ========================================== */
         .resources-grid {
             display: grid;
@@ -497,20 +550,46 @@
         }
 
         .res-card {
-            padding: 22px;
             border-radius: 20px;
             background: rgba(16, 20, 31, 0.72);
             border: 1px solid var(--glass-border);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 16px;
+            overflow: hidden;
             transition: var(--transition-fast);
         }
 
         .res-card:hover {
             transform: translateY(-4px);
             border-color: rgba(0, 255, 136, 0.4);
+        }
+
+        .res-thumb-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #080c14;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .res-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .res-card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            flex: 1;
         }
 
         .res-tag {
@@ -966,7 +1045,7 @@
                 </div>
             </div>
 
-            <!-- 2. Quick Overview Stats (Includes Total Paid Cost) -->
+            <!-- 2. Quick Overview Stats -->
             <div class="dash-stats-grid">
                 <div class="dash-stat-card">
                     <div class="stat-icon-box green"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -1023,6 +1102,7 @@
 
             <!-- =========================================================
                  TAB 1: PAID CLASSES & VIDEOS (11 UNITS -> 10 SUB-PARTS)
+                 YouTube වෙත redirect නොවී Dashboard එක ඇතුළේම Play වේ
             ========================================================== -->
             <div class="p-section active" id="secPaidUnits">
                 <div id="unitsListContainer">
@@ -1032,9 +1112,9 @@
                                 data-en="A/L Physics - All 11 Syllabus Units (Paid Class & Video Lessons)">
                                 A/L භෞතික විද්‍යාව - සම්පූර්ණ පාඩම් 11 (Paid Class & Video Lessons)
                             </h2>
-                            <p data-si="එක් පාඩමක් Rs. 4,000 /= • Full Pack (පාඩම් 11ම) 50% OFF (Rs. 22,000 /=). පාඩමක් click කර අනු කොටස් 10 නරඹන්න."
-                               data-en="Rs. 4,000 per unit • 50% OFF Full Pack (All 11 Units = Rs. 22,000). Click a unit to view 10 sub-parts.">
-                                එක් පාඩමක් Rs. 4,000 /= • Full Pack (පාඩම් 11ම) 50% OFF (Rs. 22,000 /=). පාඩමක් click කර අනු කොටස් 10 නරඹන්න.
+                            <p data-si="Paid Videos මෙම වෙබ් පිටුව ඇතුළේම Play වේ (YouTube වෙත redirect නොවේ). පාඩමක් click කර අනු කොටස් 10 නරඹන්න."
+                               data-en="Paid videos play right inside this dashboard without redirecting to YouTube. Click a unit to view 10 sub-parts.">
+                                Paid Videos මෙම වෙබ් පිටුව ඇතුළේම Play වේ (YouTube වෙත redirect නොවේ). පාඩමක් click කර අනු කොටස් 10 නරඹන්න.
                             </p>
                         </div>
                         <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPayments')">
@@ -1046,7 +1126,7 @@
                     <div class="units-grid" id="unitsGrid"></div>
                 </div>
 
-                <!-- Unit Detail View (10 Sub-parts Video Player) -->
+                <!-- Unit Detail View (10 Sub-parts + In-Page Video Player) -->
                 <div class="unit-detail-view" id="unitDetailView">
                     <button type="button" class="back-units-btn" id="backToUnitsBtn">
                         <i class="fa-solid fa-arrow-left"></i>
@@ -1057,22 +1137,16 @@
                         <div class="video-stage-card">
                             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
                                 <span class="unit-num-pill" id="detailUnitBadge">UNIT 01</span>
-                                <span class="unit-status-pill unlocked" id="detailAccessBadge">Free Preview</span>
+                                <span class="unit-status-pill unlocked" id="detailAccessBadge">Unlocked</span>
                             </div>
 
                             <h2 id="detailUnitTitle" style="font-size:1.3rem; color:#fff; margin-bottom:14px;">Unit Title</h2>
 
-                            <div class="video-frame-box" id="videoPlayerBox">
-                                <i class="fa-solid fa-circle-play" style="font-size:3.2rem; color:var(--neon-green); margin-bottom:12px;"></i>
-                                <h3 id="nowPlayingTitle" style="color:#fff; margin-bottom:6px;">Part 01 - හැඳින්වීම සහ මූලික සිද්ධාන්ත</h3>
-                                <p id="nowPlayingDesc" style="color:var(--text-muted); font-size:0.86rem; max-width:440px;">
-                                    දකුණු පස ලැයිස්තුවෙන් අනු කොටසක් (Part 01 - 10) තෝරා වීඩියෝ පාඩම නරඹන්න.
-                                </p>
-                            </div>
+                            <div class="video-frame-box" id="videoPlayerBox"></div>
 
                             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
                                 <span style="font-size:0.82rem; color:var(--text-muted);" id="detailSubpartMeta">
-                                    Part 01 of 10 • HD Video Lesson
+                                    Part 01 of 10 • In-Portal Player
                                 </span>
                                 <button type="button" class="res-btn red" id="unlockThisUnitBtn" style="display:none;">
                                     <i class="fa-solid fa-credit-card"></i>
@@ -1085,8 +1159,8 @@
                             <h3 style="color:#fff; font-size:1.05rem; margin-bottom:4px;" data-si="පාඩමේ අනු කොටස් 10 (Sub-Lessons)" data-en="10 Sub-Lessons (Episodes)">
                                 පාඩමේ අනු කොටස් 10 (Sub-Lessons)
                             </h3>
-                            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;" data-si="Part 01 නොමිලේ නැරඹිය හැක (Free Preview)" data-en="Part 01 is available as a Free Preview">
-                                Part 01 නොමිලේ නැරඹිය හැක (Free Preview)
+                            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;" data-si="අනු කොටසක් click කළ විට මෙහිම Video Player එකේ play වේ." data-en="Click any sub-lesson to play right inside the portal.">
+                                අනු කොටසක් click කළ විට මෙහිම Video Player එකේ play වේ.
                             </p>
                             <div id="subpartsListContainer"></div>
                         </div>
@@ -1096,6 +1170,7 @@
 
             <!-- =========================================================
                  TAB 2: FREE CLASSES & FREE VIDEOS
+                 Custom Thumbnail + Click කළ විට YouTube වෙත Redirect වේ
             ========================================================== -->
             <div class="p-section" id="secFreeClasses">
                 <div class="sec-banner-bar">
@@ -1104,59 +1179,14 @@
                             data-en="Free Live Classes & Free Video Lessons">
                             නොමිලේ පැවැත්වෙන පන්ති සහ වීඩියෝ පාඩම් (Free Classes & Videos)
                         </h2>
-                        <p data-si="ලියාපදිංචි වූ සියලුම සිසුන්ට කිසිදු ගාස්තුවකින් තොරව සම්බන්ධ විය හැකි පන්ති සහ පාඩම්."
-                           data-en="Complimentary live sessions, practical demos, and revision videos for all registered students.">
-                            ලියාපදිංචි වූ සියලුම සිසුන්ට කිසිදු ගාස්තුවකින් තොරව සම්බන්ධ විය හැකි පන්ති සහ පාඩම්.
+                        <p data-si="Free Videos මත click කළ විට Custom Thumbnail සමඟ YouTube වෙත redirect වේ."
+                           data-en="Clicking a free video with its custom thumbnail redirects you to YouTube.">
+                            Free Videos මත click කළ විට Custom Thumbnail සමඟ YouTube වෙත redirect වේ.
                         </p>
                     </div>
                 </div>
 
-                <div class="resources-grid">
-                    <div class="res-card">
-                        <div>
-                            <span class="res-tag">FREE LIVE SEMINAR</span>
-                            <h3 data-si="සතිපතා නොමිලේ පැවැත්වෙන Zoom සම්මන්ත්‍රණය" data-en="Weekly Free Zoom Seminar">සතිපතා නොමිලේ පැවැත්වෙන Zoom සම්මන්ත්‍රණය</h3>
-                            <p data-si="විභාග ඉලක්කගත විශේෂ ගැටළු විසඳීම සහ Smart Short Methods පුහුණුව."
-                               data-en="Exam-targeted problem solving and Smart Short Methods live training.">
-                                විභාග ඉලක්කගත විශේෂ ගැටළු විසඳීම සහ Smart Short Methods පුහුණුව.
-                            </p>
-                        </div>
-                        <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Free%20Zoom%20Seminar%20link." target="_blank" class="res-btn">
-                            <i class="fa-solid fa-video"></i>
-                            <span data-si="Free Zoom Link එක ලබාගන්න" data-en="Join Free Zoom Class">Free Zoom Link එක ලබාගන්න</span>
-                        </a>
-                    </div>
-
-                    <div class="res-card">
-                        <div>
-                            <span class="res-tag live">FREE VIDEO SERIES</span>
-                            <h3 data-si="ප්‍රායෝගික පරීක්ෂණ (A/L Physics Practicals)" data-en="A/L Physics Practicals Video Series">ප්‍රායෝගික පරීක්ෂණ (A/L Physics Practicals)</h3>
-                            <p data-si="විභාගයට අනිවාර්ය ප්‍රායෝගික පරීක්ෂණ සියල්ල පැහැදිලි විවරණ සහිතව නොමිලේ නරඹන්න."
-                               data-en="Watch essential A/L Physics practical demonstrations with clear explanations.">
-                                විභාගයට අනිවාර්ය ප්‍රායෝගික පරීක්ෂණ සියල්ල පැහැදිලි විවරණ සහිතව නොමිලේ නරඹන්න.
-                            </p>
-                        </div>
-                        <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPaidUnits'); window.openUnitDetail(0);">
-                            <i class="fa-brands fa-youtube"></i>
-                            <span data-si="Unit 01 Free Preview නරඹන්න" data-en="Watch Unit 01 Free Preview">Unit 01 Free Preview නරඹන්න</span>
-                        </button>
-                    </div>
-
-                    <div class="res-card">
-                        <div>
-                            <span class="res-tag">FREE PAST PAPER REVIEW</span>
-                            <h3 data-si="පසුගිය විභාග MCQ විවරණ (Past Paper Reviews)" data-en="Past Paper MCQ Video Reviews">පසුගිය විභාග MCQ විවරණ (Past Paper Reviews)</h3>
-                            <p data-si="තත්පර 30න් MCQ විසඳන Smart කෙටි ක්‍රම ඇතුළත් නොමිලේ වීඩියෝ පාඩම් මාලාව."
-                               data-en="Free video lessons teaching smart shortcuts to solve MCQs under 30 seconds.">
-                                තත්පර 30න් MCQ විසඳන Smart කෙටි ක්‍රම ඇතුළත් නොමිලේ වීඩියෝ පාඩම් මාලාව.
-                            </p>
-                        </div>
-                        <a href="https://www.youtube.com" target="_blank" class="res-btn">
-                            <i class="fa-solid fa-play"></i>
-                            <span data-si="YouTube නාලිකාවට පිවිසෙන්න" data-en="Open YouTube Channel">YouTube නාලිකාවට පිවිසෙන්න</span>
-                        </a>
-                    </div>
-                </div>
+                <div class="resources-grid" id="freeVideosGrid"></div>
             </div>
 
             <!-- =========================================================
@@ -1165,33 +1195,37 @@
             <div class="p-section" id="secTutesPapers">
                 <div class="resources-grid">
                     <div class="res-card">
-                        <div>
-                            <span class="res-tag">PDF TUTES</span>
-                            <h3 data-si="සිද්ධාන්ත නිබන්ධන (Theory Tutes Pack)" data-en="Theory Printed & Digital Tutes">සිද්ධාන්ත නිබන්ධන (Theory Tutes Pack)</h3>
-                            <p data-si="පාඩම් 11ටම අදාළ සිද්ධාන්ත නිබන්ධන සහ අභ්‍යාස පොත් PDF ලෙස ලබාගන්න."
-                               data-en="Download digital PDF theory tutes and workbooks for all 11 units.">
-                                පාඩම් 11ටම අදාළ සිද්ධාන්ත නිබන්ධන සහ අභ්‍යාස පොත් PDF ලෙස ලබාගන්න.
-                            </p>
+                        <div class="res-card-body">
+                            <div>
+                                <span class="res-tag">PDF TUTES</span>
+                                <h3 data-si="සිද්ධාන්ත නිබන්ධන (Theory Tutes Pack)" data-en="Theory Printed & Digital Tutes">සිද්ධාන්ත නිබන්ධන (Theory Tutes Pack)</h3>
+                                <p data-si="පාඩම් 11ටම අදාළ සිද්ධාන්ත නිබන්ධන සහ අභ්‍යාස පොත් PDF ලෙස ලබාගන්න."
+                                   data-en="Download digital PDF theory tutes and workbooks for all 11 units.">
+                                    පාඩම් 11ටම අදාළ සිද්ධාන්ත නිබන්ධන සහ අභ්‍යාස පොත් PDF ලෙස ලබාගන්න.
+                                </p>
+                            </div>
+                            <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes." target="_blank" class="res-btn">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span data-si="Tutes PDF ලබාගන්න" data-en="Get Tutes PDF">Tutes PDF ලබාගන්න</span>
+                            </a>
                         </div>
-                        <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes." target="_blank" class="res-btn">
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                            <span data-si="Tutes PDF ලබාගන්න" data-en="Get Tutes PDF">Tutes PDF ලබාගන්න</span>
-                        </a>
                     </div>
 
                     <div class="res-card">
-                        <div>
-                            <span class="res-tag live">PAST & MODEL PAPERS</span>
-                            <h3 data-si="ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු (Marking Schemes)" data-en="Target Papers & Marking Schemes">ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු (Marking Schemes)</h3>
-                            <p data-si="සතිපතා Paper Class ප්‍රශ්න පත්‍ර සහ සම්පූර්ණ ලකුණු දීමේ පටිපාටි."
-                               data-en="Weekly Paper Class question papers and detailed marking schemes.">
-                                සතිපතා Paper Class ප්‍රශ්න පත්‍ර සහ සම්පූර්ණ ලකුණු දීමේ පටිපාටි.
-                            </p>
+                        <div class="res-card-body">
+                            <div>
+                                <span class="res-tag live">PAST & MODEL PAPERS</span>
+                                <h3 data-si="ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු (Marking Schemes)" data-en="Target Papers & Marking Schemes">ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු (Marking Schemes)</h3>
+                                <p data-si="සතිපතා Paper Class ප්‍රශ්න පත්‍ර සහ සම්පූර්ණ ලකුණු දීමේ පටිපාටි."
+                                   data-en="Weekly Paper Class question papers and detailed marking schemes.">
+                                    සතිපතා Paper Class ප්‍රශ්න පත්‍ර සහ සම්පූර්ණ ලකුණු දීමේ පටිපාටි.
+                                </p>
+                            </div>
+                            <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Model%20Papers." target="_blank" class="res-btn red">
+                                <i class="fa-solid fa-download"></i>
+                                <span data-si="ප්‍රශ්න පත්‍ර ලබාගන්න" data-en="Download Papers">ප්‍රශ්න පත්‍ර ලබාගන්න</span>
+                            </a>
                         </div>
-                        <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Model%20Papers." target="_blank" class="res-btn red">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-si="ප්‍රශ්න පත්‍ර ලබාගන්න" data-en="Download Papers">ප්‍රශ්න පත්‍ර ලබාගන්න</span>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -1246,7 +1280,6 @@
 
                         <div class="unit-select-chips" id="paymentUnitsChecklist"></div>
 
-                        <!-- Discount / Promo Code Box -->
                         <label style="font-size:0.82rem; font-weight:700; color:#dce2f0; display:block; margin-bottom:6px;">
                             Discount / Promo Code
                         </label>
@@ -1258,7 +1291,6 @@
                         </div>
                         <div id="promoFeedbackMsg" style="font-size:0.78rem; margin-top:-10px; margin-bottom:14px; color:var(--neon-green);"></div>
 
-                        <!-- Price Breakdown -->
                         <div class="price-summary-box">
                             <div class="price-line">
                                 <span>Selected Units (<span id="summaryUnitCount">0</span>)</span>
@@ -1292,10 +1324,8 @@
                             </div>
                         </div>
 
-                        <!-- 3D Flipping Card -->
                         <div class="card-3d-scene">
                             <div class="card-3d-inner" id="card3dInner">
-                                <!-- Front Face -->
                                 <div class="card-face">
                                     <div style="display:flex; justify-content:space-between; align-items:center;">
                                         <span style="font-family:var(--font-display); font-size:0.72rem; color:var(--neon-green); letter-spacing:1.2px;">
@@ -1320,7 +1350,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Back Face (Flips when CVV is entered/focused) -->
                                 <div class="card-face card-face-back">
                                     <div class="card-mag-strip"></div>
                                     <div class="card-cvv-zone">
@@ -1363,7 +1392,6 @@
                             </button>
                         </form>
 
-                        <!-- Neon Green Payment Success Animation -->
                         <div class="payment-success-box" id="paymentSuccessBox">
                             <div class="neon-check-ring">
                                 <i class="fa-solid fa-check"></i>
@@ -1436,31 +1464,68 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        const UNIT_PRICE = 4000; // Rs. 4,000 per unit
-        const FULL_PACK_PRICE = 22000; // 50% OFF on 11 units (44,000 -> 22,000)
+        const UNIT_PRICE = 4000;
+        const FULL_PACK_PRICE = 22000;
 
-        // 11 A/L Physics Units (Each with 10 sub-parts)
+        // ============================================================
+        // FREE VIDEOS CONFIG (Thumbnail + Click කළ විට YouTube වෙත Redirect වේ)
+        // youtubeUrl / youtubeId දැමූ විට click කළ ගමන් YouTube වෙත යයි
+        // thumbnail: "" තුළ ඔබේ thumbnail image URL එක හෝ path එක දාන්න
+        // ============================================================
+        const FREE_VIDEO_LESSONS = [
+            {
+                id: "free01",
+                tag: "FREE VIDEO • YOUTUBE",
+                titleSi: "A/L Physics Practicals - සම්පූර්ණ හැඳින්වීම",
+                descSi: "ප්‍රායෝගික පරීක්ෂණ වල වැදගත් කරුණු සහ ගණනය කිරීම් සරලව.",
+                thumbnail: "", // උදා: "../assets/images/free-thumb-1.jpg"
+                youtubeUrl: "https://www.youtube.com"
+            },
+            {
+                id: "free02",
+                tag: "FREE MCQ REVIEW • YOUTUBE",
+                titleSi: "Past Paper MCQ Smart Shortcuts",
+                descSi: "බහුවරණ ප්‍රශ්න ඉක්මනින් හා නිවැරදිව විසඳන ක්‍රම.",
+                thumbnail: "", // උදා: "../assets/images/free-thumb-2.jpg"
+                youtubeUrl: "https://www.youtube.com"
+            },
+            {
+                id: "free03",
+                tag: "FREE SEMINAR • YOUTUBE",
+                titleSi: "Free Live Seminar Recording",
+                descSi: "සම්මන්ත්‍රණයේ පටිගත කළ වීඩියෝ පාඩම YouTube හරහා නරඹන්න.",
+                thumbnail: "", // උදා: "../assets/images/free-thumb-3.jpg"
+                youtubeUrl: "https://www.youtube.com"
+            }
+        ];
+
+        // ============================================================
+        // 11 PAID / SYLLABUS UNITS (EACH WITH 10 SUB-PARTS)
+        // - thumbnail: පාඩමට හෝ එක් එක් අනු කොටසට thumbnail image URL/path දාන්න
+        // - youtubeId: YouTube Video ID (උදා: "dQw4w9WgXcQ") දැමූ විට
+        //   Paid videos YouTube වෙත redirect නොවී මෙම පිටුව ඇතුළේම Play වේ
+        // ============================================================
         const PHYSICS_UNITS = [
-            { id: "unit01", num: "UNIT 01", si: "මිනුම්", en: "Measurement", freeAll: true },
-            { id: "unit02", num: "UNIT 02", si: "යාන්ත්‍ර විද්‍යාව", en: "Mechanics", freeAll: false },
-            { id: "unit03", num: "UNIT 03", si: "දෝලන හා තරංග", en: "Oscillations & Waves", freeAll: false },
-            { id: "unit04", num: "UNIT 04", si: "තාප භෞතික විද්‍යාව", en: "Thermal Physics", freeAll: false },
-            { id: "unit05", num: "UNIT 05", si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", en: "Gravitational Fields", freeAll: false },
-            { id: "unit06", num: "UNIT 06", si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", en: "Electrostatic Fields", freeAll: false },
-            { id: "unit07", num: "UNIT 07", si: "චුම්බක ක්ෂේත්‍ර", en: "Magnetic Fields", freeAll: false },
-            { id: "unit08", num: "UNIT 08", si: "ධාරා විද්‍යුතය", en: "Current Electricity", freeAll: false },
-            { id: "unit09", num: "UNIT 09", si: "ඉලෙක්ට්‍රොනික විද්‍යාව", en: "Electronics", freeAll: false },
-            { id: "unit10", num: "UNIT 10", si: "පදාර්ථයේ යාන්ත්‍රික ගුණ", en: "Mechanical Properties of Matter", freeAll: false },
-            { id: "unit11", num: "UNIT 11", si: "පදාර්ථය හා විකිරණය", en: "Matter & Radiation", freeAll: false }
+            { id: "unit01", num: "UNIT 01", si: "මිනුම්", en: "Measurement", thumbnail: "", freeAll: false },
+            { id: "unit02", num: "UNIT 02", si: "යාන්ත්‍ර විද්‍යාව", en: "Mechanics", thumbnail: "", freeAll: false },
+            { id: "unit03", num: "UNIT 03", si: "දෝලන හා තරංග", en: "Oscillations & Waves", thumbnail: "", freeAll: false },
+            { id: "unit04", num: "UNIT 04", si: "තාප භෞතික විද්‍යාව", en: "Thermal Physics", thumbnail: "", freeAll: false },
+            { id: "unit05", num: "UNIT 05", si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", en: "Gravitational Fields", thumbnail: "", freeAll: false },
+            { id: "unit06", num: "UNIT 06", si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", en: "Electrostatic Fields", thumbnail: "", freeAll: false },
+            { id: "unit07", num: "UNIT 07", si: "චුම්බක ක්ෂේත්‍ර", en: "Magnetic Fields", thumbnail: "", freeAll: false },
+            { id: "unit08", num: "UNIT 08", si: "ධාරා විද්‍යුතය", en: "Current Electricity", thumbnail: "", freeAll: false },
+            { id: "unit09", num: "UNIT 09", si: "ඉලෙක්ට්‍රොනික විද්‍යාව", en: "Electronics", thumbnail: "", freeAll: false },
+            { id: "unit10", num: "UNIT 10", si: "පදාර්ථයේ යාන්ත්‍රික ගුණ", en: "Mechanical Properties of Matter", thumbnail: "", freeAll: false },
+            { id: "unit11", num: "UNIT 11", si: "පදාර්ථය හා විකිරණය", en: "Matter & Radiation", thumbnail: "", freeAll: false }
         ].map((u) => ({
             ...u,
             subparts: Array.from({ length: 10 }, (_, idx) => ({
                 partNo: idx + 1,
-                titleSi: `කොටස ${String(idx + 1).padStart(2, "0")} - ${u.si} (Theory & Examples)`,
-                titleEn: `Part ${String(idx + 1).padStart(2, "0")} - ${u.en} Lesson`,
+                titleSi: `කොටස ${String(idx + 1).padStart(2, "0")} - ${u.si}`,
+                titleEn: `Part ${String(idx + 1).padStart(2, "0")} - ${u.en}`,
                 duration: "1 hr 45 min",
-                isFreePreview: u.freeAll || idx === 0,
-                youtubeId: ""
+                thumbnail: u.thumbnail || "", // අවශ්‍ය නම් එක් එක් කොටසට වෙනම thumbnail දාන්න
+                youtubeId: "" // YouTube Video ID එක මෙතනට දාන්න (Dashboard ඇතුළේ Play වේ)
             }))
         }));
 
@@ -1468,7 +1533,7 @@
         let currentProfile = { totalPaidCost: 0, enrolledUnits: [] };
         let activeUnitIndex = 0;
         let selectedUnitIds = new Set();
-        let activePromo = null; // { code, type: 'percent10' | 'free100' }
+        let activePromo = null;
 
         function formatRs(val) {
             return `Rs. ${Number(val || 0).toLocaleString("en-US")} /=`;
@@ -1487,6 +1552,34 @@
             return enrolled.includes("ALL") || enrolled.includes(unit.id);
         }
 
+        function renderFreeVideosGrid() {
+            const grid = document.getElementById("freeVideosGrid");
+            if (!grid) return;
+
+            grid.innerHTML = FREE_VIDEO_LESSONS.map((fv) => {
+                const thumbHtml = fv.thumbnail
+                    ? `<img src="${fv.thumbnail}" alt="${fv.titleSi}">`
+                    : `<div class="unit-thumb-placeholder"><i class="fa-brands fa-youtube" style="color:#ff2a55;"></i><span>Free Video Thumbnail</span></div>`;
+
+                return `
+                    <div class="res-card">
+                        <div class="res-thumb-box">${thumbHtml}</div>
+                        <div class="res-card-body">
+                            <div>
+                                <span class="res-tag">${fv.tag}</span>
+                                <h3>${fv.titleSi}</h3>
+                                <p>${fv.descSi}</p>
+                            </div>
+                            <a href="${fv.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="res-btn red">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>Watch on YouTube</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
         function renderUnitsGrid() {
             const grid = document.getElementById("unitsGrid");
             if (!grid) return;
@@ -1495,22 +1588,30 @@
             grid.innerHTML = PHYSICS_UNITS.map((unit, idx) => {
                 const unlocked = isUnitUnlocked(unit);
                 if (unlocked) unlockedCount++;
+
+                const thumbHtml = unit.thumbnail
+                    ? `<img src="${unit.thumbnail}" alt="${unit.si}">`
+                    : `<div class="unit-thumb-placeholder"><i class="fa-solid fa-photo-film"></i><span>${unit.num} Thumbnail</span></div>`;
+
                 return `
                     <div class="unit-card" onclick="window.openUnitDetail(${idx})">
-                        <div class="unit-card-top">
-                            <span class="unit-num-pill">${unit.num}</span>
-                            <span class="unit-status-pill ${unlocked ? "unlocked" : "locked"}">
-                                <i class="fa-solid ${unlocked ? "fa-lock-open" : "fa-lock"}"></i>
-                                ${unlocked ? (unit.freeAll ? "Free Full Access" : "Unlocked") : "Rs. 4,000 / Part 01 Free"}
-                            </span>
-                        </div>
-                        <div>
-                            <h3>${unit.si}</h3>
-                            <span class="unit-en-sub">${unit.en}</span>
-                        </div>
-                        <div class="unit-card-footer">
-                            <span><i class="fa-solid fa-film neon-green-text"></i> අනු කොටස් 10 (10 Videos)</span>
-                            <span style="color:var(--neon-green); font-weight:700;">Open <i class="fa-solid fa-chevron-right"></i></span>
+                        <div class="unit-thumb-box">${thumbHtml}</div>
+                        <div class="unit-card-body">
+                            <div>
+                                <div class="unit-card-top" style="margin-bottom:10px;">
+                                    <span class="unit-num-pill">${unit.num}</span>
+                                    <span class="unit-status-pill ${unlocked ? "unlocked" : "locked"}">
+                                        <i class="fa-solid ${unlocked ? "fa-lock-open" : "fa-lock"}"></i>
+                                        ${unlocked ? "Unlocked" : "Rs. 4,000"}
+                                    </span>
+                                </div>
+                                <h3>${unit.si}</h3>
+                                <span class="unit-en-sub">${unit.en}</span>
+                            </div>
+                            <div class="unit-card-footer">
+                                <span><i class="fa-solid fa-film neon-green-text"></i> අනු කොටස් 10</span>
+                                <span style="color:var(--neon-green); font-weight:700;">Open <i class="fa-solid fa-chevron-right"></i></span>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1535,11 +1636,11 @@
 
             if (unlocked) {
                 accessBadge.className = "unit-status-pill unlocked";
-                accessBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Full Access Unlocked`;
+                accessBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Unlocked • In-Portal Player`;
                 unlockBtn.style.display = "none";
             } else {
                 accessBadge.className = "unit-status-pill locked";
-                accessBadge.innerHTML = `<i class="fa-solid fa-lock"></i> Part 01 Free • Parts 02-10 Paid`;
+                accessBadge.innerHTML = `<i class="fa-solid fa-lock"></i> Locked (Paid Unit)`;
                 unlockBtn.style.display = "inline-flex";
                 unlockBtn.onclick = () => {
                     selectedUnitIds = new Set([unit.id]);
@@ -1557,25 +1658,28 @@
             const unitUnlocked = isUnitUnlocked(unit);
 
             listEl.innerHTML = unit.subparts.map((sp, idx) => {
-                const canWatch = unitUnlocked || sp.isFreePreview;
                 const isPlaying = idx === selectedPartIdx;
+                const miniThumb = sp.thumbnail
+                    ? `<img src="${sp.thumbnail}" alt="${sp.titleSi}">`
+                    : `<span>${String(sp.partNo).padStart(2, "0")}</span>`;
+
                 return `
                     <div class="subpart-item ${isPlaying ? "playing" : ""}" onclick="window.selectSubpart(${idx})">
                         <div class="subpart-left">
-                            <div class="ep-num">${String(sp.partNo).padStart(2, "0")}</div>
+                            <div class="subpart-mini-thumb">${miniThumb}</div>
                             <div class="subpart-title">
                                 <h4>${sp.titleSi}</h4>
-                                <span>${sp.duration} • ${sp.isFreePreview ? "Free Preview" : "Paid Class"}</span>
+                                <span>${sp.duration} • ${unitUnlocked ? "In-Page Video" : "Paid Lesson"}</span>
                             </div>
                         </div>
                         <div>
-                            <i class="fa-solid ${canWatch ? "fa-circle-play neon-green-text" : "fa-lock neon-red-text"}"></i>
+                            <i class="fa-solid ${unitUnlocked ? "fa-circle-play neon-green-text" : "fa-lock neon-red-text"}"></i>
                         </div>
                     </div>
                 `;
             }).join("");
 
-            playSubpart(unit, selectedPartIdx);
+            playSubpartInPortal(unit, selectedPartIdx);
         }
 
         window.selectSubpart = function(partIdx) {
@@ -1583,23 +1687,30 @@
             renderSubparts(unit, partIdx);
         };
 
-        function playSubpart(unit, partIdx) {
+        // Paid videos play strictly inside the dashboard iframe (never redirect to YouTube)
+        function playSubpartInPortal(unit, partIdx) {
             const sp = unit.subparts[partIdx];
-            const canWatch = isUnitUnlocked(unit) || sp.isFreePreview;
+            const canWatch = isUnitUnlocked(unit);
             const playerBox = document.getElementById("videoPlayerBox");
 
             document.getElementById("detailSubpartMeta").textContent =
-                `Part ${String(sp.partNo).padStart(2, "0")} of 10 • ${sp.duration}`;
+                `Part ${String(sp.partNo).padStart(2, "0")} of 10 • ${sp.duration} • Portal Player`;
+
+            const thumbPreview = sp.thumbnail
+                ? `<img src="${sp.thumbnail}" alt="${sp.titleSi}" class="stage-thumb-preview">`
+                : "";
 
             if (!canWatch) {
+                playerBox.style.padding = "20px";
                 playerBox.innerHTML = `
-                    <i class="fa-solid fa-lock" style="font-size:3rem; color:var(--neon-red); margin-bottom:12px;"></i>
+                    ${thumbPreview}
+                    <i class="fa-solid fa-lock" style="font-size:2.4rem; color:var(--neon-red); margin-bottom:10px;"></i>
                     <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi} (Locked)</h3>
-                    <p style="color:var(--text-muted); font-size:0.86rem; max-width:430px; margin-bottom:16px;">
-                        මෙම අනු කොටස නැරඹීමට <strong>${unit.num} (${unit.si})</strong> පාඩම (Rs. 4,000) හෝ Full Pack (50% OFF) Unlock කරගන්න.
+                    <p style="color:var(--text-muted); font-size:0.84rem; max-width:430px; margin-bottom:14px;">
+                        මෙම Paid Video එක Dashboard එක ඇතුළේම නැරඹීමට <strong>${unit.num} (${unit.si})</strong> පාඩම Unlock කරගන්න.
                     </p>
                     <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPayments');">
-                        <i class="fa-solid fa-credit-card"></i> Card Payment වෙත යන්න
+                        <i class="fa-solid fa-credit-card"></i> Unlock Now (Rs. 4,000)
                     </button>
                 `;
                 return;
@@ -1608,17 +1719,19 @@
             if (sp.youtubeId) {
                 playerBox.style.padding = "0";
                 playerBox.innerHTML = `
-                    <iframe src="https://www.youtube.com/embed/${sp.youtubeId}?rel=0"
+                    <iframe src="https://www.youtube.com/embed/${sp.youtubeId}?rel=0&modestbranding=1"
+                            title="${sp.titleSi}"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen></iframe>
                 `;
             } else {
-                playerBox.style.padding = "24px";
+                playerBox.style.padding = "20px";
                 playerBox.innerHTML = `
-                    <i class="fa-solid fa-circle-play" style="font-size:3.2rem; color:var(--neon-green); margin-bottom:12px;"></i>
+                    ${thumbPreview}
+                    <i class="fa-solid fa-circle-play" style="font-size:2.8rem; color:var(--neon-green); margin-bottom:10px;"></i>
                     <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi}</h3>
-                    <p style="color:var(--text-muted); font-size:0.86rem; max-width:440px;">
-                        මෙම අනු කොටස සඳහා ඔබට අවසර ඇත. ගුරුවරයා විසින් Video Link එක එක් කළ වහාම මෙතැනින් Play වේ.
+                    <p style="color:var(--text-muted); font-size:0.84rem; max-width:440px;">
+                        Unlocked! මෙම කොටසේ <code>youtubeId</code> එක එක් කළ විට YouTube වෙත නොගොස් මෙතැනින්ම Play වේ.
                     </p>
                 `;
             }
@@ -1676,7 +1789,6 @@
             const rawTotal = count * UNIT_PRICE;
             const isFull11 = count === PHYSICS_UNITS.length;
 
-            // Base price: if all 11 selected, apply 50% off pack price (Rs. 22,000)
             let subtotal = isFull11 ? FULL_PACK_PRICE : rawTotal;
             let packDiscount = isFull11 ? (rawTotal - FULL_PACK_PRICE) : 0;
             let promoDiscount = 0;
@@ -1845,7 +1957,6 @@
                 updateTotalPaidUI(newTotalPaid);
                 await loadPaymentHistory(currentUser.uid);
 
-                // Show Neon Green Success Animation
                 const successBox = document.getElementById("paymentSuccessBox");
                 document.getElementById("successPaidAmountText").textContent = `Paid: ${formatRs(finalPayable)}`;
                 successBox.classList.add("show");
@@ -1930,7 +2041,7 @@
             renderUnitsGrid();
         }
 
-        // Initialize payment UI defaults
+        renderFreeVideosGrid();
         renderPaymentChecklist();
         recalculatePayment();
 
