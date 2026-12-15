@@ -17,9 +17,6 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* ==========================================
-           LOGIN & REGISTER PAGE SPECIFIC STYLES
-        ========================================== */
         .auth-page-wrapper {
             min-height: 100vh;
             display: flex;
@@ -74,7 +71,6 @@
             color: var(--text-muted);
         }
 
-        /* Mode Switcher Tabs (Login / Register) */
         .auth-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -120,7 +116,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Form Inputs */
         .input-group {
             margin-bottom: 16px;
         }
@@ -179,7 +174,6 @@
             padding-left: 66px;
         }
 
-        /* Google Sign-In Button */
         .google-auth-btn {
             width: 100%;
             display: flex;
@@ -262,7 +256,6 @@
             box-shadow: 0 0 28px rgba(255, 42, 85, 0.6);
         }
 
-        /* Register Step Indicator */
         .step-indicator {
             display: flex;
             align-items: center;
@@ -313,7 +306,6 @@
             color: #ffffff;
         }
 
-        /* Connected Google Account Pill */
         .google-connected-card {
             display: flex;
             align-items: center;
@@ -348,7 +340,6 @@
             color: var(--neon-green);
         }
 
-        /* 6-Digit OTP Input Boxes */
         .otp-inputs-row {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -400,17 +391,6 @@
             color: #ff859d;
         }
 
-        .phase2-note {
-            margin-top: 20px;
-            padding: 11px 14px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(255, 255, 255, 0.16);
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            text-align: center;
-        }
-
         @media (max-width: 480px) {
             .auth-card {
                 padding: 26px 20px;
@@ -424,11 +404,9 @@
 </head>
 <body class="dark-theme">
 
-    <!-- Background Ambient Glows -->
     <div class="ambient-glow glow-red"></div>
     <div class="ambient-glow glow-green"></div>
 
-    <!-- Top Minimal Glass Navbar -->
     <header class="glass-navbar">
         <div class="nav-container">
             <a href="index.html" class="brand-box">
@@ -452,7 +430,6 @@
         </div>
     </header>
 
-    <!-- Main Auth Container -->
     <main class="auth-page-wrapper">
         <div class="auth-card">
             <div class="auth-header">
@@ -463,7 +440,6 @@
                 </p>
             </div>
 
-            <!-- Login / Register Tab Switcher -->
             <div class="auth-tabs">
                 <button type="button" class="auth-tab-btn active" id="tabLogin" data-si="පිවිසෙන්න (Login)" data-en="Login">
                     පිවිසෙන්න (Login)
@@ -473,12 +449,9 @@
                 </button>
             </div>
 
-            <!-- ==========================================
-                 PANEL 1: LOGIN
-            =========================================== -->
+            <!-- PANEL 1: LOGIN -->
             <div class="auth-panel active" id="panelLogin">
                 <button type="button" class="google-auth-btn" id="googleLoginBtn">
-                    <!-- Google SVG Icon -->
                     <svg viewBox="0 0 24 24">
                         <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
                         <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
@@ -516,11 +489,8 @@
                 </form>
             </div>
 
-            <!-- ==========================================
-                 PANEL 2: REGISTER (Google Sign-In -> Phone OTP)
-            =========================================== -->
+            <!-- PANEL 2: REGISTER (Google Sign-In -> Phone OTP) -->
             <div class="auth-panel" id="panelRegister">
-                <!-- 2-Step Progress Indicator -->
                 <div class="step-indicator">
                     <div class="step-pill active" id="step1Pill">
                         <span class="step-num">1</span>
@@ -533,7 +503,6 @@
                     </div>
                 </div>
 
-                <!-- STEP 1: Direct Google Sign-Up -->
                 <div id="registerStep1">
                     <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;"
                        data-si="ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ දුරකථන අංකය තහවුරු කිරීමට අවස්ථාව ලැබේ."
@@ -552,7 +521,6 @@
                     </button>
                 </div>
 
-                <!-- STEP 2: Phone Number Verification (Unlocked after Google Sign-In) -->
                 <div id="registerStep2" style="display: none;">
                     <div class="google-connected-card">
                         <div class="google-avatar-circle" id="googleUserInitial">S</div>
@@ -587,7 +555,6 @@
                         <span data-si="තහවුරු කිරීමේ කේතය (OTP) එවන්න" data-en="Send Verification Code (OTP)">තහවුරු කිරීමේ කේතය (OTP) එවන්න</span>
                     </button>
 
-                    <!-- OTP Verification Box (Shown after Send OTP clicked) -->
                     <div id="otpVerifyBox" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--glass-border);">
                         <label style="font-size: 0.82rem; color: #dce2f0; display: block;"
                                data-si="ඔබගේ දුරකථනයට ලැබුණු ඉලක්කම් 6 කේතය ඇතුළත් කරන්න:"
@@ -612,21 +579,12 @@
                 </div>
             </div>
 
-            <!-- Status / Feedback Message -->
             <div class="status-toast" id="authStatusToast"></div>
-
-            <!-- Phase 2 Backend Integration Note -->
-            <div class="phase2-note" data-si="🚀 Phase 2 Student Portal: Firebase Google Auth & SMS OTP සම්බන්ධ කිරීමට සූදානම් කර ඇත."
-                 data-en="🚀 Phase 2 Student Portal: UI ready for Firebase Google Auth & Phone OTP integration.">
-                🚀 Phase 2 Student Portal: Firebase Google Auth & SMS OTP සම්බන්ධ කිරීමට සූදානම් කර ඇත.
-            </div>
         </div>
     </main>
 
-    <!-- Language Script -->
+    <!-- Language & UI Helpers + Real Firebase Auth Module -->
     <script src="js/lang.js"></script>
-
-    <!-- Auth UI Interaction Script -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const tabLogin = document.getElementById("tabLogin");
@@ -635,7 +593,6 @@
             const panelRegister = document.getElementById("panelRegister");
             const toast = document.getElementById("authStatusToast");
 
-            // URL එකේ ?mode=register තිබේ නම් Register tab එක open කරන්න
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get("mode") === "register") {
                 switchTab("register");
@@ -645,7 +602,10 @@
             tabRegister.addEventListener("click", () => switchTab("register"));
 
             function switchTab(mode) {
-                hideToast();
+                if (toast) {
+                    toast.className = "status-toast";
+                    toast.textContent = "";
+                }
                 if (mode === "register") {
                     tabRegister.classList.add("active");
                     tabLogin.classList.remove("active");
@@ -659,44 +619,6 @@
                 }
             }
 
-            function showToast(msg, type = "info") {
-                toast.textContent = msg;
-                toast.className = `status-toast ${type}`;
-            }
-
-            function hideToast() {
-                toast.className = "status-toast";
-                toast.textContent = "";
-            }
-
-            // Step 1 -> Step 2: Google Sign-Up Simulation (Phase 2 හිදී Firebase signInWithPopup යොදයි)
-            const googleRegisterBtn = document.getElementById("googleRegisterBtn");
-            googleRegisterBtn.addEventListener("click", () => {
-                hideToast();
-                document.getElementById("registerStep1").style.display = "none";
-                document.getElementById("registerStep2").style.display = "block";
-
-                document.getElementById("step1Pill").classList.remove("active");
-                document.getElementById("step1Pill").classList.add("done");
-                document.getElementById("step2Pill").classList.add("active");
-
-                showToast("Google ගිණුම සම්බන්ධ විය. දැන් ඔබගේ දුරකථන අංකය තහවුරු කරන්න.", "info");
-            });
-
-            // Send OTP Button
-            const sendOtpBtn = document.getElementById("sendOtpBtn");
-            sendOtpBtn.addEventListener("click", () => {
-                const phoneVal = document.getElementById("regPhoneInput").value.trim();
-                if (!/^\d{9}$/.test(phoneVal)) {
-                    showToast("කරුණාකර නිවැරදි ඉලක්කම් 9ක දුරකථන අංකයක් ඇතුළත් කරන්න (උදා: 712345678).", "error");
-                    return;
-                }
-                document.getElementById("otpVerifyBox").style.display = "block";
-                showToast(`+94 ${phoneVal} අංකයට OTP කේතය යවන ලදී.`, "info");
-                document.querySelector(".otp-box")?.focus();
-            });
-
-            // OTP Auto-Focus Next Box
             const otpBoxes = document.querySelectorAll(".otp-box");
             otpBoxes.forEach((box, idx) => {
                 box.addEventListener("input", (e) => {
@@ -712,26 +634,15 @@
                 });
             });
 
-            // Verify OTP & Complete Registration
-            document.getElementById("verifyOtpBtn").addEventListener("click", () => {
-                const code = Array.from(otpBoxes).map((b) => b.value).join("");
-                if (code.length < 6) {
-                    showToast("කරුණාකර ඉලක්කම් 6ක OTP කේතය සම්පූර්ණයෙන් ඇතුළත් කරන්න.", "error");
-                    return;
-                }
-                showToast("දුරකථන අංකය තහවුරු විය! Phase 2 Dashboard සම්බන්ධ කළ පසු ඔබව යොමු කෙරේ.", "info");
-            });
-
-            // Login Form & Google Login Placeholder
-            document.getElementById("loginForm").addEventListener("submit", (e) => {
+            document.getElementById("loginForm")?.addEventListener("submit", (e) => {
                 e.preventDefault();
-                showToast("Phase 2 Backend සම්බන්ධ කළ පසු Student Dashboard වෙත පිවිසිය හැක.", "info");
-            });
-
-            document.getElementById("googleLoginBtn").addEventListener("click", () => {
-                showToast("Phase 2 Firebase Google Login සම්බන්ධ කිරීමට සූදානම්.", "info");
+                if (toast) {
+                    toast.textContent = "කරුණාකර 'Google මගින් පිවිසෙන්න' භාවිතා කරන්න.";
+                    toast.className = "status-toast info";
+                }
             });
         });
     </script>
+    <script type="module" src="js/firebase-auth.js"></script>
 </body>
 </html>
