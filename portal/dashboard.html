@@ -1500,35 +1500,254 @@
         ];
 
         // ============================================================
-        // 11 PAID / SYLLABUS UNITS (EACH WITH 10 SUB-PARTS)
-        // - thumbnail: පාඩමට හෝ එක් එක් අනු කොටසට thumbnail image URL/path දාන්න
-        // - youtubeId: YouTube Video ID (උදා: "dQw4w9WgXcQ") දැමූ විට
-        //   Paid videos YouTube වෙත redirect නොවී මෙම පිටුව ඇතුළේම Play වේ
-        // ============================================================
-        const PHYSICS_UNITS = [
-            { id: "unit01", num: "UNIT 01", si: "මිනුම්", en: "Measurement", thumbnail: "", freeAll: false },
-            { id: "unit02", num: "UNIT 02", si: "යාන්ත්‍ර විද්‍යාව", en: "Mechanics", thumbnail: "jd-smart-physics/assets/images
-/yanthra-vidyawa-full-pack.png", freeAll: false },
-            { id: "unit03", num: "UNIT 03", si: "දෝලන හා තරංග", en: "Oscillations & Waves", thumbnail: "", freeAll: false },
-            { id: "unit04", num: "UNIT 04", si: "තාප භෞතික විද්‍යාව", en: "Thermal Physics", thumbnail: "", freeAll: false },
-            { id: "unit05", num: "UNIT 05", si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", en: "Gravitational Fields", thumbnail: "", freeAll: false },
-            { id: "unit06", num: "UNIT 06", si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", en: "Electrostatic Fields", thumbnail: "", freeAll: false },
-            { id: "unit07", num: "UNIT 07", si: "චුම්බක ක්ෂේත්‍ර", en: "Magnetic Fields", thumbnail: "", freeAll: false },
-            { id: "unit08", num: "UNIT 08", si: "ධාරා විද්‍යුතය", en: "Current Electricity", thumbnail: "", freeAll: false },
-            { id: "unit09", num: "UNIT 09", si: "ඉලෙක්ට්‍රොනික විද්‍යාව", en: "Electronics", thumbnail: "", freeAll: false },
-            { id: "unit10", num: "UNIT 10", si: "පදාර්ථයේ යාන්ත්‍රික ගුණ", en: "Mechanical Properties of Matter", thumbnail: "", freeAll: false },
-            { id: "unit11", num: "UNIT 11", si: "පදාර්ථය හා විකිරණය", en: "Matter & Radiation", thumbnail: "", freeAll: false }
-        ].map((u) => ({
-            ...u,
-            subparts: Array.from({ length: 10 }, (_, idx) => ({
-                partNo: idx + 1,
-                titleSi: `කොටස ${String(idx + 1).padStart(2, "0")} - ${u.si}`,
-                titleEn: `Part ${String(idx + 1).padStart(2, "0")} - ${u.en}`,
-                duration: "1 hr 45 min",
-                thumbnail: u.thumbnail || "", // අවශ්‍ය නම් එක් එක් කොටසට වෙනම thumbnail දාන්න
-                youtubeId: "" // YouTube Video ID එක මෙතනට දාන්න (Dashboard ඇතුළේ Play වේ)
-            }))
-        }));
+// 11 PAID / SYLLABUS UNITS (EACH WITH 10 SUB-PARTS)
+// - thumbnail: පාඩමට හෝ එක් එක් අනු කොටසට thumbnail image URL/path දාන්න
+// - youtubeId: YouTube Video ID (උදා: "dQw4w9WgXcQ") දැමූ විට
+//   Paid videos YouTube වෙත redirect නොවී මෙම පිටුව ඇතුළේම Play වේ
+// ============================================================
+const PHYSICS_UNITS = [
+  // ================= UNIT 01 =================
+  {
+    id: "unit01",
+    num: "UNIT 01",
+    si: "මිනුම්",
+    en: "Measurement",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - මිනුම්", titleEn: "Part 01 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - මිනුම්", titleEn: "Part 02 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - මිනුම්", titleEn: "Part 03 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - මිනුම්", titleEn: "Part 04 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - මිනුම්", titleEn: "Part 05 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - මිනුම්", titleEn: "Part 06 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - මිනුම්", titleEn: "Part 07 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - මිනුම්", titleEn: "Part 08 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - මිනුම්", titleEn: "Part 09 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - මිනුම්", titleEn: "Part 10 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 02 =================
+  {
+    id: "unit02",
+    num: "UNIT 02",
+    si: "යාන්ත්‍ර විද්‍යාව",
+    en: "Mechanics",
+    thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 01 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 02 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 03 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 04 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 05 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 06 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 07 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 08 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 09 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 10 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 03 =================
+  {
+    id: "unit03",
+    num: "UNIT 03",
+    si: "දෝලන හා තරංග",
+    en: "Oscillations & Waves",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - දෝලන හා තරංග", titleEn: "Part 01 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - දෝලන හා තරංග", titleEn: "Part 02 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - දෝලන හා තරංග", titleEn: "Part 03 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - දෝලන හා තරංග", titleEn: "Part 04 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - දෝලන හා තරංග", titleEn: "Part 05 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - දෝලන හා තරංග", titleEn: "Part 06 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - දෝලන හා තරංග", titleEn: "Part 07 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - දෝලන හා තරංග", titleEn: "Part 08 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - දෝලන හා තරංග", titleEn: "Part 09 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - දෝලන හා තරංග", titleEn: "Part 10 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 04 =================
+  {
+    id: "unit04",
+    num: "UNIT 04",
+    si: "තාප භෞතික විද්‍යාව",
+    en: "Thermal Physics",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - තාප භෞතික විද්‍යාව", titleEn: "Part 01 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - තාප භෞතික විද්‍යාව", titleEn: "Part 02 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - තාප භෞතික විද්‍යාව", titleEn: "Part 03 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - තාප භෞතික විද්‍යාව", titleEn: "Part 04 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - තාප භෞතික විද්‍යාව", titleEn: "Part 05 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - තාප භෞතික විද්‍යාව", titleEn: "Part 06 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - තාප භෞතික විද්‍යාව", titleEn: "Part 07 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - තාප භෞතික විද්‍යාව", titleEn: "Part 08 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - තාප භෞතික විද්‍යාව", titleEn: "Part 09 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - තාප භෞතික විද්‍යාව", titleEn: "Part 10 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 05 =================
+  {
+    id: "unit05",
+    num: "UNIT 05",
+    si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර",
+    en: "Gravitational Fields",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 01 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 02 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 03 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 04 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 05 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 06 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 07 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 08 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 09 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 10 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 06 =================
+  {
+    id: "unit06",
+    num: "UNIT 06",
+    si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර",
+    en: "Electrostatic Fields",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 01 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 02 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 03 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 04 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 05 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 06 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 07 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 08 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 09 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 10 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 07 =================
+  {
+    id: "unit07",
+    num: "UNIT 07",
+    si: "චුම්බක ක්ෂේත්‍ර",
+    en: "Magnetic Fields",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 01 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 02 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 03 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 04 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 05 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 06 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 07 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 08 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 09 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 10 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 08 =================
+  {
+    id: "unit08",
+    num: "UNIT 08",
+    si: "ධාරා විද්‍යුතය",
+    en: "Current Electricity",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - ධාරා විද්‍යුතය", titleEn: "Part 01 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - ධාරා විද්‍යුතය", titleEn: "Part 02 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - ධාරා විද්‍යුතය", titleEn: "Part 03 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - ධාරා විද්‍යුතය", titleEn: "Part 04 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - ධාරා විද්‍යුතය", titleEn: "Part 05 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - ධාරා විද්‍යුතය", titleEn: "Part 06 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - ධාරා විද්‍යුතය", titleEn: "Part 07 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - ධාරා විද්‍යුතය", titleEn: "Part 08 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - ධාරා විද්‍යුතය", titleEn: "Part 09 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - ධාරා විද්‍යුතය", titleEn: "Part 10 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 09 =================
+  {
+    id: "unit09",
+    num: "UNIT 09",
+    si: "ඉලෙක්ට්‍රොනික විද්‍යාව",
+    en: "Electronics",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 01 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 02 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 03 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 04 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 05 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 06 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 07 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 08 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 09 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 10 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 10 =================
+  {
+    id: "unit10",
+    num: "UNIT 10",
+    si: "පදාර්ථයේ යාන්ත්‍රික ගුණ",
+    en: "Mechanical Properties of Matter",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 01 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 02 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 03 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 04 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 05 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 06 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 07 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 08 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 09 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 10 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  },
+
+  // ================= UNIT 11 =================
+  {
+    id: "unit11",
+    num: "UNIT 11",
+    si: "පදාර්ථය හා විකිරණය",
+    en: "Matter & Radiation",
+    thumbnail: "",
+    freeAll: false,
+    subparts: [
+      { partNo: 1, titleSi: "කොටස 01 - පදාර්ථය හා විකිරණය", titleEn: "Part 01 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 2, titleSi: "කොටස 02 - පදාර්ථය හා විකිරණය", titleEn: "Part 02 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 3, titleSi: "කොටස 03 - පදාර්ථය හා විකිරණය", titleEn: "Part 03 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 4, titleSi: "කොටස 04 - පදාර්ථය හා විකිරණය", titleEn: "Part 04 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 5, titleSi: "කොටස 05 - පදාර්ථය හා විකිරණය", titleEn: "Part 05 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 6, titleSi: "කොටස 06 - පදාර්ථය හා විකිරණය", titleEn: "Part 06 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 7, titleSi: "කොටස 07 - පදාර්ථය හා විකිරණය", titleEn: "Part 07 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 8, titleSi: "කොටස 08 - පදාර්ථය හා විකිරණය", titleEn: "Part 08 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 9, titleSi: "කොටස 09 - පදාර්ථය හා විකිරණය", titleEn: "Part 09 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+      { partNo: 10, titleSi: "කොටස 10 - පදාර්ථය හා විකිරණය", titleEn: "Part 10 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+    ]
+  }
+];
 
         let currentUser = null;
         let currentProfile = { totalPaidCost: 0, enrolledUnits: [] };
