@@ -8,7 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;800&family=Orbitron:wght@600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;800&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -17,97 +17,27 @@
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
-        /* ==========================================
-           CALM GLASSMORPHISM DASHBOARD (NO VIBRATION)
-        ========================================== */
-        :root {
-            --dash-bg: #0b0f19;
-            --dash-surface: rgba(20, 28, 46, 0.72);
-            --dash-surface-elevated: rgba(26, 36, 58, 0.86);
-            --dash-border: rgba(148, 163, 184, 0.16);
-
-            /* Distinct, Calm Student-Friendly Accents */
-            --c-free: #10b981;        /* Emerald Green - Free Classes */
-            --c-free-soft: rgba(16, 185, 129, 0.14);
-            --c-free-border: rgba(16, 185, 129, 0.38);
-
-            --c-paid: #f59e0b;        /* Warm Amber Gold - Paid Classes */
-            --c-paid-soft: rgba(245, 158, 11, 0.14);
-            --c-paid-border: rgba(245, 158, 11, 0.40);
-
-            --c-pdf: #38bdf8;         /* Sky Blue - Notes & Past Papers */
-            --c-pdf-soft: rgba(56, 189, 248, 0.14);
-            --c-pdf-border: rgba(56, 189, 248, 0.38);
-
-            --c-alert: #f43f5e;       /* Soft Rose - Announcements */
-            --c-alert-soft: rgba(244, 63, 94, 0.14);
-            --c-alert-border: rgba(244, 63, 94, 0.36);
-
-            --text-crisp: #f1f5f9;
-            --text-soft: #94a3b8;
-        }
-
-        body.dark-theme {
-            background-color: var(--dash-bg);
-            color: var(--text-crisp);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Static soft ambient orbs - zero animation jitter */
-        .ambient-glow {
-            animation: none !important;
-            filter: blur(150px);
-            opacity: 0.18;
-        }
-        .glow-red {
-            background: #f59e0b;
-        }
-        .glow-green {
-            background: #10b981;
-        }
-
-        /* Override base glass-card hover jump so text never vibrates */
-        .dash-glass {
-            background: var(--dash-surface);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--dash-border);
-            border-radius: 20px;
-            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
-            transition: border-color 0.2s ease, background-color 0.2s ease;
-            transform: none !important;
-        }
-
-        .dash-glass:hover {
-            background: var(--dash-surface-elevated);
-            transform: none !important;
-        }
-
-        /* Remove neon text-shadow jitter */
-        .neon-green-text,
-        .neon-red-text {
-            text-shadow: none !important;
-        }
-        .neon-green-text { color: var(--c-free); }
-        .neon-red-text { color: var(--c-paid); }
-
         .dashboard-wrapper {
-            padding: 102px 0 64px;
+            min-height: 100vh;
+            padding: 105px 0 60px;
             position: relative;
             z-index: 2;
         }
 
-        /* 1. Student Profile Banner */
-        .profile-banner {
+        /* Top Student Profile Banner */
+        .profile-hero-card {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
             gap: 20px;
-            padding: 24px 28px;
-            margin-bottom: 22px;
-            border-left: 4px solid var(--c-free);
+            padding: 26px 30px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(16, 20, 31, 0.85), rgba(24, 30, 48, 0.72));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 255, 136, 0.1);
+            margin-bottom: 28px;
         }
 
         .student-identity {
@@ -117,606 +47,301 @@
         }
 
         .student-avatar {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(56, 189, 248, 0.25));
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-green));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.55rem;
+            font-size: 1.7rem;
             font-weight: 800;
             color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            overflow: hidden;
             flex-shrink: 0;
         }
 
-        .student-meta h2 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-crisp);
+        .student-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .student-meta h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
             margin-bottom: 6px;
         }
 
         .student-badges {
             display: flex;
             flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .s-badge {
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            font-size: 0.82rem;
-        }
-
-        .tag-free {
-            background: var(--c-free-soft);
-            color: #6ee7b7;
-            border: 1px solid var(--c-free-border);
-        }
-
-        .tag-paid {
-            background: var(--c-paid-soft);
-            color: #fcd34d;
-            border: 1px solid var(--c-paid-border);
-        }
-
-        .tag-pdf {
-            background: var(--c-pdf-soft);
-            color: #7dd3fc;
-            border: 1px solid var(--c-pdf-border);
-        }
-
-        .batch-selector-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(15, 23, 42, 0.7);
-            padding: 10px 16px;
-            border-radius: 14px;
-            border: 1px solid var(--dash-border);
-        }
-
-        .batch-selector-box label {
-            font-size: 0.84rem;
-            color: var(--text-soft);
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
             font-weight: 600;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
         }
 
-        .batch-select {
-            background: #1e293b;
-            color: #6ee7b7;
-            border: 1px solid var(--c-free-border);
-            padding: 6px 12px;
-            border-radius: 9px;
+        .s-badge.batch {
+            background: rgba(0, 255, 136, 0.14);
+            border-color: rgba(0, 255, 136, 0.4);
+            color: var(--neon-green);
+        }
+
+        .s-badge.id-tag {
             font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 0.85rem;
-            outline: none;
-            cursor: pointer;
+            background: rgba(255, 42, 85, 0.14);
+            border-color: rgba(255, 42, 85, 0.4);
+            color: #ff859d;
         }
 
-        /* 2. Announcements Card */
-        .announcement-card {
-            padding: 18px 24px;
-            margin-bottom: 26px;
-            background: linear-gradient(90deg, rgba(244, 63, 94, 0.12), rgba(20, 28, 46, 0.78));
-            border-color: var(--c-alert-border);
+        .profile-actions {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 10px;
         }
 
-        .ann-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1;
-            min-width: 260px;
-        }
-
-        .ann-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: var(--c-alert-soft);
-            border: 1px solid var(--c-alert-border);
-            color: #fda4af;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-
-        .ann-text h4 {
-            font-size: 0.94rem;
-            color: var(--text-crisp);
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-
-        .ann-text p {
-            font-size: 0.84rem;
-            color: var(--text-soft);
-        }
-
-        /* 3. Quick Access Cards */
-        .quick-cards-grid {
+        /* Quick Stats Row */
+        .dash-stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 16px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
         }
 
-        .quick-card {
+        .dash-stat-card {
             padding: 20px;
+            border-radius: 18px;
+            background: rgba(16, 20, 31, 0.65);
+            border: 1px solid var(--glass-border);
             display: flex;
             align-items: center;
             gap: 15px;
-            cursor: pointer;
         }
 
-        .quick-card.q-free:hover { border-color: var(--c-free-border); }
-        .quick-card.q-paid:hover { border-color: var(--c-paid-border); }
-        .quick-card.q-pdf:hover  { border-color: var(--c-pdf-border); }
-
-        .q-icon {
-            width: 50px;
-            height: 50px;
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             flex-shrink: 0;
         }
 
-        .q-info h3 {
-            font-size: 0.98rem;
-            color: var(--text-crisp);
-            font-weight: 700;
-            margin-bottom: 3px;
+        .stat-icon-box.green {
+            background: rgba(0, 255, 136, 0.14);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.35);
         }
 
-        .q-info span {
-            font-size: 0.8rem;
-            color: var(--text-soft);
+        .stat-icon-box.red {
+            background: rgba(255, 42, 85, 0.14);
+            color: var(--neon-red);
+            border: 1px solid rgba(255, 42, 85, 0.35);
         }
 
-        /* 4. Main Mode Switcher Tabs (Colour-Coded) */
-        .portal-tabs-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 26px;
-            padding: 10px;
-            border-radius: 18px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid var(--dash-border);
-        }
-
-        .p-tab-btn {
-            flex: 1;
-            min-width: 200px;
-            padding: 13px 18px;
-            border-radius: 12px;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-soft);
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .p-tab-btn:hover {
-            color: var(--text-crisp);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .p-tab-btn.active-free {
-            background: var(--c-free-soft);
-            border-color: var(--c-free-border);
-            color: #6ee7b7;
-        }
-
-        .p-tab-btn.active-paid {
-            background: var(--c-paid-soft);
-            border-color: var(--c-paid-border);
-            color: #fcd34d;
-        }
-
-        .p-tab-btn.active-pdfs {
-            background: var(--c-pdf-soft);
-            border-color: var(--c-pdf-border);
-            color: #7dd3fc;
-        }
-
-        /* 5. 11 Lessons Grid */
-        .section-bar-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .section-bar-header h3 {
-            font-size: 1.2rem;
-            color: var(--text-crisp);
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .lessons-11-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-            gap: 20px;
-        }
-
-        .lesson-unit-card {
-            overflow: hidden;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .lesson-unit-card.free-mode:hover {
-            border-color: var(--c-free-border);
-        }
-
-        .lesson-unit-card.paid-mode:hover {
-            border-color: var(--c-paid-border);
-        }
-
-        .unit-thumb-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #141d30;
-            overflow: hidden;
-            border-bottom: 1px solid var(--dash-border);
-        }
-
-        .unit-thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .lesson-unit-card:hover .unit-thumb-box img {
-            transform: scale(1.03);
-        }
-
-        .unit-number-badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-family: var(--font-display);
-            font-size: 0.72rem;
-            font-weight: 700;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-        }
-
-        .unit-access-tag {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 700;
-        }
-
-        .unit-card-body {
-            padding: 16px 18px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .unit-card-body h4 {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--text-crisp);
-            margin-bottom: 10px;
-            line-height: 1.45;
-        }
-
-        .unit-footer-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .dash-stat-info span {
             font-size: 0.78rem;
-            color: var(--text-soft);
-            padding-top: 10px;
-            border-top: 1px solid var(--dash-border);
-        }
-
-        /* 6. 20 Sub-Parts View */
-        .subparts-view-container {
-            display: none;
-        }
-
-        .subparts-view-container.active {
+            color: var(--text-muted);
             display: block;
         }
 
-        .subparts-top-bar {
-            padding: 22px 26px;
-            margin-bottom: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
+        .dash-stat-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 2px;
         }
 
-        .back-to-lessons-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
+        /* Portal Navigation Tabs */
+        .portal-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .p-tab-btn {
+            padding: 11px 18px;
             border-radius: 12px;
-            background: rgba(30, 41, 59, 0.85);
-            border: 1px solid var(--dash-border);
-            color: var(--text-crisp);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
             font-family: inherit;
             font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
         }
 
-        .back-to-lessons-btn:hover {
-            background: rgba(51, 65, 85, 0.9);
-            border-color: var(--c-pdf-border);
+        .p-tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(255, 42, 85, 0.2));
+            color: #ffffff;
+            border-color: rgba(0, 255, 136, 0.45);
         }
 
-        .parts-20-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-            gap: 18px;
+        .p-section {
+            display: none;
         }
 
-        .part-item-card {
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .part-item-card.free-part:hover {
-            border-color: var(--c-free-border);
-        }
-
-        .part-item-card.paid-part:hover {
-            border-color: var(--c-paid-border);
-        }
-
-        .part-thumb-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #141d30;
-            overflow: hidden;
+        .p-section.active {
             display: block;
         }
 
-        .part-thumb-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
+        /* Resource Cards Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
         }
 
-        .part-item-card:hover .part-thumb-wrapper img {
-            transform: scale(1.03);
-        }
-
-        .youtube-play-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.28);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .yt-circle-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(220, 38, 38, 0.92);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.05rem;
-        }
-
-        .part-label-badge {
-            position: absolute;
-            top: 9px;
-            left: 9px;
-            padding: 3px 9px;
-            border-radius: 7px;
-            background: rgba(15, 23, 42, 0.88);
-            font-family: var(--font-display);
-            font-size: 0.72rem;
-            font-weight: 700;
-        }
-
-        .part-label-badge.free-badge {
-            color: #6ee7b7;
-            border: 1px solid var(--c-free-border);
-        }
-
-        .part-label-badge.paid-badge {
-            color: #fcd34d;
-            border: 1px solid var(--c-paid-border);
-        }
-
-        .part-card-content {
-            padding: 14px 16px;
+        .res-card {
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(16, 20, 31, 0.7);
+            border: 1px solid var(--glass-border);
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            flex: 1;
             justify-content: space-between;
+            gap: 16px;
+            transition: var(--transition-fast);
         }
 
-        .part-card-content h5 {
-            font-size: 0.9rem;
-            color: var(--text-crisp);
-            font-weight: 600;
-            line-height: 1.45;
+        .res-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 136, 0.4);
         }
 
-        .part-actions-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding-top: 8px;
-            border-top: 1px solid var(--dash-border);
+        .res-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(0, 255, 136, 0.14);
+            color: var(--neon-green);
+            margin-bottom: 10px;
         }
 
-        .watch-yt-link {
+        .res-tag.live {
+            background: rgba(255, 42, 85, 0.18);
+            color: #ff6b8b;
+        }
+
+        .res-card h3 {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .res-card p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .res-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #00e67a, #00b862);
+            color: #040806;
             font-weight: 700;
-            color: #fca5a5;
+            font-size: 0.86rem;
+            text-decoration: none;
+            transition: var(--transition-fast);
         }
 
-        .watch-yt-link:hover {
+        .res-btn.red {
+            background: linear-gradient(135deg, #ff2a55, #d91b42);
             color: #ffffff;
         }
 
-        .part-pdf-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
-            border-radius: 7px;
-            background: var(--c-pdf-soft);
-            border: 1px solid var(--c-pdf-border);
-            color: #7dd3fc;
-            font-size: 0.74rem;
-            font-weight: 700;
+        .res-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
         }
 
-        .part-pdf-btn:hover {
-            background: var(--c-pdf);
-            color: #082f49;
-        }
-
-        /* 7. Free PDFs & Past Papers */
-        .pdfs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 18px;
-        }
-
-        .pdf-download-card {
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-        }
-
-        .pdf-download-card:hover {
-            border-color: var(--c-pdf-border);
-        }
-
-        .pdf-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .pdf-icon-box {
-            width: 48px;
-            height: 48px;
-            border-radius: 13px;
-            background: var(--c-pdf-soft);
-            border: 1px solid var(--c-pdf-border);
-            color: #7dd3fc;
-            display: flex;
+        .edit-profile-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 999;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            flex-shrink: 0;
+            padding: 20px;
         }
 
-        .pdf-meta h4 {
-            font-size: 0.94rem;
-            color: var(--text-crisp);
-            margin-bottom: 3px;
+        .edit-profile-modal.open {
+            display: flex;
         }
 
-        .pdf-meta span {
-            font-size: 0.76rem;
-            color: var(--text-soft);
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 28px;
+            border-radius: 22px;
+            background: #101522;
+            border: 1px solid rgba(255, 255, 255, 0.16);
         }
 
-        .download-pill-btn {
-            padding: 9px 14px;
+        .modal-field {
+            margin-bottom: 14px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .modal-field input, .modal-field select {
+            width: 100%;
+            padding: 11px 13px;
             border-radius: 10px;
-            background: var(--c-pdf-soft);
-            border: 1px solid var(--c-pdf-border);
-            color: #7dd3fc;
-            font-size: 0.8rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .download-pill-btn:hover {
-            background: var(--c-pdf);
-            color: #082f49;
-        }
-
-        @media (max-width: 768px) {
-            .profile-banner { padding: 20px; }
-            .p-tab-btn { min-width: 100%; }
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-family: inherit;
         }
     </style>
 </head>
 <body class="dark-theme">
 
-    <!-- Calm Ambient Glows -->
     <div class="ambient-glow glow-red"></div>
     <div class="ambient-glow glow-green"></div>
 
-    <!-- ==========================================
-         PORTAL NAVIGATION BAR
-    =========================================== -->
+    <!-- Top Navbar -->
     <header class="glass-navbar">
         <div class="nav-container">
             <a href="../index.html" class="brand-box">
                 <img src="../assets/images/jd-logo.jpeg" alt="JD Logo" class="nav-logo">
                 <div class="brand-title">
                     <span class="jd-text">JD SMART</span>
-                    <span class="physics-text">STUDENT PORTAL</span>
+                    <span class="physics-text">PHYSICS</span>
                 </div>
             </a>
 
@@ -725,426 +350,367 @@
                     <i class="fa-solid fa-language"></i>
                     <span id="currentLangLabel">EN</span>
                 </button>
-
                 <a href="../index.html" class="glass-btn">
                     <i class="fa-solid fa-house"></i>
                     <span data-si="මුල් පිටුව" data-en="Home">මුල් පිටුව</span>
                 </a>
-
-                <a href="../login.html" class="glass-btn btn-register" id="logoutBtn">
+                <button id="logoutBtn" class="glass-btn btn-login" style="border-color: rgba(255,42,85,0.5); color: #ff859d;">
                     <i class="fa-solid fa-right-from-bracket"></i>
-                    <span data-si="පිටවන්න" data-en="Logout">පිටවන්න</span>
-                </a>
+                    <span data-si="ඉවත් වන්න" data-en="Logout">ඉවත් වන්න</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- ==========================================
-         MAIN DASHBOARD CONTAINER
-    =========================================== -->
+    <!-- Main Dashboard Content -->
     <main class="dashboard-wrapper">
         <div class="container">
 
-            <!-- 1. STUDENT PROFILE & BATCH HEADER -->
-            <div class="dash-glass profile-banner">
+            <!-- Student Profile Banner -->
+            <div class="profile-hero-card">
                 <div class="student-identity">
-                    <div class="student-avatar" id="studentAvatarInitial">JD</div>
+                    <div class="student-avatar" id="dashAvatar">J</div>
                     <div class="student-meta">
-                        <h2>
-                            <span data-si="ආයුබෝවන්," data-en="Welcome,">ආයුබෝවන්,</span>
-                            <span id="studentDisplayName">කසුන් පෙරේරා (Student)</span>
-                        </h2>
+                        <h1 id="dashStudentName">Loading Student...</h1>
                         <div class="student-badges">
-                            <span class="city-badge tag-free" id="activeBatchBadge">
-                                <i class="fa-solid fa-graduation-cap"></i> 2027 A/L Batch
-                            </span>
-                            <span class="city-badge tag-paid">
-                                <i class="fa-solid fa-id-badge"></i> ID: JD-2027-0142
-                            </span>
-                            <span style="color: var(--text-soft);">
-                                <i class="fa-solid fa-circle-check" style="color: var(--c-free);"></i> Verified Account
-                            </span>
+                            <span class="s-badge id-tag" id="dashStudentCode">JD-000000</span>
+                            <span class="s-badge batch" id="dashBatchBadge"><i class="fa-solid fa-graduation-cap"></i> 2027 A/L</span>
+                            <span class="s-badge" id="dashSchoolBadge" style="display: none;"><i class="fa-solid fa-school"></i> <span id="dashSchoolText"></span></span>
+                            <span class="s-badge" id="dashPhoneBadge"><i class="fa-brands fa-whatsapp" style="color: #00ff88;"></i> <span id="dashPhoneText">+94 --</span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Batch Switcher (2027 / 2028 / 2029 A/L) -->
-                <div class="batch-selector-box">
-                    <label for="batchSwitcher" data-si="ඔබගේ කණ්ඩායම:" data-en="Select Batch:">ඔබගේ කණ්ඩායම:</label>
-                    <select id="batchSwitcher" class="batch-select">
-                        <option value="2027" selected>2027 A/L</option>
-                        <option value="2028">2028 A/L</option>
-                        <option value="2029">2029 A/L</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- 2. SPECIAL ONLINE CLASSES & EXAM ANNOUNCEMENTS -->
-            <div class="dash-glass announcement-card">
-                <div class="ann-left">
-                    <div class="ann-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                    <div class="ann-text">
-                        <h4 data-si="විශේෂ නිවේදනය: සති අන්ත Special Online Night Seminar & Model Paper"
-                            data-en="Special Announcement: Weekend Online Night Seminar & Model Paper">
-                            විශේෂ නිවේදනය: සති අන්ත Special Online Night Seminar & Model Paper
-                        </h4>
-                        <p data-si="මෙම සෙනසුරාදා රාත්‍රී 8.00 සිට යාන්ත්‍ර විද්‍යාව විශේෂ පුනරීක්ෂණ සම්මන්ත්‍රණය Zoom හරහා පැවැත්වේ."
-                           data-en="Special Mechanics Revision Seminar will be held via Zoom this Saturday from 8.00 PM onwards.">
-                            මෙම සෙනසුරාදා රාත්‍රී 8.00 සිට යාන්ත්‍ර විද්‍යාව විශේෂ පුනරීක්ෂණ සම්මන්ත්‍රණය Zoom හරහා පැවැත්වේ.
-                        </p>
-                    </div>
-                </div>
-                <a href="https://wa.me/94700000000" target="_blank" class="glass-btn lang-btn">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span data-si="Zoom Link ලබාගන්න" data-en="Get Zoom Link">Zoom Link ලබාගන්න</span>
-                </a>
-            </div>
-
-            <!-- 3. QUICK NAVIGATION CARDS (Colour-Coded) -->
-            <div class="quick-cards-grid">
-                <div class="dash-glass quick-card q-free" onclick="switchPortalSection('free')">
-                    <div class="q-icon tag-free"><i class="fa-brands fa-youtube"></i></div>
-                    <div class="q-info">
-                        <h3 data-si="Free Classes & Videos" data-en="Free Classes & Videos">Free Classes & Videos</h3>
-                        <span data-si="නොමිලේ ලබාදෙන පාඩම් 11" data-en="11 Free Syllabus Units">නොමිලේ ලබාදෙන පාඩම් 11</span>
-                    </div>
-                </div>
-
-                <div class="dash-glass quick-card q-paid" onclick="switchPortalSection('paid')">
-                    <div class="q-icon tag-paid"><i class="fa-solid fa-crown"></i></div>
-                    <div class="q-info">
-                        <h3 data-si="Paid Class Videos" data-en="Paid Class Videos">Paid Class Videos</h3>
-                        <span data-si="පන්ති සිසුන් සඳහා පාඩම් 11" data-en="11 Enrolled Class Units">පන්ති සිසුන් සඳහා පාඩම් 11</span>
-                    </div>
-                </div>
-
-                <div class="dash-glass quick-card q-pdf" onclick="switchPortalSection('pdfs')">
-                    <div class="q-icon tag-pdf"><i class="fa-solid fa-file-pdf"></i></div>
-                    <div class="q-info">
-                        <h3 data-si="Free Notes & Tutes" data-en="Free Notes & Tutes">Free Notes & Tutes</h3>
-                        <span data-si="PDF නිබන්ධන බාගත කරන්න" data-en="Download PDF Notes">PDF නිබන්ධන බාගත කරන්න</span>
-                    </div>
-                </div>
-
-                <div class="dash-glass quick-card q-pdf" onclick="switchPortalSection('pdfs')">
-                    <div class="q-icon tag-pdf"><i class="fa-solid fa-book-open"></i></div>
-                    <div class="q-info">
-                        <h3 data-si="Past Papers & Answers" data-en="Past Papers & Answers">Past Papers & Answers</h3>
-                        <span data-si="පසුගිය විභාග ප්‍රශ්න පත්‍ර" data-en="A/L Past Papers PDF">පසුගිය විභාග ප්‍රශ්න පත්‍ර</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. SECTION MODE SWITCHER TABS -->
-            <div class="portal-tabs-bar">
-                <button type="button" class="p-tab-btn active-free" id="tabFreeBtn" onclick="switchPortalSection('free')">
-                    <i class="fa-solid fa-unlock"></i>
-                    <span data-si="Free Classes & Videos (පාඩම් 11)" data-en="Free Classes & Videos (11 Units)">Free Classes & Videos (පාඩම් 11)</span>
-                </button>
-                <button type="button" class="p-tab-btn" id="tabPaidBtn" onclick="switchPortalSection('paid')">
-                    <i class="fa-solid fa-crown"></i>
-                    <span data-si="Paid Classes & Videos (පාඩම් 11)" data-en="Paid Classes & Videos (11 Units)">Paid Classes & Videos (පාඩම් 11)</span>
-                </button>
-                <button type="button" class="p-tab-btn" id="tabPdfsBtn" onclick="switchPortalSection('pdfs')">
-                    <i class="fa-solid fa-file-arrow-down"></i>
-                    <span data-si="Free PDF Notes, Tutes & Past Papers" data-en="Free PDF Notes, Tutes & Past Papers">Free PDF Notes, Tutes & Past Papers</span>
-                </button>
-            </div>
-
-            <!-- ==========================================
-                 VIEW A: 11 LESSONS GRID (FREE & PAID)
-            =========================================== -->
-            <div id="lessonsOverviewSection">
-                <div class="section-bar-header">
-                    <h3 id="lessonsSectionHeading">
-                        <i class="fa-solid fa-layer-group" style="color: var(--c-free);"></i>
-                        <span id="lessonsHeadingText">Free Classes - විෂය නිර්දේශයේ පාඩම් 11 (2027 A/L)</span>
-                    </h3>
-                    <span style="font-size: 0.82rem; color: var(--text-soft);"
-                          data-si="* ඕනෑම පාඩමක් click කර එහි අනු කොටස් 20 (Part 1 - 20) නරඹන්න"
-                          data-en="* Click any unit to view its 20 video parts (Part 1 - 20)">
-                        * ඕනෑම පාඩමක් click කර එහි අනු කොටස් 20 (Part 1 - 20) නරඹන්න
-                    </span>
-                </div>
-
-                <div class="lessons-11-grid" id="lessons11Grid"></div>
-            </div>
-
-            <!-- ==========================================
-                 VIEW B: 20 SUB-PARTS INSIDE A SELECTED LESSON
-            =========================================== -->
-            <div id="subpartsDetailSection" class="subparts-view-container">
-                <div class="dash-glass subparts-top-bar">
-                    <div>
-                        <span class="section-tag tag-free" id="selectedUnitBadge" style="margin-bottom: 6px;">UNIT 01 | FREE CLASS</span>
-                        <h3 id="selectedUnitTitle" style="font-size: 1.3rem; color: var(--text-crisp);">මිනුම් (Measurement)</h3>
-                        <p style="font-size: 0.84rem; color: var(--text-soft);"
-                           data-si="පහත අනු කොටස් (Part 01 - Part 20) මත click කිරීමෙන් අදාළ YouTube පාඩම නැරඹිය හැක."
-                           data-en="Click any sub-part (Part 01 - Part 20) below to watch the lesson on YouTube.">
-                            පහත අනු කොටස් (Part 01 - Part 20) මත click කිරීමෙන් අදාළ YouTube පාඩම නැරඹිය හැක.
-                        </p>
-                    </div>
-
-                    <button type="button" class="back-to-lessons-btn" onclick="closeSubpartsView()">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span data-si="පාඩම් 11 වෙත ආපසු යන්න" data-en="Back to All 11 Units">පාඩම් 11 වෙත ආපසු යන්න</span>
+                <div class="profile-actions">
+                    <button type="button" class="glass-btn" id="openEditProfileBtn">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <span data-si="තොරතුරු වෙනස් කරන්න" data-en="Edit Profile">තොරතුරු වෙනස් කරන්න</span>
                     </button>
+                    <a href="https://wa.me/94775081599" target="_blank" class="glass-btn" style="border-color: rgba(0,255,136,0.4);">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span data-si="පන්ති සහාය (Support)" data-en="Class Support">පන්ති සහාය (Support)</span>
+                    </a>
                 </div>
-
-                <div class="parts-20-grid" id="parts20Grid"></div>
             </div>
 
-            <!-- ==========================================
-                 VIEW C: FREE PDF NOTES, TUTES & PAST PAPERS
-            =========================================== -->
-            <div id="pdfsDownloadSection" style="display: none;">
-                <div class="section-bar-header">
-                    <h3>
-                        <i class="fa-solid fa-file-pdf" style="color: var(--c-pdf);"></i>
-                        <span data-si="නොමිලේ ලබාදෙන PDF Notes, Tutes සහ Past Papers"
-                              data-en="Free PDF Notes, Tutes & Past Papers">
-                            නොමිලේ ලබාදෙන PDF Notes, Tutes සහ Past Papers
-                        </span>
-                    </h3>
+            <!-- Quick Overview Stats -->
+            <div class="dash-stats-grid">
+                <div class="dash-stat-card">
+                    <div class="stat-icon-box green"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="dash-stat-info">
+                        <span data-si="ඔබේ කණ්ඩායම (Batch)" data-en="Active Batch">ඔබේ කණ්ඩායම (Batch)</span>
+                        <h3 id="statBatchDisplay">2027 A/L Physics</h3>
+                    </div>
                 </div>
 
-                <div class="pdfs-grid" id="freePdfsGrid"></div>
+                <div class="dash-stat-card">
+                    <div class="stat-icon-box red"><i class="fa-solid fa-video"></i></div>
+                    <div class="dash-stat-info">
+                        <span data-si="සජීවී පන්ති (Live Classes)" data-en="Live Zoom Portal">සජීවී පන්ති (Live Classes)</span>
+                        <h3 data-si="සක්‍රියයි (Active)" data-en="Active">සක්‍රියයි (Active)</h3>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-icon-box green"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="dash-stat-info">
+                        <span data-si="නිබන්ධන සහ ප්‍රශ්න පත්‍ර" data-en="Tutes & Papers">නිබන්ධන සහ ප්‍රශ්න පත්‍ර</span>
+                        <h3 data-si="PDF ලබාගත හැක" data-en="Available">PDF ලබාගත හැක</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portal Section Tabs -->
+            <div class="portal-tabs">
+                <button type="button" class="p-tab-btn active" data-target="secLive">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                    <span data-si="සජීවී පන්ති (Live Zoom)" data-en="Live Zoom Classes">සජීවී පන්ති (Live Zoom)</span>
+                </button>
+                <button type="button" class="p-tab-btn" data-target="secTutes">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span data-si="PDF නිබන්ධන (Tutes & Notes)" data-en="PDF Tutes & Notes">PDF නිබන්ධන (Tutes & Notes)</span>
+                </button>
+                <button type="button" class="p-tab-btn" data-target="secPapers">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <span data-si="ප්‍රශ්න පත්‍ර (Past & Model Papers)" data-en="Past & Model Papers">ප්‍රශ්න පත්‍ර (Past & Model Papers)</span>
+                </button>
+                <button type="button" class="p-tab-btn" data-target="secVideos">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span data-si="පටිගත කළ පාඩම් (Video Lessons)" data-en="Video Lessons">පටිගත කළ පාඩම් (Video Lessons)</span>
+                </button>
+            </div>
+
+            <!-- SECTION 1: LIVE ZOOM -->
+            <div class="p-section active" id="secLive">
+                <div class="resources-grid">
+                    <div class="res-card">
+                        <div>
+                            <span class="res-tag live"><i class="fa-solid fa-circle"></i> LIVE ZOOM CLASS</span>
+                            <h3 id="liveTheoryTitle">2027 A/L Theory - සතිපතා සජීවී පන්තිය</h3>
+                            <p data-si="Zoom සජීවී පන්තියට සම්බන්ධ වීමට පහත බොත්තම ඔබන්න. පන්ති වේලාවට විනාඩි 10කට පෙර Link එක සක්‍රිය වේ."
+                               data-en="Click below to join the weekly live Zoom class. Link activates 10 minutes before class.">
+                                Zoom සජීවී පන්තියට සම්බන්ධ වීමට පහත බොත්තම ඔබන්න. පන්ති වේලාවට විනාඩි 10කට පෙර Link එක සක්‍රිය වේ.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/94775081599?text=Hello%20Sir,%20I%20need%20the%20Zoom%20link%20for%20JD%20Smart%20Physics." target="_blank" class="res-btn red">
+                            <i class="fa-solid fa-video"></i>
+                            <span data-si="Zoom Link එක ලබාගන්න" data-en="Join / Request Zoom Link">Zoom Link එක ලබාගන්න</span>
+                        </a>
+                    </div>
+
+                    <div class="res-card">
+                        <div>
+                            <span class="res-tag">PAPER CLASS</span>
+                            <h3 id="livePaperTitle">2027 A/L Paper Discussion & Marking</h3>
+                            <p data-si="සතිපතා MCQ සහ Structured / Essay ප්‍රශ්න පත්‍ර සාකච්ඡාව සඳහා සම්බන්ධ වන්න."
+                               data-en="Join weekly MCQ and Structured/Essay paper discussions.">
+                                සතිපතා MCQ සහ Structured / Essay ප්‍රශ්න පත්‍ර සාකච්ඡාව සඳහා සම්බන්ධ වන්න.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/94775081599?text=Hello%20Sir,%20I%20need%20the%20Paper%20Class%20Zoom%20link." target="_blank" class="res-btn">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span data-si="Paper Class වෙත සම්බන්ධ වන්න" data-en="Join Paper Class">Paper Class වෙත සම්බන්ධ වන්න</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: PDF TUTES -->
+            <div class="p-section" id="secTutes">
+                <div class="resources-grid">
+                    <div class="res-card">
+                        <div>
+                            <span class="res-tag">UNIT 01 & 02</span>
+                            <h3 data-si="මිනුම් සහ යාන්ත්‍ර විද්‍යාව (Mechanics Tute Pack)" data-en="Measurement & Mechanics Tute Pack">මිනුම් සහ යාන්ත්‍ර විද්‍යාව (Mechanics Tute Pack)</h3>
+                            <p data-si="සම්පූර්ණ සිද්ධාන්ත සටහන්, Smart Short Methods සහ අභ්‍යාස ඇතුළත් PDF නිබන්ධනය."
+                               data-en="Complete theory notes, Smart Short Methods, and practice problems PDF.">
+                                සම්පූර්ණ සිද්ධාන්ත සටහන්, Smart Short Methods සහ අභ්‍යාස ඇතුළත් PDF නිබන්ධනය.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20Mechanics%20PDF%20Tute." target="_blank" class="res-btn">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-si="PDF නිබන්ධනය ඉල්ලන්න" data-en="Request / Download PDF">PDF නිබන්ධනය ඉල්ලන්න</span>
+                        </a>
+                    </div>
+
+                    <div class="res-card">
+                        <div>
+                            <span class="res-tag">SHORT NOTES</span>
+                            <h3 data-si="සමීකරණ සහ කෙටි සටහන් (Formula Book)" data-en="Physics Formula & Short Notes Book">සමීකරණ සහ කෙටි සටහන් (Formula Book)</h3>
+                            <p data-si="විභාගයට පෙර ඉක්මනින් පුනරීක්ෂණය කිරීමට සැකසූ සියලුම සමීකරණ එකතුව."
+                               data-en="Quick revision formula book covering all A/L Physics units.">
+                                විභාගයට පෙර ඉක්මනින් පුනරීක්ෂණය කිරීමට සැකසූ සියලුම සමීකරණ එකතුව.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20the%20Physics%20Formula%20Book%20PDF." target="_blank" class="res-btn">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-si="Formula Book ලබාගන්න" data-en="Get Formula Book">Formula Book ලබාගන්න</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: PAPERS -->
+            <div class="p-section" id="secPapers">
+                <div class="resources-grid">
+                    <div class="res-card">
+                        <div>
+                            <span class="res-tag live">MODEL PAPERS</span>
+                            <h3 data-si="JD Smart Target Paper Series" data-en="JD Smart Target Paper Series">JD Smart Target Paper Series</h3>
+                            <p data-si="උසස් පෙළ විභාග මට්ටමේ ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු පත්‍ර (Marking Schemes)."
+                               data-en="A/L exam-standard target papers with full marking schemes.">
+                                උසස් පෙළ විභාග මට්ටමේ ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු පත්‍ර (Marking Schemes).
+                            </p>
+                        </div>
+                        <a href="https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Target%20Papers." target="_blank" class="res-btn red">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span data-si="ප්‍රශ්න පත්‍ර ලබාගන්න" data-en="Get Model Papers">ප්‍රශ්න පත්‍ර ලබාගන්න</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: VIDEOS -->
+            <div class="p-section" id="secVideos">
+                <div class="resources-grid">
+                    <div class="res-card">
+                        <div>
+                            <span class="res-tag">YOUTUBE & RECORDINGS</span>
+                            <h3 data-si="JD Smart Physics Official Video Lessons" data-en="JD Smart Physics Official Video Lessons">JD Smart Physics Official Video Lessons</h3>
+                            <p data-si="ප්‍රායෝගික පරීක්ෂණ (Practicals), Theory පැහැදිලි කිරීම් සහ Past Paper විවරණ වීඩියෝ නරඹන්න."
+                               data-en="Watch practical demonstrations, theory lessons, and past paper reviews.">
+                                ප්‍රායෝගික පරීක්ෂණ (Practicals), Theory පැහැදිලි කිරීම් සහ Past Paper විවරණ වීඩියෝ නරඹන්න.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com" target="_blank" class="res-btn red">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span data-si="වීඩියෝ පාඩම් නරඹන්න" data-en="Watch Video Lessons">වීඩියෝ පාඩම් නරඹන්න</span>
+                        </a>
+                    </div>
+                </div>
             </div>
 
         </div>
     </main>
 
-    <!-- Language Script -->
+    <!-- Edit Profile Modal -->
+    <div class="edit-profile-modal" id="editProfileModal">
+        <div class="modal-card">
+            <h3 style="color:#fff; margin-bottom:16px;" data-si="ශිෂ්‍ය තොරතුරු යාවත්කාලීන කරන්න" data-en="Update Student Profile">ශිෂ්‍ය තොරතුරු යාවත්කාලීන කරන්න</h3>
+            <div class="modal-field">
+                <label data-si="සම්පූර්ණ නම (Full Name)" data-en="Full Name">සම්පූර්ණ නම (Full Name)</label>
+                <input type="text" id="editNameInput">
+            </div>
+            <div class="modal-field">
+                <label data-si="A/L විභාග වර්ෂය (Batch)" data-en="Exam Batch">A/L විභාග වර්ෂය (Batch)</label>
+                <select id="editBatchSelect" style="background-color:#121724;">
+                    <option value="2026">2026 A/L</option>
+                    <option value="2027">2027 A/L</option>
+                    <option value="2028">2028 A/L</option>
+                </select>
+            </div>
+            <div class="modal-field">
+                <label data-si="පාසල (School - අනිවාර්ය නැත)" data-en="School (Optional)">පාසල (School - අනිවාර්ය නැත)</label>
+                <input type="text" id="editSchoolInput">
+            </div>
+            <div class="modal-field">
+                <label data-si="WhatsApp අංකය (+94...)" data-en="WhatsApp Number (+94...)">WhatsApp අංකය (+94...)</label>
+                <input type="text" id="editPhoneInput">
+            </div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button type="button" class="res-btn" id="saveProfileBtn" style="flex:1; border:none; cursor:pointer;">Save Changes</button>
+                <button type="button" class="glass-btn" id="closeModalBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <script src="../js/lang.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-    <!-- Dashboard Logic -->
-    <script>
-        const PHYSICS_11_UNITS = [
-            { unitNo: "01", si: "මිනුම් (Measurement)", en: "Unit 01: Measurement", image: "../assets/images/units/unit-01.jpg", freePdfUrl: "#unit-01-free-note.pdf" },
-            { unitNo: "02", si: "යාන්ත්‍ර විද්‍යාව (Mechanics)", en: "Unit 02: Mechanics", image: "../assets/images/units/unit-02.jpg", freePdfUrl: "#unit-02-free-note.pdf" },
-            { unitNo: "03", si: "දෝලන හා තරංග (Oscillations & Waves)", en: "Unit 03: Oscillations & Waves", image: "../assets/images/units/unit-03.jpg", freePdfUrl: "#unit-03-free-note.pdf" },
-            { unitNo: "04", si: "තාප භෞතිකය (Thermal Physics)", en: "Unit 04: Thermal Physics", image: "../assets/images/units/unit-04.jpg", freePdfUrl: "#unit-04-free-note.pdf" },
-            { unitNo: "05", si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර (Gravitational Fields)", en: "Unit 05: Gravitational Fields", image: "../assets/images/units/unit-05.jpg", freePdfUrl: "#unit-05-free-note.pdf" },
-            { unitNo: "06", si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර (Electrostatic Fields)", en: "Unit 06: Electrostatic Fields", image: "../assets/images/units/unit-06.jpg", freePdfUrl: "#unit-06-free-note.pdf" },
-            { unitNo: "07", si: "චුම්බක ක්ෂේත්‍ර (Magnetic Fields)", en: "Unit 07: Magnetic Fields", image: "../assets/images/units/unit-07.jpg", freePdfUrl: "#unit-07-free-note.pdf" },
-            { unitNo: "08", si: "ධාරා විද්‍යුතය (Current Electricity)", en: "Unit 08: Current Electricity", image: "../assets/images/units/unit-08.jpg", freePdfUrl: "#unit-08-free-note.pdf" },
-            { unitNo: "09", si: "ඉලෙක්ට්‍රොනික විද්‍යාව (Electronics)", en: "Unit 09: Electronics", image: "../assets/images/units/unit-09.jpg", freePdfUrl: "#unit-09-free-note.pdf" },
-            { unitNo: "10", si: "පදාර්ථයේ යාන්ත්‍රික ගුණ (Mechanical Properties of Matter)", en: "Unit 10: Mechanical Properties of Matter", image: "../assets/images/units/unit-10.jpg", freePdfUrl: "#unit-10-free-note.pdf" },
-            { unitNo: "11", si: "පදාර්ථය හා විකිරණ (Matter & Radiation)", en: "Unit 11: Matter & Radiation", image: "../assets/images/units/unit-11.jpg", freePdfUrl: "#unit-11-free-note.pdf" }
-        ];
+        const firebaseConfig = {
+            apiKey: "AIzaSyBj51Myb0uuR3nwGsrGGtYn1um3XrCnQok",
+            authDomain: "jd-smart-physics.firebaseapp.com",
+            projectId: "jd-smart-physics",
+            storageBucket: "jd-smart-physics.firebasestorage.app",
+            messagingSenderId: "1028776723975",
+            appId: "1:1028776723975:web:a83ec3675bf2d8a51b8ca2",
+            measurementId: "G-71LNL4QQ3P"
+        };
 
-        const FREE_PDF_RESOURCES = [
-            { titleSi: "මිනුම් - සම්පූර්ණ කෙටි සටහන් (Short Note PDF)", titleEn: "Measurement - Complete Short Notes PDF", category: "Free Note | All Batches", url: "#" },
-            { titleSi: "යාන්ත්‍ර විද්‍යාව - ආදර්ශ ප්‍රශ්න පත්‍රය (Model Paper 01)", titleEn: "Mechanics - Model Paper 01 + Marking Scheme", category: "Model Paper | 2027 / 2028 A/L", url: "#" },
-            { titleSi: "2020 - 2025 A/L Physics Past Papers එකතුව", titleEn: "2020 - 2025 A/L Physics Past Papers Pack", category: "Past Papers | Sinhala Medium", url: "#" },
-            { titleSi: "ධාරා විද්‍යුතය - Smart Tricks & Equations PDF", titleEn: "Current Electricity - Smart Tricks & Formulas", category: "Free Tute | PDF", url: "#" }
-        ];
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-        let currentSectionMode = "free";
-        let currentBatch = "2027";
-        let activeUnitIndex = null;
+        let currentUser = null;
+        let currentProfile = {};
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const batchSwitcher = document.getElementById("batchSwitcher");
-            batchSwitcher.addEventListener("change", (e) => {
-                currentBatch = e.target.value;
-                document.getElementById("activeBatchBadge").innerHTML =
-                    `<i class="fa-solid fa-graduation-cap"></i> ${currentBatch} A/L Batch`;
+        function renderProfile(profile) {
+            currentProfile = profile;
+            const name = profile.name || "Student";
+            const batch = profile.batch || "2027";
+            const school = (profile.school || "").trim();
+            const phone = profile.phone || "";
+            const code = profile.studentCode || "JD-STUDENT";
 
-                if (activeUnitIndex !== null) {
-                    openLessonSubparts(activeUnitIndex);
-                } else {
-                    render11Lessons();
+            document.getElementById("dashStudentName").textContent = name;
+            document.getElementById("dashStudentCode").textContent = code;
+            document.getElementById("dashBatchBadge").innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${batch} A/L`;
+            document.getElementById("statBatchDisplay").textContent = `${batch} A/L Physics`;
+            document.getElementById("liveTheoryTitle").textContent = `${batch} A/L Theory - සතිපතා සජීවී පන්තිය`;
+            document.getElementById("livePaperTitle").textContent = `${batch} A/L Paper Discussion & Marking`;
+
+            const schoolBadge = document.getElementById("dashSchoolBadge");
+            if (school) {
+                document.getElementById("dashSchoolText").textContent = school;
+                schoolBadge.style.display = "inline-flex";
+            } else {
+                schoolBadge.style.display = "none";
+            }
+
+            document.getElementById("dashPhoneText").textContent = phone || "Not Set";
+
+            const avatarEl = document.getElementById("dashAvatar");
+            if (profile.photoURL) {
+                avatarEl.innerHTML = `<img src="${profile.photoURL}" alt="${name}">`;
+            } else {
+                avatarEl.textContent = name.charAt(0).toUpperCase();
+            }
+        }
+
+        // Load cached profile immediately for instant UI
+        const cached = localStorage.getItem("jd_student_profile");
+        if (cached) {
+            try { renderProfile(JSON.parse(cached)); } catch (_) {}
+        }
+
+        // Verify live Firebase Auth & load latest Firestore record
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "../login.html";
+                return;
+            }
+            currentUser = user;
+            try {
+                const snap = await getDoc(doc(db, "students", user.uid));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    localStorage.setItem("jd_student_profile", JSON.stringify(data));
+                    renderProfile(data);
                 }
-            });
-
-            document.getElementById("langToggleBtn")?.addEventListener("click", () => {
-                setTimeout(() => {
-                    render11Lessons();
-                    renderFreePdfs();
-                    if (activeUnitIndex !== null) {
-                        openLessonSubparts(activeUnitIndex);
-                    }
-                }, 40);
-            });
-
-            render11Lessons();
-            renderFreePdfs();
+            } catch (err) {
+                console.warn("Firestore sync notice:", err);
+            }
         });
 
-        function switchPortalSection(mode) {
-            currentSectionMode = mode;
-            activeUnitIndex = null;
+        // Logout
+        document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+            localStorage.removeItem("jd_student_profile");
+            await signOut(auth);
+            window.location.href = "../login.html";
+        });
 
-            const tabFree = document.getElementById("tabFreeBtn");
-            const tabPaid = document.getElementById("tabPaidBtn");
-            const tabPdfs = document.getElementById("tabPdfsBtn");
+        // Tabs switching
+        document.querySelectorAll(".p-tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".p-tab-btn").forEach((b) => b.classList.remove("active"));
+                document.querySelectorAll(".p-section").forEach((s) => s.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById(btn.dataset.target)?.classList.add("active");
+            });
+        });
 
-            tabFree.className = "p-tab-btn";
-            tabPaid.className = "p-tab-btn";
-            tabPdfs.className = "p-tab-btn";
+        // Edit Profile Modal
+        const modal = document.getElementById("editProfileModal");
+        document.getElementById("openEditProfileBtn")?.addEventListener("click", () => {
+            document.getElementById("editNameInput").value = currentProfile.name || "";
+            document.getElementById("editBatchSelect").value = currentProfile.batch || "2027";
+            document.getElementById("editSchoolInput").value = currentProfile.school || "";
+            document.getElementById("editPhoneInput").value = currentProfile.phone || "";
+            modal.classList.add("open");
+        });
 
-            const lessonsOverview = document.getElementById("lessonsOverviewSection");
-            const subpartsDetail = document.getElementById("subpartsDetailSection");
-            const pdfsSection = document.getElementById("pdfsDownloadSection");
+        document.getElementById("closeModalBtn")?.addEventListener("click", () => {
+            modal.classList.remove("open");
+        });
 
-            subpartsDetail.classList.remove("active");
-
-            if (mode === "free") {
-                tabFree.classList.add("active-free");
-                lessonsOverview.style.display = "block";
-                pdfsSection.style.display = "none";
-                render11Lessons();
-            } else if (mode === "paid") {
-                tabPaid.classList.add("active-paid");
-                lessonsOverview.style.display = "block";
-                pdfsSection.style.display = "none";
-                render11Lessons();
-            } else {
-                tabPdfs.classList.add("active-pdfs");
-                lessonsOverview.style.display = "none";
-                pdfsSection.style.display = "block";
-                renderFreePdfs();
-            }
-        }
-
-        function render11Lessons() {
-            const lang = document.documentElement.getAttribute("lang") || "si";
-            const grid = document.getElementById("lessons11Grid");
-            const headingText = document.getElementById("lessonsHeadingText");
-            const isPaid = currentSectionMode === "paid";
-
-            if (headingText) {
-                if (lang === "en") {
-                    headingText.textContent = isPaid
-                        ? `Paid Classes - 11 Syllabus Units (${currentBatch} A/L)`
-                        : `Free Classes & Videos - 11 Syllabus Units (${currentBatch} A/L)`;
-                } else {
-                    headingText.textContent = isPaid
-                        ? `Paid Classes - විෂය නිර්දේශයේ පාඩම් 11 (${currentBatch} A/L)`
-                        : `Free Classes & Videos - විෂය නිර්දේශයේ පාඩම් 11 (${currentBatch} A/L)`;
-                }
-            }
-
-            grid.innerHTML = PHYSICS_11_UNITS.map((unit, index) => {
-                const title = lang === "en" ? unit.en : unit.si;
-                const badgeClass = isPaid ? "tag-paid" : "tag-free";
-                const badgeLabel = isPaid ? "PAID CLASS" : "FREE VIDEO";
-                const cardModeClass = isPaid ? "paid-mode" : "free-mode";
-                const accentColor = isPaid ? "#fcd34d" : "#6ee7b7";
-                const subCountLabel = lang === "en" ? "20 Sub-Parts (Part 1 - 20)" : "අනු කොටස් 20 (Part 1 - 20)";
-
-                return `
-                    <div class="dash-glass lesson-unit-card ${cardModeClass}" onclick="openLessonSubparts(${index})">
-                        <div class="unit-thumb-box">
-                            <img src="${unit.image}" alt="${title}"
-                                 onerror="this.src='../assets/images/jd-logo.png'; this.style.objectFit='contain'; this.style.padding='24px';">
-                            <span class="unit-number-badge">UNIT ${unit.unitNo}</span>
-                            <span class="unit-access-tag ${badgeClass}">${badgeLabel}</span>
-                        </div>
-                        <div class="unit-card-body">
-                            <h4>${title}</h4>
-                            <div class="unit-footer-meta">
-                                <span><i class="fa-solid fa-film"></i> ${subCountLabel}</span>
-                                <span style="color: ${accentColor}; font-weight: 700;">
-                                    ${lang === "en" ? "Open" : "විවෘත කරන්න"} <i class="fa-solid fa-chevron-right"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function openLessonSubparts(unitIndex) {
-            activeUnitIndex = unitIndex;
-            const lang = document.documentElement.getAttribute("lang") || "si";
-            const unit = PHYSICS_11_UNITS[unitIndex];
-            const isPaid = currentSectionMode === "paid";
-
-            document.getElementById("lessonsOverviewSection").style.display = "none";
-            const subpartsSection = document.getElementById("subpartsDetailSection");
-            subpartsSection.classList.add("active");
-
-            const badge = document.getElementById("selectedUnitBadge");
-            badge.className = `section-tag ${isPaid ? "tag-paid" : "tag-free"}`;
-            badge.textContent = `UNIT ${unit.unitNo} | ${currentBatch} A/L | ${isPaid ? "PAID CLASS" : "FREE CLASS"}`;
-            document.getElementById("selectedUnitTitle").textContent = lang === "en" ? unit.en : unit.si;
-
-            const partsGrid = document.getElementById("parts20Grid");
-            let partsHtml = "";
-
-            for (let part = 1; part <= 20; part++) {
-                const partNumStr = String(part).padStart(2, "0");
-                const partTitle = lang === "en"
-                    ? `${unit.en} - Part ${partNumStr}`
-                    : `${unit.si} - Part ${partNumStr}`;
-
-                const youtubeUrl = `https://www.youtube.com/results?search_query=JD+Smart+Physics+Unit+${unit.unitNo}+Part+${partNumStr}`;
-
-                partsHtml += `
-                    <div class="dash-glass part-item-card ${isPaid ? "paid-part" : "free-part"}">
-                        <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer" class="part-thumb-wrapper">
-                            <img src="${unit.image}" alt="Part ${partNumStr}"
-                                 onerror="this.src='../assets/images/jd-logo.png'; this.style.objectFit='contain'; this.style.padding='20px';">
-                            <span class="part-label-badge ${isPaid ? "paid-badge" : "free-badge"}">PART ${partNumStr}</span>
-                            <div class="youtube-play-overlay">
-                                <div class="yt-circle-icon"><i class="fa-solid fa-play"></i></div>
-                            </div>
-                        </a>
-                        <div class="part-card-content">
-                            <h5>
-                                <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer">
-                                    ${partTitle}
-                                </a>
-                            </h5>
-                            <div class="part-actions-row">
-                                <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer" class="watch-yt-link">
-                                    <i class="fa-brands fa-youtube"></i>
-                                    <span>${lang === "en" ? "Watch on YouTube" : "YouTube නරඹන්න"}</span>
-                                </a>
-                                <a href="${unit.freePdfUrl}" class="part-pdf-btn" title="Download Lesson Note PDF">
-                                    <i class="fa-solid fa-file-pdf"></i> PDF
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            partsGrid.innerHTML = partsHtml;
-            window.scrollTo({ top: 150, behavior: "smooth" });
-        }
-
-        function closeSubpartsView() {
-            activeUnitIndex = null;
-            document.getElementById("subpartsDetailSection").classList.remove("active");
-            document.getElementById("lessonsOverviewSection").style.display = "block";
-        }
-
-        function renderFreePdfs() {
-            const lang = document.documentElement.getAttribute("lang") || "si";
-            const pdfGrid = document.getElementById("freePdfsGrid");
-
-            pdfGrid.innerHTML = FREE_PDF_RESOURCES.map((item) => {
-                const title = lang === "en" ? item.titleEn : item.titleSi;
-                return `
-                    <div class="dash-glass pdf-download-card">
-                        <div class="pdf-left">
-                            <div class="pdf-icon-box"><i class="fa-solid fa-file-pdf"></i></div>
-                            <div class="pdf-meta">
-                                <h4>${title}</h4>
-                                <span>${item.category}</span>
-                            </div>
-                        </div>
-                        <a href="${item.url}" class="download-pill-btn">
-                            <i class="fa-solid fa-download"></i>
-                            <span>${lang === "en" ? "Download" : "බාගත කරන්න"}</span>
-                        </a>
-                    </div>
-                `;
-            }).join("");
-        }
+        document.getElementById("saveProfileBtn")?.addEventListener("click", async () => {
+            if (!currentUser) return;
+            const updated = {
+                ...currentProfile,
+                name: document.getElementById("editNameInput").value.trim() || currentProfile.name,
+                batch: document.getElementById("editBatchSelect").value,
+                school: document.getElementById("editSchoolInput").value.trim(),
+                phone: document.getElementById("editPhoneInput").value.trim(),
+                updatedAt: new Date().toISOString()
+            };
+            await setDoc(doc(db, "students", currentUser.uid), updated, { merge: true });
+            localStorage.setItem("jd_student_profile", JSON.stringify(updated));
+            renderProfile(updated);
+            modal.classList.remove("open");
+        });
     </script>
 </body>
 </html>
