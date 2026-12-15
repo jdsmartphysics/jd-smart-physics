@@ -30,10 +30,10 @@
 
         .auth-card {
             width: 100%;
-            max-width: 470px;
+            max-width: 480px;
             padding: 36px 32px;
             border-radius: 26px;
-            background: rgba(16, 20, 31, 0.68);
+            background: rgba(16, 20, 31, 0.72);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -121,11 +121,22 @@
         }
 
         .input-group label {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             font-size: 0.82rem;
             font-weight: 600;
             color: #dce2f0;
             margin-bottom: 7px;
+        }
+
+        .optional-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 8px;
+            border-radius: 6px;
         }
 
         .input-wrapper {
@@ -205,33 +216,16 @@
             flex-shrink: 0;
         }
 
-        .divider-line {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 20px 0;
-            color: var(--text-dim);
-            font-size: 0.78rem;
-        }
-
-        .divider-line::before,
-        .divider-line::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--glass-border);
-        }
-
         .submit-neon-btn {
             width: 100%;
-            padding: 13px 20px;
+            padding: 14px 20px;
             border: none;
             border-radius: 13px;
             background: linear-gradient(135deg, #00e67a, #00b862);
             color: #040806;
             font-family: inherit;
             font-size: 0.95rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -246,14 +240,10 @@
             box-shadow: 0 0 28px rgba(0, 255, 136, 0.55);
         }
 
-        .submit-neon-btn.red-btn {
-            background: linear-gradient(135deg, #ff2a55, #d91b42);
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(255, 42, 85, 0.35);
-        }
-
-        .submit-neon-btn.red-btn:hover {
-            box-shadow: 0 0 28px rgba(255, 42, 85, 0.6);
+        .submit-neon-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .step-indicator {
@@ -340,33 +330,6 @@
             color: var(--neon-green);
         }
 
-        .otp-inputs-row {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-            margin: 12px 0 18px;
-        }
-
-        .otp-box {
-            width: 100%;
-            height: 48px;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 800;
-            font-family: var(--font-display);
-            border-radius: 11px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glass-border-highlight);
-            color: #ffffff;
-            outline: none;
-            transition: var(--transition-fast);
-        }
-
-        .otp-box:focus {
-            border-color: var(--neon-red);
-            box-shadow: 0 0 14px rgba(255, 42, 85, 0.35);
-        }
-
         .status-toast {
             margin-top: 14px;
             padding: 10px 14px;
@@ -391,13 +354,20 @@
             color: #ff859d;
         }
 
+        .login-helper-box {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
         @media (max-width: 480px) {
             .auth-card {
                 padding: 26px 20px;
-            }
-            .otp-box {
-                height: 42px;
-                font-size: 1.05rem;
             }
         }
     </style>
@@ -461,35 +431,15 @@
                     <span data-si="Google මගින් පිවිසෙන්න" data-en="Continue with Google">Google මගින් පිවිසෙන්න</span>
                 </button>
 
-                <div class="divider-line">
-                    <span data-si="හෝ දුරකථන අංකයෙන්" data-en="OR WITH PHONE">හෝ දුරකථන අංකයෙන්</span>
+                <div class="login-helper-box">
+                    <p data-si="දැනටමත් ලියාපදිංචි වී ඇත්නම් ඉහත Google බොත්තම ඔබා කෙලින්ම ඔබගේ Student Dashboard වෙත පිවිසෙන්න."
+                       data-en="Already registered? Click Continue with Google above to jump straight into your Student Dashboard.">
+                        දැනටමත් ලියාපදිංචි වී ඇත්නම් ඉහත Google බොත්තම ඔබා කෙලින්ම ඔබගේ Student Dashboard වෙත පිවිසෙන්න.
+                    </p>
                 </div>
-
-                <form id="loginForm">
-                    <div class="input-group">
-                        <label data-si="දුරකථන අංකය (Mobile Number)" data-en="Mobile Number">දුරකථන අංකය (Mobile Number)</label>
-                        <div class="input-wrapper">
-                            <span class="phone-prefix">+94</span>
-                            <input type="tel" class="glass-input phone-field" placeholder="7X XXX XXXX" maxlength="9" required>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <label data-si="මුරපදය (Password)" data-en="Password">මුරපදය (Password)</label>
-                        <div class="input-wrapper">
-                            <i class="fa-solid fa-lock field-icon"></i>
-                            <input type="password" class="glass-input" placeholder="••••••••" required>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="submit-neon-btn">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                        <span data-si="ගිණුමට පිවිසෙන්න" data-en="Sign In to Portal">ගිණුමට පිවිසෙන්න</span>
-                    </button>
-                </form>
             </div>
 
-            <!-- PANEL 2: REGISTER (Google Sign-In -> Phone OTP) -->
+            <!-- PANEL 2: REGISTER -->
             <div class="auth-panel" id="panelRegister">
                 <div class="step-indicator">
                     <div class="step-pill active" id="step1Pill">
@@ -499,15 +449,16 @@
                     <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--text-dim);"></i>
                     <div class="step-pill" id="step2Pill">
                         <span class="step-num">2</span>
-                        <span data-si="දුරකථන තහවුරුව" data-en="Phone Verify">දුරකථන තහවුරුව</span>
+                        <span data-si="ශිෂ්‍ය තොරතුරු" data-en="Student Details">ශිෂ්‍ය තොරතුරු</span>
                     </div>
                 </div>
 
+                <!-- STEP 1: Google Connect -->
                 <div id="registerStep1">
                     <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;"
-                       data-si="ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ දුරකථන අංකය තහවුරු කිරීමට අවස්ථාව ලැබේ."
-                       data-en="First connect your Google account to register. You will then verify your mobile number via SMS OTP.">
-                        ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ දුරකථන අංකය තහවුරු කිරීමට අවස්ථාව ලැබේ.
+                       data-si="ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ නම, පාසල සහ WhatsApp අංකය ඇතුළත් කර ගිණුම සකසා ගත හැක."
+                       data-en="First connect your Google account to register. Then enter your name, school, and WhatsApp number to set up your Student Dashboard.">
+                        ලියාපදිංචි වීම සඳහා පළමුව ඔබගේ Google ගිණුම සම්බන්ධ කරන්න. ඉන්පසු ඔබගේ නම, පාසල සහ WhatsApp අංකය ඇතුළත් කර ගිණුම සකසා ගත හැක.
                     </p>
 
                     <button type="button" class="google-auth-btn" id="googleRegisterBtn">
@@ -521,6 +472,7 @@
                     </button>
                 </div>
 
+                <!-- STEP 2: Student Details Form -->
                 <div id="registerStep2" style="display: none;">
                     <div class="google-connected-card">
                         <div class="google-avatar-circle" id="googleUserInitial">S</div>
@@ -530,8 +482,22 @@
                         </div>
                     </div>
 
+                    <!-- Student Full Name (Required) -->
                     <div class="input-group">
-                        <label data-si="A/L විභාග වර්ෂය (Exam Batch)" data-en="A/L Exam Batch">A/L විභාග වර්ෂය (Exam Batch)</label>
+                        <label>
+                            <span data-si="ශිෂ්‍යයාගේ සම්පූර්ණ නම *" data-en="Student Full Name *">ශිෂ්‍යයාගේ සම්පූර්ණ නම *</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user-graduate field-icon"></i>
+                            <input type="text" id="studentFullNameInput" class="glass-input" placeholder="උදා: කසුන් පෙරේරා / Kasun Perera" required>
+                        </div>
+                    </div>
+
+                    <!-- A/L Exam Batch -->
+                    <div class="input-group">
+                        <label>
+                            <span data-si="A/L විභාග වර්ෂය (Exam Batch) *" data-en="A/L Exam Batch *">A/L විභාග වර්ෂය (Exam Batch) *</span>
+                        </label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-graduation-cap field-icon"></i>
                             <select class="glass-input" id="studentBatchSelect" style="background-color: #121724;">
@@ -542,40 +508,33 @@
                         </div>
                     </div>
 
+                    <!-- School Name (Optional) -->
                     <div class="input-group">
-                        <label data-si="දුරකථන අංකය ඇතුළත් කරන්න (WhatsApp / Mobile)" data-en="Enter Mobile Number (WhatsApp / SMS)">දුරකථන අංකය ඇතුළත් කරන්න (WhatsApp / Mobile)</label>
+                        <label>
+                            <span data-si="පාසල (School)" data-en="School Name">පාසල (School)</span>
+                            <span class="optional-tag" data-si="අනිවාර්ය නැත" data-en="Optional">අනිවාර්ය නැත</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-school field-icon"></i>
+                            <input type="text" id="studentSchoolInput" class="glass-input" placeholder="උදා: බණ්ඩාරනායක විද්‍යාලය, ගම්පහ">
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp / Mobile Number (Required) -->
+                    <div class="input-group">
+                        <label>
+                            <span data-si="WhatsApp / දුරකථන අංකය *" data-en="WhatsApp / Mobile Number *">WhatsApp / දුරකථන අංකය *</span>
+                        </label>
                         <div class="input-wrapper">
                             <span class="phone-prefix">+94</span>
-                            <input type="tel" id="regPhoneInput" class="glass-input phone-field" placeholder="7X XXX XXXX" maxlength="9">
+                            <input type="tel" id="regPhoneInput" class="glass-input phone-field" placeholder="7X XXX XXXX" maxlength="10" required>
                         </div>
                     </div>
 
-                    <button type="button" class="submit-neon-btn" id="sendOtpBtn">
-    <i class="fa-brands fa-whatsapp"></i>
-    <span data-si="WhatsApp අංකය තහවුරු කර Dashboard වෙත යන්න" data-en="Confirm WhatsApp & Go to Dashboard">WhatsApp අංකය තහවුරු කර Dashboard වෙත යන්න</span>
-</button>
-
-                    <div id="otpVerifyBox" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--glass-border);">
-                        <label style="font-size: 0.82rem; color: #dce2f0; display: block;"
-                               data-si="ඔබගේ දුරකථනයට ලැබුණු ඉලක්කම් 6 කේතය ඇතුළත් කරන්න:"
-                               data-en="Enter the 6-digit OTP sent to your mobile:">
-                            ඔබගේ දුරකථනයට ලැබුණු ඉලක්කම් 6 කේතය ඇතුළත් කරන්න:
-                        </label>
-
-                        <div class="otp-inputs-row">
-                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
-                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
-                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
-                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
-                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
-                            <input type="text" maxlength="1" class="otp-box" inputmode="numeric">
-                        </div>
-
-                        <button type="button" class="submit-neon-btn" id="verifyOtpBtn">
-                            <i class="fa-solid fa-shield-check"></i>
-                            <span data-si="තහවුරු කර ලියාපදිංචිය අවසන් කරන්න" data-en="Verify & Complete Registration">තහවුරු කර ලියාපදිංචිය අවසන් කරන්න</span>
-                        </button>
-                    </div>
+                    <button type="button" class="submit-neon-btn" id="completeRegisterBtn">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span data-si="ලියාපදිංචිය අවසන් කර Dashboard වෙත යන්න" data-en="Complete Registration & Open Dashboard">ලියාපදිංචිය අවසන් කර Dashboard වෙත යන්න</span>
+                    </button>
                 </div>
             </div>
 
@@ -583,7 +542,6 @@
         </div>
     </main>
 
-    <!-- Language & UI Helpers + Real Firebase Auth Module -->
     <script src="js/lang.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -618,29 +576,6 @@
                     panelRegister.classList.remove("active");
                 }
             }
-
-            const otpBoxes = document.querySelectorAll(".otp-box");
-            otpBoxes.forEach((box, idx) => {
-                box.addEventListener("input", (e) => {
-                    e.target.value = e.target.value.replace(/[^0-9]/g, "");
-                    if (e.target.value && idx < otpBoxes.length - 1) {
-                        otpBoxes[idx + 1].focus();
-                    }
-                });
-                box.addEventListener("keydown", (e) => {
-                    if (e.key === "Backspace" && !e.target.value && idx > 0) {
-                        otpBoxes[idx - 1].focus();
-                    }
-                });
-            });
-
-            document.getElementById("loginForm")?.addEventListener("submit", (e) => {
-                e.preventDefault();
-                if (toast) {
-                    toast.textContent = "කරුණාකර 'Google මගින් පිවිසෙන්න' භාවිතා කරන්න.";
-                    toast.className = "status-toast info";
-                }
-            });
         });
     </script>
     <script type="module" src="js/firebase-auth.js"></script>
