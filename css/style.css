@@ -1135,3 +1135,124 @@ img {
     transform: scale(1.08) translateY(-3px);
     box-shadow: 0 0 35px rgba(0, 255, 136, 0.8);
 }
+
+/* ==========================================
+   MOBILE RESPONSIVE OPTIMIZATION FOR INDEX (<= 768px)
+========================================== */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    /* Top Navbar */
+    .glass-navbar .nav-container,
+    .nav-container {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .nav-logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-title {
+        font-size: 0.88rem;
+        line-height: 1.1;
+    }
+
+    .nav-actions {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .nav-actions .glass-btn,
+    .nav-actions a,
+    .nav-actions button {
+        padding: 7px 10px;
+        font-size: 0.75rem;
+    }
+
+    /* Hero Section */
+    .hero-section,
+    .hero {
+        padding: 96px 0 48px;
+        min-height: auto;
+    }
+
+    .hero-title,
+    .hero h1 {
+        font-size: 1.65rem;
+        line-height: 1.3;
+    }
+
+    .hero-subtitle,
+    .hero p {
+        font-size: 0.88rem;
+        line-height: 1.6;
+    }
+
+    .hero-buttons,
+    .hero-actions,
+    .cta-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .hero-buttons .glass-btn,
+    .hero-buttons .res-btn,
+    .hero-buttons a,
+    .hero-buttons button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Grids & Cards */
+    .grid,
+    .cards-grid,
+    .features-grid,
+    .units-grid,
+    .resources-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .glass-card,
+    .card,
+    .feature-card {
+        padding: 18px 15px;
+        border-radius: 16px;
+    }
+
+    /* Section Headings & Footer */
+    section {
+        padding: 44px 0;
+    }
+
+    .section-title,
+    section h2 {
+        font-size: 1.3rem;
+        line-height: 1.35;
+    }
+
+    footer,
+    .glass-footer {
+        padding: 28px 14px;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+}
+
+/* Extra small phones (<= 400px) */
+@media (max-width: 400px) {
+    .hero-title,
+    .hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .brand-title {
+        font-size: 0.78rem;
+    }
+}
