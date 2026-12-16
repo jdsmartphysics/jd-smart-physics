@@ -1792,700 +1792,722 @@
         ];
 
         // ============================================================
-        // 11 PAID / SYLLABUS UNITS (EACH WITH 10 SUB-PARTS)
-        // ============================================================
-        const PHYSICS_UNITS = [
-          // ================= UNIT 01 =================
-          {
-            id: "unit01",
-            num: "UNIT 01",
-            si: "මිනුම්",
-            en: "Measurement",
-            thumbnail: "../assets/images/minum-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - මිනුම්", titleEn: "Part 01 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - මිනුම්", titleEn: "Part 02 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - මිනුම්", titleEn: "Part 03 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - මිනුම්", titleEn: "Part 04 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - මිනුම්", titleEn: "Part 05 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - මිනුම්", titleEn: "Part 06 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - මිනුම්", titleEn: "Part 07 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - මිනුම්", titleEn: "Part 08 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - මිනුම්", titleEn: "Part 09 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - මිනුම්", titleEn: "Part 10 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+    // DEFAULT 11 PAID / SYLLABUS UNITS (ඔබේ මුල් data එහෙමම තබා ඇත)
+    // ============================================================
+    const DEFAULT_PHYSICS_UNITS = [
+      // ================= UNIT 01 =================
+      {
+        id: "unit01",
+        num: "UNIT 01",
+        si: "මිනුම්",
+        en: "Measurement",
+        thumbnail: "../assets/images/minum-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - මිනුම්", titleEn: "Part 01 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - මිනුම්", titleEn: "Part 02 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - මිනුම්", titleEn: "Part 03 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - මිනුම්", titleEn: "Part 04 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - මිනුම්", titleEn: "Part 05 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - මිනුම්", titleEn: "Part 06 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - මිනුම්", titleEn: "Part 07 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - මිනුම්", titleEn: "Part 08 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - මිනුම්", titleEn: "Part 09 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - මිනුම්", titleEn: "Part 10 - Measurement", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 02 =================
-          {
-            id: "unit02",
-            num: "UNIT 02",
-            si: "යාන්ත්‍ර විද්‍යාව",
-            en: "Mechanics",
-            thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 01]", titleEn: "Part 01 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama01.jpg", youtubeId: "rAGEyrcaw1w" },
-              { partNo: 2, titleSi: "කොටස 02 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 02]", titleEn: "Part 02 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama02.jpg", youtubeId: "eP05J1e1Abg" },
-              { partNo: 3, titleSi: "කොටස 03 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 03]", titleEn: "Part 03 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama03.jpg", youtubeId: "9RTgncs-rgk" },
-              { partNo: 4, titleSi: "කොටස 04 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 04]", titleEn: "Part 04 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama04.jpg", youtubeId: "KW60zAMJ6Nk" },
-              { partNo: 5, titleSi: "කොටස 05 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 05]", titleEn: "Part 05 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama05.jpg", youtubeId: "teHJsotjbOk" },
-              { partNo: 6, titleSi: "කොටස 06 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 06 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 07 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 08 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 09 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 10 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 02 =================
+      {
+        id: "unit02",
+        num: "UNIT 02",
+        si: "යාන්ත්‍ර විද්‍යාව",
+        en: "Mechanics",
+        thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 01]", titleEn: "Part 01 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama01.jpg", youtubeId: "rAGEyrcaw1w" },
+          { partNo: 2, titleSi: "කොටස 02 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 02]", titleEn: "Part 02 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama02.jpg", youtubeId: "eP05J1e1Abg" },
+          { partNo: 3, titleSi: "කොටස 03 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 03]", titleEn: "Part 03 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama03.jpg", youtubeId: "9RTgncs-rgk" },
+          { partNo: 4, titleSi: "කොටස 04 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 04]", titleEn: "Part 04 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama04.jpg", youtubeId: "KW60zAMJ6Nk" },
+          { partNo: 5, titleSi: "කොටස 05 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 05]", titleEn: "Part 05 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama05.jpg", youtubeId: "teHJsotjbOk" },
+          { partNo: 6, titleSi: "කොටස 06 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 06 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 07 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 08 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 09 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 10 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 03 =================
-          {
-            id: "unit03",
-            num: "UNIT 03",
-            si: "දෝලන හා තරංග",
-            en: "Oscillations & Waves",
-            thumbnail: "../assets/images/dolana-ha-tharanga-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - දෝලන හා තරංග", titleEn: "Part 01 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - දෝලන හා තරංග", titleEn: "Part 02 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - දෝලන හා තරංග", titleEn: "Part 03 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - දෝලන හා තරංග", titleEn: "Part 04 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - දෝලන හා තරංග", titleEn: "Part 05 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - දෝලන හා තරංග", titleEn: "Part 06 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - දෝලන හා තරංග", titleEn: "Part 07 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - දෝලන හා තරංග", titleEn: "Part 08 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - දෝලන හා තරංග", titleEn: "Part 09 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - දෝලන හා තරංග", titleEn: "Part 10 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 03 =================
+      {
+        id: "unit03",
+        num: "UNIT 03",
+        si: "දෝලන හා තරංග",
+        en: "Oscillations & Waves",
+        thumbnail: "../assets/images/dolana-ha-tharanga-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - දෝලන හා තරංග", titleEn: "Part 01 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - දෝලන හා තරංග", titleEn: "Part 02 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - දෝලන හා තරංග", titleEn: "Part 03 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - දෝලන හා තරංග", titleEn: "Part 04 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - දෝලන හා තරංග", titleEn: "Part 05 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - දෝලන හා තරංග", titleEn: "Part 06 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - දෝලන හා තරංග", titleEn: "Part 07 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - දෝලන හා තරංග", titleEn: "Part 08 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - දෝලන හා තරංග", titleEn: "Part 09 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - දෝලන හා තරංග", titleEn: "Part 10 - Oscillations & Waves", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 04 =================
-          {
-            id: "unit04",
-            num: "UNIT 04",
-            si: "තාප භෞතික විද්‍යාව",
-            en: "Thermal Physics",
-            thumbnail: "../assets/images/tha-bawthika-vidyawa-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - තාප භෞතික විද්‍යාව", titleEn: "Part 01 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - තාප භෞතික විද්‍යාව", titleEn: "Part 02 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - තාප භෞතික විද්‍යාව", titleEn: "Part 03 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - තාප භෞතික විද්‍යාව", titleEn: "Part 04 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - තාප භෞතික විද්‍යාව", titleEn: "Part 05 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - තාප භෞතික විද්‍යාව", titleEn: "Part 06 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - තාප භෞතික විද්‍යාව", titleEn: "Part 07 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - තාප භෞතික විද්‍යාව", titleEn: "Part 08 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - තාප භෞතික විද්‍යාව", titleEn: "Part 09 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - තාප භෞතික විද්‍යාව", titleEn: "Part 10 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 04 =================
+      {
+        id: "unit04",
+        num: "UNIT 04",
+        si: "තාප භෞතික විද්‍යාව",
+        en: "Thermal Physics",
+        thumbnail: "../assets/images/tha-bawthika-vidyawa-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - තාප භෞතික විද්‍යාව", titleEn: "Part 01 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - තාප භෞතික විද්‍යාව", titleEn: "Part 02 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - තාප භෞතික විද්‍යාව", titleEn: "Part 03 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - තාප භෞතික විද්‍යාව", titleEn: "Part 04 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - තාප භෞතික විද්‍යාව", titleEn: "Part 05 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - තාප භෞතික විද්‍යාව", titleEn: "Part 06 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - තාප භෞතික විද්‍යාව", titleEn: "Part 07 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - තාප භෞතික විද්‍යාව", titleEn: "Part 08 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - තාප භෞතික විද්‍යාව", titleEn: "Part 09 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - තාප භෞතික විද්‍යාව", titleEn: "Part 10 - Thermal Physics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 05 =================
-          {
-            id: "unit05",
-            num: "UNIT 05",
-            si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර",
-            en: "Gravitational Fields",
-            thumbnail: "../assets/images/guruthwakarshana-ksheshthra-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 01 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 02 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 03 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 04 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 05 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 06 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 07 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 08 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 09 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 10 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 05 =================
+      {
+        id: "unit05",
+        num: "UNIT 05",
+        si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර",
+        en: "Gravitational Fields",
+        thumbnail: "../assets/images/guruthwakarshana-ksheshthra-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 01 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 02 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 03 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 04 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 05 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 06 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 07 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 08 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 09 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", titleEn: "Part 10 - Gravitational Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 06 =================
-          {
-            id: "unit06",
-            num: "UNIT 06",
-            si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර",
-            en: "Electrostatic Fields",
-            thumbnail: "../assets/images/sthithi-vidyuth-kshethra-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 01 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 02 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 03 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 04 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 05 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 06 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 07 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 08 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 09 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 10 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 06 =================
+      {
+        id: "unit06",
+        num: "UNIT 06",
+        si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර",
+        en: "Electrostatic Fields",
+        thumbnail: "../assets/images/sthithi-vidyuth-kshethra-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 01 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 02 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 03 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 04 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 05 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 06 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 07 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 08 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 09 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", titleEn: "Part 10 - Electrostatic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 07 =================
-          {
-            id: "unit07",
-            num: "UNIT 07",
-            si: "චුම්බක ක්ෂේත්‍ර",
-            en: "Magnetic Fields",
-            thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 01 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 02 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 03 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 04 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 05 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 06 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 07 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 08 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 09 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 10 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 07 =================
+      {
+        id: "unit07",
+        num: "UNIT 07",
+        si: "චුම්බක ක්ෂේත්‍ර",
+        en: "Magnetic Fields",
+        thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 01 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 02 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 03 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 04 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 05 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 06 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 07 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 08 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 09 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - චුම්බක ක්ෂේත්‍ර", titleEn: "Part 10 - Magnetic Fields", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 08 =================
-          {
-            id: "unit08",
-            num: "UNIT 08",
-            si: "ධාරා විද්‍යුතය",
-            en: "Current Electricity",
-            thumbnail: "../assets/images/dara-vidyuthaya.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - ධාරා විද්‍යුතය", titleEn: "Part 01 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - ධාරා විද්‍යුතය", titleEn: "Part 02 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - ධාරා විද්‍යුතය", titleEn: "Part 03 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - ධාරා විද්‍යුතය", titleEn: "Part 04 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - ධාරා විද්‍යුතය", titleEn: "Part 05 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - ධාරා විද්‍යුතය", titleEn: "Part 06 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - ධාරා විද්‍යුතය", titleEn: "Part 07 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - ධාරා විද්‍යුතය", titleEn: "Part 08 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - ධාරා විද්‍යුතය", titleEn: "Part 09 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - ධාරා විද්‍යුතය", titleEn: "Part 10 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 08 =================
+      {
+        id: "unit08",
+        num: "UNIT 08",
+        si: "ධාරා විද්‍යුතය",
+        en: "Current Electricity",
+        thumbnail: "../assets/images/dara-vidyuthaya.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - ධාරා විද්‍යුතය", titleEn: "Part 01 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - ධාරා විද්‍යුතය", titleEn: "Part 02 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - ධාරා විද්‍යුතය", titleEn: "Part 03 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - ධාරා විද්‍යුතය", titleEn: "Part 04 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - ධාරා විද්‍යුතය", titleEn: "Part 05 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - ධාරා විද්‍යුතය", titleEn: "Part 06 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - ධාරා විද්‍යුතය", titleEn: "Part 07 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - ධාරා විද්‍යුතය", titleEn: "Part 08 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - ධාරා විද්‍යුතය", titleEn: "Part 09 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - ධාරා විද්‍යුතය", titleEn: "Part 10 - Current Electricity", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 09 =================
-          {
-            id: "unit09",
-            num: "UNIT 09",
-            si: "ඉලෙක්ට්‍රොනික විද්‍යාව",
-            en: "Electronics",
-            thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 01 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 02 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 03 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 04 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 05 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 06 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 07 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 08 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 09 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 10 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 09 =================
+      {
+        id: "unit09",
+        num: "UNIT 09",
+        si: "ඉලෙක්ට්‍රොනික විද්‍යාව",
+        en: "Electronics",
+        thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 01 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 02 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 03 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 04 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 05 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 06 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 07 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 08 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 09 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - ඉලෙක්ට්‍රොනික විද්‍යාව", titleEn: "Part 10 - Electronics", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 10 =================
-          {
-            id: "unit10",
-            num: "UNIT 10",
-            si: "පදාර්ථයේ යාන්ත්‍රික ගුණ",
-            en: "Mechanical Properties of Matter",
-            thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 01 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 02 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 03 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 04 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 05 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 06 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 07 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 08 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 09 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 10 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          },
+      // ================= UNIT 10 =================
+      {
+        id: "unit10",
+        num: "UNIT 10",
+        si: "පදාර්ථයේ යාන්ත්‍රික ගුණ",
+        en: "Mechanical Properties of Matter",
+        thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 01 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 02 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 03 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 04 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 05 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 06 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 07 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 08 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 09 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - පදාර්ථයේ යාන්ත්‍රික ගුණ", titleEn: "Part 10 - Mechanical Properties", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      },
 
-          // ================= UNIT 11 =================
-          {
-            id: "unit11",
-            num: "UNIT 11",
-            si: "පදාර්ථය හා විකිරණය",
-            en: "Matter & Radiation",
-            thumbnail: "../assets/images/padarthaya-ha-vikiranaya-full-pack.png",
-            freeAll: false,
-            subparts: [
-              { partNo: 1, titleSi: "කොටස 01 - පදාර්ථය හා විකිරණය", titleEn: "Part 01 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 2, titleSi: "කොටස 02 - පදාර්ථය හා විකිරණය", titleEn: "Part 02 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 3, titleSi: "කොටස 03 - පදාර්ථය හා විකිරණය", titleEn: "Part 03 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 4, titleSi: "කොටස 04 - පදාර්ථය හා විකිරණය", titleEn: "Part 04 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 5, titleSi: "කොටස 05 - පදාර්ථය හා විකිරණය", titleEn: "Part 05 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 6, titleSi: "කොටස 06 - පදාර්ථය හා විකිරණය", titleEn: "Part 06 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 7, titleSi: "කොටස 07 - පදාර්ථය හා විකිරණය", titleEn: "Part 07 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 8, titleSi: "කොටස 08 - පදාර්ථය හා විකිරණය", titleEn: "Part 08 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 9, titleSi: "කොටස 09 - පදාර්ථය හා විකිරණය", titleEn: "Part 09 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
-              { partNo: 10, titleSi: "කොටස 10 - පදාර්ථය හා විකිරණය", titleEn: "Part 10 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
-            ]
-          }
-        ];
+      // ================= UNIT 11 =================
+      {
+        id: "unit11",
+        num: "UNIT 11",
+        si: "පදාර්ථය හා විකිරණය",
+        en: "Matter & Radiation",
+        thumbnail: "../assets/images/padarthaya-ha-vikiranaya-full-pack.png",
+        freeAll: false,
+        subparts: [
+          { partNo: 1, titleSi: "කොටස 01 - පදාර්ථය හා විකිරණය", titleEn: "Part 01 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 2, titleSi: "කොටස 02 - පදාර්ථය හා විකිරණය", titleEn: "Part 02 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 3, titleSi: "කොටස 03 - පදාර්ථය හා විකිරණය", titleEn: "Part 03 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 4, titleSi: "කොටස 04 - පදාර්ථය හා විකිරණය", titleEn: "Part 04 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 5, titleSi: "කොටස 05 - පදාර්ථය හා විකිරණය", titleEn: "Part 05 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 6, titleSi: "කොටස 06 - පදාර්ථය හා විකිරණය", titleEn: "Part 06 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 7, titleSi: "කොටස 07 - පදාර්ථය හා විකිරණය", titleEn: "Part 07 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 8, titleSi: "කොටස 08 - පදාර්ථය හා විකිරණය", titleEn: "Part 08 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 9, titleSi: "කොටස 09 - පදාර්ථය හා විකිරණය", titleEn: "Part 09 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" },
+          { partNo: 10, titleSi: "කොටස 10 - පදාර්ථය හා විකිරණය", titleEn: "Part 10 - Matter & Radiation", duration: "1 hr 45 min", thumbnail: "", youtubeId: "" }
+        ]
+      }
+    ];
 
-        let currentUser = null;
-        let currentProfile = { totalPaidCost: 0, enrolledUnits: [] };
-        let activeUnitIndex = 0;
-        let selectedUnitIds = new Set();
-        let activePromo = null;
-        let selectedSlipBase64 = "";
-        let selectedSlipFileName = "";
+    let PHYSICS_UNITS = JSON.parse(JSON.stringify(DEFAULT_PHYSICS_UNITS));
+    let FREE_VIDEO_LESSONS = JSON.parse(JSON.stringify(DEFAULT_FREE_VIDEOS));
+    let TUTES_PAPERS_LIST = JSON.parse(JSON.stringify(DEFAULT_TUTES_PAPERS));
 
-        function formatRs(val) {
-            return `Rs. ${Number(val || 0).toLocaleString("en-US")} /=`;
+    let currentUser = null;
+    let currentProfile = { totalPaidCost: 0, enrolledUnits: [] };
+    let activeUnitIndex = 0;
+    let selectedUnitIds = new Set();
+    let activePromo = null;
+    let selectedSlipBase64 = "";
+    let selectedSlipFileName = "";
+    let pendingAvatarBase64 = "";
+    let inboxMessages = [];
+
+    function formatRs(val) {
+        return `Rs. ${Number(val || 0).toLocaleString("en-US")} /=`;
+    }
+
+    function extractYouTubeId(input) {
+        if (!input) return "";
+        const str = String(input).trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+        try {
+            const url = new URL(str);
+            if (url.hostname.includes("youtu.be")) return url.pathname.replace("/", "").slice(0, 11);
+            const vParam = url.searchParams.get("v");
+            if (vParam) return vParam.slice(0, 11);
+            const parts = url.pathname.split("/").filter(Boolean);
+            const idx = parts.findIndex((p) => p === "embed" || p === "shorts" || p === "live");
+            if (idx !== -1 && parts[idx + 1]) return parts[idx + 1].slice(0, 11);
+        } catch (_) {
+            const m = str.match(/(?:v=|\/)([a-zA-Z0-9_-]{11})/);
+            if (m) return m[1];
         }
+        return str;
+    }
 
-        function updateTotalPaidUI(amount) {
-            const total = Number(amount || 0);
-            currentProfile.totalPaidCost = total;
-            document.getElementById("statTotalPaidCost").textContent = formatRs(total);
-            document.getElementById("payTabTotalCost").textContent = formatRs(total);
-        }
-
-        function isUnitUnlocked(unit) {
-            if (unit.freeAll) return true;
-            const enrolled = Array.isArray(currentProfile.enrolledUnits) ? currentProfile.enrolledUnits : [];
-            return enrolled.includes("ALL") || enrolled.includes(unit.id);
-        }
-
-        function renderFreeVideosGrid() {
-            const grid = document.getElementById("freeVideosGrid");
-            if (!grid) return;
-
-            grid.innerHTML = FREE_VIDEO_LESSONS.map((fv) => {
-                const thumbHtml = fv.thumbnail
-                    ? `<img src="${fv.thumbnail}" alt="${fv.titleSi}">`
-                    : `<div class="unit-thumb-placeholder"><i class="fa-brands fa-youtube" style="color:#ff2a55;"></i><span>Free Video Thumbnail</span></div>`;
-
-                return `
-                    <div class="res-card">
-                        <div class="res-thumb-box">${thumbHtml}</div>
-                        <div class="res-card-body">
-                            <div>
-                                <span class="res-tag">${fv.tag}</span>
-                                <h3>${fv.titleSi}</h3>
-                                <p>${fv.descSi}</p>
-                            </div>
-                            <a href="${fv.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="res-btn red">
-                                <i class="fa-brands fa-youtube"></i>
-                                <span>Watch on YouTube</span>
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function renderUnitsGrid() {
-            const grid = document.getElementById("unitsGrid");
-            if (!grid) return;
-
-            let unlockedCount = 0;
-            grid.innerHTML = PHYSICS_UNITS.map((unit, idx) => {
-                const unlocked = isUnitUnlocked(unit);
-                if (unlocked) unlockedCount++;
-
-                const thumbHtml = unit.thumbnail
-                    ? `<img src="${unit.thumbnail}" alt="${unit.si}">`
-                    : `<div class="unit-thumb-placeholder"><i class="fa-solid fa-photo-film"></i><span>${unit.num} Thumbnail</span></div>`;
-
-                return `
-                    <div class="unit-card" onclick="window.openUnitDetail(${idx})">
-                        <div class="unit-thumb-box">${thumbHtml}</div>
-                        <div class="unit-card-body">
-                            <div>
-                                <div class="unit-card-top" style="margin-bottom:10px;">
-                                    <span class="unit-num-pill">${unit.num}</span>
-                                    <span class="unit-status-pill ${unlocked ? "unlocked" : "locked"}">
-                                        <i class="fa-solid ${unlocked ? "fa-lock-open" : "fa-lock"}"></i>
-                                        ${unlocked ? "Unlocked" : "Rs. 4,000"}
-                                    </span>
-                                </div>
-                                <h3>${unit.si}</h3>
-                                <span class="unit-en-sub">${unit.en}</span>
-                            </div>
-                            <div class="unit-card-footer">
-                                <span><i class="fa-solid fa-film neon-green-text"></i> අනු කොටස් 10</span>
-                                <span style="color:var(--neon-green); font-weight:700;">Open <i class="fa-solid fa-chevron-right"></i></span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-
-            document.getElementById("statUnlockedCount").textContent = `${unlockedCount} / 11 Units Active`;
-        }
-
-        window.openUnitDetail = function(unitIdx) {
-            activeUnitIndex = unitIdx;
-            const unit = PHYSICS_UNITS[unitIdx];
-            const unlocked = isUnitUnlocked(unit);
-
-            document.getElementById("unitsListContainer").style.display = "none";
-            document.getElementById("unitDetailView").classList.add("active");
-
-            document.getElementById("detailUnitBadge").textContent = unit.num;
-            document.getElementById("detailUnitTitle").textContent = `${unit.si} (${unit.en})`;
-
-            const accessBadge = document.getElementById("detailAccessBadge");
-            const unlockBtn = document.getElementById("unlockThisUnitBtn");
-
-            if (unlocked) {
-                accessBadge.className = "unit-status-pill unlocked";
-                accessBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Unlocked • In-Portal Player`;
-                unlockBtn.style.display = "none";
-            } else {
-                accessBadge.className = "unit-status-pill locked";
-                accessBadge.innerHTML = `<i class="fa-solid fa-lock"></i> Locked (Paid Unit)`;
-                unlockBtn.style.display = "inline-flex";
-                unlockBtn.onclick = () => {
-                    selectedUnitIds = new Set([unit.id]);
-                    renderPaymentChecklist();
-                    recalculatePayment();
-                    window.switchPortalTab("secPayments");
+    function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL("image/jpeg", quality));
                 };
-            }
+                img.onerror = reject;
+                img.src = ev.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
 
-            renderSubparts(unit, 0);
-        };
+    function updateTotalPaidUI(amount) {
+        const total = Number(amount || 0);
+        currentProfile.totalPaidCost = total;
+        document.getElementById("statTotalPaidCost").textContent = formatRs(total);
+        document.getElementById("payTabTotalCost").textContent = formatRs(total);
+    }
 
-        function renderSubparts(unit, selectedPartIdx) {
-            const listEl = document.getElementById("subpartsListContainer");
-            const unitUnlocked = isUnitUnlocked(unit);
+    function isUnitUnlocked(unit) {
+        if (unit.freeAll) return true;
+        const enrolled = Array.isArray(currentProfile.enrolledUnits) ? currentProfile.enrolledUnits : [];
+        return enrolled.includes("ALL") || enrolled.includes(unit.id);
+    }
 
-            listEl.innerHTML = unit.subparts.map((sp, idx) => {
-                const isPlaying = idx === selectedPartIdx;
-                const miniThumb = sp.thumbnail
-                    ? `<img src="${sp.thumbnail}" alt="${sp.titleSi}">`
-                    : `<span>${String(sp.partNo).padStart(2, "0")}</span>`;
+    function renderFreeVideosGrid() {
+        const grid = document.getElementById("freeVideosGrid");
+        if (!grid) return;
 
-                return `
-                    <div class="subpart-item ${isPlaying ? "playing" : ""}" onclick="window.selectSubpart(${idx})">
-                        <div class="subpart-left">
-                            <div class="subpart-mini-thumb">${miniThumb}</div>
-                            <div class="subpart-title">
-                                <h4>${sp.titleSi}</h4>
-                                <span>${sp.duration} • ${unitUnlocked ? "In-Page Video" : "Paid Lesson"}</span>
-                            </div>
-                        </div>
+        grid.innerHTML = FREE_VIDEO_LESSONS.map((fv) => {
+            const thumbHtml = fv.thumbnail
+                ? `<img src="${fv.thumbnail}" alt="${fv.titleSi}">`
+                : `<div class="unit-thumb-placeholder"><i class="fa-brands fa-youtube" style="color:#ff2a55;"></i><span>Free Video Thumbnail</span></div>`;
+
+            return `
+                <div class="res-card">
+                    <div class="res-thumb-box">${thumbHtml}</div>
+                    <div class="res-card-body">
                         <div>
-                            <i class="fa-solid ${unitUnlocked ? "fa-circle-play neon-green-text" : "fa-lock neon-red-text"}"></i>
+                            <span class="res-tag">${fv.tag || "FREE VIDEO"}</span>
+                            <h3>${fv.titleSi}</h3>
+                            <p>${fv.descSi || ""}</p>
+                        </div>
+                        <a href="${fv.youtubeUrl || "[https://www.youtube.com](https://www.youtube.com)"}" target="_blank" rel="noopener noreferrer" class="res-btn red">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>Watch on YouTube</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderTutesPapersGrid() {
+        const grid = document.getElementById("tutesPapersGrid");
+        if (!grid) return;
+
+        grid.innerHTML = TUTES_PAPERS_LIST.map((tp) => `
+            <div class="res-card">
+                <div class="res-card-body">
+                    <div>
+                        <span class="res-tag ${tp.isRed ? "live" : ""}">${tp.tag || "PDF TUTES"}</span>
+                        <h3>${tp.titleSi}</h3>
+                        <p>${tp.descSi || ""}</p>
+                    </div>
+                    <a href="${tp.linkUrl}" target="_blank" rel="noopener noreferrer" class="res-btn ${tp.isRed ? "red" : ""}">
+                        <i class="fa-solid ${tp.isRed ? "fa-download" : "fa-file-arrow-down"}"></i>
+                        <span>${tp.btnText || "Download PDF"}</span>
+                    </a>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function renderUnitsGrid() {
+        const grid = document.getElementById("unitsGrid");
+        if (!grid) return;
+
+        let unlockedCount = 0;
+        let totalPartsCount = 0;
+
+        grid.innerHTML = PHYSICS_UNITS.map((unit, idx) => {
+            const unlocked = isUnitUnlocked(unit);
+            if (unlocked) unlockedCount++;
+            const partsLen = Array.isArray(unit.subparts) ? unit.subparts.length : 0;
+            totalPartsCount += partsLen;
+
+            const thumbHtml = unit.thumbnail
+                ? `<img src="${unit.thumbnail}" alt="${unit.si}">`
+                : `<div class="unit-thumb-placeholder"><i class="fa-solid fa-photo-film"></i><span>${unit.num} Thumbnail</span></div>`;
+
+            return `
+                <div class="unit-card" onclick="window.openUnitDetail(${idx})">
+                    <div class="unit-thumb-box">${thumbHtml}</div>
+                    <div class="unit-card-body">
+                        <div>
+                            <div class="unit-card-top" style="margin-bottom:10px;">
+                                <span class="unit-num-pill">${unit.num}</span>
+                                <span class="unit-status-pill ${unlocked ? "unlocked" : "locked"}">
+                                    <i class="fa-solid ${unlocked ? "fa-lock-open" : "fa-lock"}"></i>
+                                    ${unlocked ? "Unlocked" : "Rs. 4,000"}
+                                </span>
+                            </div>
+                            <h3>${unit.si}</h3>
+                            <span class="unit-en-sub">${unit.en}</span>
+                        </div>
+                        <div class="unit-card-footer">
+                            <span><i class="fa-solid fa-film neon-green-text"></i> අනු කොටස් ${partsLen}</span>
+                            <span style="color:var(--neon-green); font-weight:700;">Open <i class="fa-solid fa-chevron-right"></i></span>
                         </div>
                     </div>
-                `;
-            }).join("");
+                </div>
+            `;
+        }).join("");
 
-            playSubpartInPortal(unit, selectedPartIdx);
+        document.getElementById("statUnlockedCount").textContent = `${unlockedCount} / ${PHYSICS_UNITS.length} Units Active`;
+        document.getElementById("statSyllabusParts").textContent = `පාඩම් ${PHYSICS_UNITS.length} (කොටස් ${totalPartsCount})`;
+    }
+
+    window.openUnitDetail = function(unitIdx) {
+        activeUnitIndex = unitIdx;
+        const unit = PHYSICS_UNITS[unitIdx];
+        if (!unit) return;
+        const unlocked = isUnitUnlocked(unit);
+
+        document.getElementById("unitsListContainer").style.display = "none";
+        document.getElementById("unitDetailView").classList.add("active");
+
+        document.getElementById("detailUnitBadge").textContent = unit.num;
+        document.getElementById("detailUnitTitle").textContent = `${unit.si} (${unit.en})`;
+        document.getElementById("subpartsHeaderTitle").textContent = `පාඩමේ අනු කොටස් ${(unit.subparts || []).length} (Sub-Lessons)`;
+
+        const accessBadge = document.getElementById("detailAccessBadge");
+        const unlockBtn = document.getElementById("unlockThisUnitBtn");
+
+        if (unlocked) {
+            accessBadge.className = "unit-status-pill unlocked";
+            accessBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Unlocked • In-Portal Player`;
+            unlockBtn.style.display = "none";
+        } else {
+            accessBadge.className = "unit-status-pill locked";
+            accessBadge.innerHTML = `<i class="fa-solid fa-lock"></i> Locked (Paid Unit)`;
+            unlockBtn.style.display = "inline-flex";
+            unlockBtn.onclick = () => {
+                selectedUnitIds = new Set([unit.id]);
+                renderPaymentChecklist();
+                recalculatePayment();
+                window.switchPortalTab("secPayments");
+            };
         }
 
-        window.selectSubpart = function(partIdx) {
-            const unit = PHYSICS_UNITS[activeUnitIndex];
-            renderSubparts(unit, partIdx);
-        };
+        renderSubparts(unit, 0);
+    };
 
-        function playSubpartInPortal(unit, partIdx) {
-            const sp = unit.subparts[partIdx];
-            const canWatch = isUnitUnlocked(unit);
-            const playerBox = document.getElementById("videoPlayerBox");
+    function renderSubparts(unit, selectedPartIdx) {
+        const listEl = document.getElementById("subpartsListContainer");
+        const unitUnlocked = isUnitUnlocked(unit);
+        const parts = unit.subparts || [];
 
-            document.getElementById("detailSubpartMeta").textContent =
-                `Part ${String(sp.partNo).padStart(2, "0")} of 10 • ${sp.duration} • Portal Player`;
-
-            const thumbPreview = sp.thumbnail
-                ? `<img src="${sp.thumbnail}" alt="${sp.titleSi}" class="stage-thumb-preview">`
-                : "";
-
-            if (!canWatch) {
-                playerBox.style.padding = "20px";
-                playerBox.innerHTML = `
-                    ${thumbPreview}
-                    <i class="fa-solid fa-lock" style="font-size:2.4rem; color:var(--neon-red); margin-bottom:10px;"></i>
-                    <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi} (Locked)</h3>
-                    <p style="color:var(--text-muted); font-size:0.84rem; max-width:430px; margin-bottom:14px;">
-                        මෙම Paid Video එක Dashboard එක ඇතුළේම නැරඹීමට <strong>${unit.num} (${unit.si})</strong> පාඩම Unlock කරගන්න.
-                    </p>
-                    <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPayments');">
-                        <i class="fa-solid fa-receipt"></i> Unlock Now (Upload Slip)
-                    </button>
-                `;
-                return;
-            }
-
-            if (sp.youtubeId) {
-                playerBox.style.padding = "0";
-                playerBox.innerHTML = `
-                    <iframe src="https://www.youtube.com/embed/${sp.youtubeId}?rel=0&modestbranding=1&playsinline=1"
-                            title="${sp.titleSi}"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                `;
-            } else {
-                playerBox.style.padding = "20px";
-                playerBox.innerHTML = `
-                    ${thumbPreview}
-                    <i class="fa-solid fa-circle-play" style="font-size:2.8rem; color:var(--neon-green); margin-bottom:10px;"></i>
-                    <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi}</h3>
-                    <p style="color:var(--text-muted); font-size:0.84rem; max-width:440px;">
-                        Unlocked! මෙම කොටසේ <code>youtubeId</code> එක එක් කළ විට YouTube වෙත නොගොස් මෙතැනින්ම Play වේ.
-                    </p>
-                `;
-            }
+        if (parts.length === 0) {
+            listEl.innerHTML = `<p style="font-size:0.82rem; color:var(--text-muted);">මෙම පාඩමට තවම අනු කොටස් එකතු කර නොමැත.</p>`;
+            return;
         }
 
-        document.getElementById("backToUnitsBtn")?.addEventListener("click", () => {
-            document.getElementById("unitDetailView").classList.remove("active");
-            document.getElementById("unitsListContainer").style.display = "block";
+        listEl.innerHTML = parts.map((sp, idx) => {
+            const isPlaying = idx === selectedPartIdx;
+            const miniThumb = sp.thumbnail
+                ? `<img src="${sp.thumbnail}" alt="${sp.titleSi}">`
+                : `<span>${String(sp.partNo || idx + 1).padStart(2, "0")}</span>`;
+
+            return `
+                <div class="subpart-item ${isPlaying ? "playing" : ""}" onclick="window.selectSubpart(${idx})">
+                    <div class="subpart-left">
+                        <div class="subpart-mini-thumb">${miniThumb}</div>
+                        <div class="subpart-title">
+                            <h4>${sp.titleSi}</h4>
+                            <span>${sp.duration || ""} • ${unitUnlocked ? "In-Page Video" : "Paid Lesson"}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <i class="fa-solid ${unitUnlocked ? "fa-circle-play neon-green-text" : "fa-lock neon-red-text"}"></i>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        playSubpartInPortal(unit, selectedPartIdx);
+    }
+
+    window.selectSubpart = function(partIdx) {
+        const unit = PHYSICS_UNITS[activeUnitIndex];
+        renderSubparts(unit, partIdx);
+    };
+
+    function playSubpartInPortal(unit, partIdx) {
+        const parts = unit.subparts || [];
+        const sp = parts[partIdx];
+        if (!sp) return;
+        const canWatch = isUnitUnlocked(unit);
+        const playerBox = document.getElementById("videoPlayerBox");
+        const cleanYtId = extractYouTubeId(sp.youtubeId);
+
+        document.getElementById("detailSubpartMeta").textContent =
+            `Part ${String(sp.partNo || partIdx + 1).padStart(2, "0")} of ${parts.length} • ${sp.duration || ""} • Portal Player`;
+
+        const thumbPreview = sp.thumbnail
+            ? `<img src="${sp.thumbnail}" alt="${sp.titleSi}" class="stage-thumb-preview">`
+            : "";
+
+        if (!canWatch) {
+            playerBox.style.padding = "20px";
+            playerBox.innerHTML = `
+                ${thumbPreview}
+                <i class="fa-solid fa-lock" style="font-size:2.4rem; color:var(--neon-red); margin-bottom:10px;"></i>
+                <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi} (Locked)</h3>
+                <p style="color:var(--text-muted); font-size:0.84rem; max-width:430px; margin-bottom:14px;">
+                    මෙම Paid Video එක Dashboard එක ඇතුළේම නැරඹීමට <strong>${unit.num} (${unit.si})</strong> පාඩම Unlock කරගන්න.
+                </p>
+                <button type="button" class="res-btn red" onclick="window.switchPortalTab('secPayments');">
+                    <i class="fa-solid fa-receipt"></i> Unlock Now (Upload Slip)
+                </button>
+            `;
+            return;
+        }
+
+        if (cleanYtId) {
+            playerBox.style.padding = "0";
+            playerBox.innerHTML = `
+                <iframe src="[https://www.youtube.com/embed/$](https://www.youtube.com/embed/$){cleanYtId}?rel=0&modestbranding=1&playsinline=1"
+                        title="${sp.titleSi}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            `;
+        } else {
+            playerBox.style.padding = "20px";
+            playerBox.innerHTML = `
+                ${thumbPreview}
+                <i class="fa-solid fa-circle-play" style="font-size:2.8rem; color:var(--neon-green); margin-bottom:10px;"></i>
+                <h3 style="color:#fff; margin-bottom:6px;">${sp.titleSi}</h3>
+                <p style="color:var(--text-muted); font-size:0.84rem; max-width:440px;">
+                    Unlocked! මෙම කොටසේ <code>youtubeId</code> එක එක් කළ විට YouTube වෙත නොගොස් මෙතැනින්ම Play වේ.
+                </p>
+            `;
+        }
+    }
+
+    document.getElementById("backToUnitsBtn")?.addEventListener("click", () => {
+        document.getElementById("unitDetailView").classList.remove("active");
+        document.getElementById("unitsListContainer").style.display = "block";
+    });
+
+    window.switchPortalTab = function(targetId) {
+        document.querySelectorAll(".p-tab-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.target === targetId);
         });
+        document.querySelectorAll(".p-section").forEach((s) => {
+            s.classList.toggle("active", s.id === targetId);
+        });
+    };
 
-        window.switchPortalTab = function(targetId) {
-            document.querySelectorAll(".p-tab-btn").forEach((b) => {
-                b.classList.toggle("active", b.dataset.target === targetId);
+    document.querySelectorAll(".p-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => window.switchPortalTab(btn.dataset.target));
+    });
+
+    document.getElementById("quickPayTopBtn")?.addEventListener("click", () => {
+        window.switchPortalTab("secPayments");
+    });
+
+    // ============================================================
+    // PAYMENT SELECTION, 50% FULL PACK & PROMO CODES
+    // ============================================================
+    function renderPaymentChecklist() {
+        const box = document.getElementById("paymentUnitsChecklist");
+        if (!box) return;
+        box.innerHTML = PHYSICS_UNITS.map((u) => {
+            const checked = selectedUnitIds.has(u.id) ? "checked" : "";
+            return `
+                <label class="unit-check-label">
+                    <input type="checkbox" class="pay-unit-cb" value="${u.id}" ${checked}>
+                    <span>${u.num}: ${u.si}</span>
+                </label>
+            `;
+        }).join("");
+
+        box.querySelectorAll(".pay-unit-cb").forEach((cb) => {
+            cb.addEventListener("change", () => {
+                if (cb.checked) selectedUnitIds.add(cb.value);
+                else selectedUnitIds.delete(cb.value);
+                recalculatePayment();
             });
-            document.querySelectorAll(".p-section").forEach((s) => {
-                s.classList.toggle("active", s.id === targetId);
-            });
-        };
-
-        document.querySelectorAll(".p-tab-btn").forEach((btn) => {
-            btn.addEventListener("click", () => window.switchPortalTab(btn.dataset.target));
         });
+    }
 
-        document.getElementById("quickPayTopBtn")?.addEventListener("click", () => {
-            window.switchPortalTab("secPayments");
-        });
+    function getCurrentPriceBreakdown() {
+        const count = selectedUnitIds.size;
+        const rawTotal = count * UNIT_PRICE;
+        const isFull11 = count === PHYSICS_UNITS.length && count > 0;
 
-        // ============================================================
-        // PAYMENT SELECTION, 50% FULL PACK & PROMO CODES
-        // ============================================================
-        function renderPaymentChecklist() {
-            const box = document.getElementById("paymentUnitsChecklist");
-            if (!box) return;
-            box.innerHTML = PHYSICS_UNITS.map((u) => {
-                const checked = selectedUnitIds.has(u.id) ? "checked" : "";
-                return `
-                    <label class="unit-check-label">
-                        <input type="checkbox" class="pay-unit-cb" value="${u.id}" ${checked}>
-                        <span>${u.num}: ${u.si}</span>
-                    </label>
-                `;
-            }).join("");
+        let subtotal = isFull11 ? FULL_PACK_PRICE : rawTotal;
+        let packDiscount = isFull11 ? (rawTotal - FULL_PACK_PRICE) : 0;
+        let promoDiscount = 0;
+        let discountDesc = isFull11 ? "50% Full Pack" : "0%";
 
-            box.querySelectorAll(".pay-unit-cb").forEach((cb) => {
-                cb.addEventListener("change", () => {
-                    if (cb.checked) selectedUnitIds.add(cb.value);
-                    else selectedUnitIds.delete(cb.value);
-                    recalculatePayment();
-                });
-            });
-        }
-
-        function getCurrentPriceBreakdown() {
-            const count = selectedUnitIds.size;
-            const rawTotal = count * UNIT_PRICE;
-            const isFull11 = count === PHYSICS_UNITS.length;
-
-            let subtotal = isFull11 ? FULL_PACK_PRICE : rawTotal;
-            let packDiscount = isFull11 ? (rawTotal - FULL_PACK_PRICE) : 0;
-            let promoDiscount = 0;
-            let discountDesc = isFull11 ? "50% Full Pack" : "0%";
-
-            if (count > 0 && activePromo) {
-                if (activePromo.type === "free100") {
-                    promoDiscount = subtotal;
-                    discountDesc = isFull11 ? "50% Pack + 100% Promo" : "100% FREE";
-                } else if (activePromo.type === "percent10") {
-                    promoDiscount = Math.round(subtotal * 0.10);
-                    discountDesc = isFull11 ? "50% Pack + 10% Promo" : "10% OFF";
-                }
+        if (count > 0 && activePromo) {
+            if (activePromo.type === "free100") {
+                promoDiscount = subtotal;
+                discountDesc = isFull11 ? "50% Pack + 100% Promo" : "100% FREE";
+            } else if (activePromo.type === "percent10") {
+                promoDiscount = Math.round(subtotal * 0.10);
+                discountDesc = isFull11 ? "50% Pack + 10% Promo" : "10% OFF";
             }
-
-            const totalDiscount = packDiscount + promoDiscount;
-            const finalPayable = Math.max(0, subtotal - promoDiscount);
-
-            return { count, rawTotal, isFull11, totalDiscount, discountDesc, finalPayable };
         }
 
-        function recalculatePayment() {
-            const { count, rawTotal, totalDiscount, discountDesc, finalPayable } = getCurrentPriceBreakdown();
+        const totalDiscount = packDiscount + promoDiscount;
+        const finalPayable = Math.max(0, subtotal - promoDiscount);
 
-            document.getElementById("summaryUnitCount").textContent = count;
-            document.getElementById("summaryBasePrice").textContent = formatRs(rawTotal);
-            document.getElementById("summaryDiscountLabel").textContent = discountDesc;
-            document.getElementById("summaryDiscountAmt").textContent = `- ${formatRs(totalDiscount)}`;
-            document.getElementById("summaryFinalPrice").textContent = formatRs(finalPayable);
-            document.getElementById("slipBtnText").textContent =
-                finalPayable === 0 && count > 0
-                    ? `Activate Free Offer (${formatRs(0)})`
-                    : `Submit Slip (${formatRs(finalPayable)})`;
+        return { count, rawTotal, isFull11, totalDiscount, discountDesc, finalPayable };
+    }
+
+    function recalculatePayment() {
+        const { count, rawTotal, totalDiscount, discountDesc, finalPayable } = getCurrentPriceBreakdown();
+
+        document.getElementById("summaryUnitCount").textContent = count;
+        document.getElementById("summaryBasePrice").textContent = formatRs(rawTotal);
+        document.getElementById("summaryDiscountLabel").textContent = discountDesc;
+        document.getElementById("summaryDiscountAmt").textContent = `- ${formatRs(totalDiscount)}`;
+        document.getElementById("summaryFinalPrice").textContent = formatRs(finalPayable);
+        document.getElementById("slipBtnText").textContent =
+            finalPayable === 0 && count > 0
+                ? `Activate Free Offer (${formatRs(0)})`
+                : `Submit Slip (${formatRs(finalPayable)})`;
+    }
+
+    document.getElementById("selectFullPackBtn")?.addEventListener("click", () => {
+        selectedUnitIds = new Set(PHYSICS_UNITS.map((u) => u.id));
+        renderPaymentChecklist();
+        recalculatePayment();
+    });
+
+    document.getElementById("clearUnitsBtn")?.addEventListener("click", () => {
+        selectedUnitIds.clear();
+        renderPaymentChecklist();
+        recalculatePayment();
+    });
+
+    document.getElementById("applyPromoBtn")?.addEventListener("click", () => {
+        const code = (document.getElementById("promoCodeInput").value || "").trim().toUpperCase();
+        const fb = document.getElementById("promoFeedbackMsg");
+
+        if (code === "JANITHSIROFF") {
+            activePromo = { code, type: "percent10" };
+            fb.style.color = "var(--neon-green)";
+            fb.textContent = "✓ JANITHSIROFF Applied: 10% Discount Activated!";
+        } else if (code === "SMARTPHYSICSFREE") {
+            activePromo = { code, type: "free100" };
+            fb.style.color = "var(--neon-green)";
+            fb.textContent = "✓ SMARTPHYSICSFREE Applied: Payment Price is now Rs. 0 /= (FREE)!";
+        } else if (!code) {
+            activePromo = null;
+            fb.textContent = "";
+        } else {
+            activePromo = null;
+            fb.style.color = "#ff859d";
+            fb.textContent = "Invalid promo code. Try JANITHSIROFF or SMARTPHYSICSFREE.";
+        }
+        recalculatePayment();
+    });
+
+    // ============================================================
+    // BANK SLIP UPLOAD & SUBMIT
+    // ============================================================
+    document.getElementById("slipFileInput")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+            alert("කරුණාකර 5MB ට අඩු Slip ඡායාරූපයක් තෝරන්න.");
+            e.target.value = "";
+            return;
+        }
+        try {
+            selectedSlipFileName = file.name;
+            selectedSlipBase64 = await compressImageFile(file, 900, 0.72);
+            document.getElementById("slipFileNameLabel").textContent = `✓ ${file.name}`;
+            const preview = document.getElementById("slipPreviewImg");
+            preview.src = selectedSlipBase64;
+            preview.style.display = "block";
+        } catch (err) {
+            alert("Slip image read error: " + err.message);
+        }
+    });
+
+    document.getElementById("slipUploadForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        if (selectedUnitIds.size === 0) {
+            alert("කරුණාකර අවම වශයෙන් එක් පාඩමක් හෝ Full Pack එක තෝරන්න.");
+            return;
         }
 
-        document.getElementById("selectFullPackBtn")?.addEventListener("click", () => {
-            selectedUnitIds = new Set(PHYSICS_UNITS.map((u) => u.id));
-            renderPaymentChecklist();
-            recalculatePayment();
-        });
+        const { isFull11, finalPayable } = getCurrentPriceBreakdown();
+        const unitListArr = Array.from(selectedUnitIds);
+        const unitLabels = PHYSICS_UNITS
+            .filter((u) => selectedUnitIds.has(u.id))
+            .map((u) => `${u.num}: ${u.si}`);
 
-        document.getElementById("clearUnitsBtn")?.addEventListener("click", () => {
-            selectedUnitIds.clear();
-            renderPaymentChecklist();
-            recalculatePayment();
-        });
+        if (finalPayable > 0 && !selectedSlipBase64) {
+            alert("කරුණාකර ඔබගේ Bank Payment Slip ඡායාරූපය upload කරන්න.");
+            return;
+        }
 
-        document.getElementById("applyPromoBtn")?.addEventListener("click", () => {
-            const code = (document.getElementById("promoCodeInput").value || "").trim().toUpperCase();
-            const fb = document.getElementById("promoFeedbackMsg");
+        const submitBtn = document.getElementById("submitSlipBtn");
+        submitBtn.disabled = true;
 
-            if (code === "JANITHSIROFF") {
-                activePromo = { code, type: "percent10" };
-                fb.style.color = "var(--neon-green)";
-                fb.textContent = "✓ JANITHSIROFF Applied: 10% Discount Activated!";
-            } else if (code === "SMARTPHYSICSFREE") {
-                activePromo = { code, type: "free100" };
-                fb.style.color = "var(--neon-green)";
-                fb.textContent = "✓ SMARTPHYSICSFREE Applied: Payment Price is now Rs. 0 /= (FREE)!";
-            } else if (!code) {
-                activePromo = null;
-                fb.textContent = "";
-            } else {
-                activePromo = null;
-                fb.style.color = "#ff859d";
-                fb.textContent = "Invalid promo code. Try JANITHSIROFF or SMARTPHYSICSFREE.";
-            }
-            recalculatePayment();
-        });
-
-        // ============================================================
-        // BANK SLIP COMPRESSION & PREVIEW
-        // ============================================================
-        function compressSlipImage(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement("canvas");
-                        const maxWidth = 900;
-                        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-                        canvas.width = Math.round(img.width * scale);
-                        canvas.height = Math.round(img.height * scale);
-                        const ctx = canvas.getContext("2d");
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        resolve(canvas.toDataURL("image/jpeg", 0.72));
-                    };
-                    img.onerror = reject;
-                    img.src = ev.target.result;
+        try {
+            if (finalPayable === 0) {
+                const updatedEnrolled = Array.from(new Set([...(currentProfile.enrolledUnits || []), ...unitListArr]));
+                const updatedProfile = {
+                    ...currentProfile,
+                    enrolledUnits: updatedEnrolled,
+                    updatedAt: new Date().toISOString()
                 };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
 
-        document.getElementById("slipFileInput")?.addEventListener("change", async (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            if (file.size > 5 * 1024 * 1024) {
-                alert("කරුණාකර 5MB ට අඩු Slip ඡායාරූපයක් තෝරන්න.");
-                e.target.value = "";
-                return;
-            }
-            try {
-                selectedSlipFileName = file.name;
-                selectedSlipBase64 = await compressSlipImage(file);
-                document.getElementById("slipFileNameLabel").textContent = `✓ ${file.name}`;
-                const preview = document.getElementById("slipPreviewImg");
-                preview.src = selectedSlipBase64;
-                preview.style.display = "block";
-            } catch (err) {
-                alert("Slip image read error: " + err.message);
-            }
-        });
-
-        // ============================================================
-        // SLIP UPLOAD SUBMIT -> ADMIN PANEL (WITH STUDENT ID)
-        // ============================================================
-        document.getElementById("slipUploadForm")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            if (!currentUser) return;
-
-            if (selectedUnitIds.size === 0) {
-                alert("කරුණාකර අවම වශයෙන් එක් පාඩමක් හෝ Full Pack එක තෝරන්න.");
-                return;
-            }
-
-            const { isFull11, finalPayable } = getCurrentPriceBreakdown();
-            const unitListArr = Array.from(selectedUnitIds);
-            const unitLabels = PHYSICS_UNITS
-                .filter((u) => selectedUnitIds.has(u.id))
-                .map((u) => `${u.num}: ${u.si}`);
-
-            if (finalPayable > 0 && !selectedSlipBase64) {
-                alert("කරුණාකර ඔබගේ Bank Payment Slip ඡායාරූපය upload කරන්න.");
-                return;
-            }
-
-            const submitBtn = document.getElementById("submitSlipBtn");
-            submitBtn.disabled = true;
-
-            try {
-                // 100% Free Promo (SMARTPHYSICSFREE -> Rs. 0) නම් instant activate
-                if (finalPayable === 0) {
-                    const updatedEnrolled = Array.from(new Set([...(currentProfile.enrolledUnits || []), ...unitListArr]));
-                    const updatedProfile = {
-                        ...currentProfile,
-                        enrolledUnits: updatedEnrolled,
-                        updatedAt: new Date().toISOString()
-                    };
-
-                    await addDoc(collection(db, "slip_requests"), {
-                        uid: currentUser.uid,
-                        studentCode: currentProfile.studentCode || "JD-STUDENT",
-                        studentName: currentProfile.name || "Student",
-                        studentEmail: currentUser.email || "",
-                        studentPhone: currentProfile.phone || "",
-                        batch: currentProfile.batch || "2027",
-                        units: unitListArr,
-                        unitLabels,
-                        isFullPack: isFull11,
-                        promoCode: activePromo ? activePromo.code : "",
-                        amount: 0,
-                        referenceNote: "100% Free Promo Code",
-                        slipImage: "",
-                        slipFileName: "",
-                        method: "Promo Code (Free)",
-                        status: "approved",
-                        createdAt: serverTimestamp()
-                    });
-
-                    await setDoc(doc(db, "students", currentUser.uid), updatedProfile, { merge: true });
-                    localStorage.setItem("jd_student_profile", JSON.stringify(updatedProfile));
-                    currentProfile = updatedProfile;
-                    renderUnitsGrid();
-
-                    document.getElementById("successHeadingText").textContent = "Free Promo Activated!";
-                    document.getElementById("successPaidAmountText").textContent = "Amount: Rs. 0 /= (Approved)";
-                    document.getElementById("successSubText").textContent = "ඔබගේ පාඩම් සක්‍රිය කර ඇත. දැන් Paid Classes tab එකෙන් නැරඹිය හැක.";
-                    document.getElementById("paymentSuccessBox").classList.add("show");
-                    await loadSlipAndPaymentHistory(currentUser.uid);
-                    return;
-                }
-
-                // Normal Paid Slip -> Pending Approval in Admin Panel
-                const refNote = (document.getElementById("slipReferenceInput").value || "").trim();
                 await addDoc(collection(db, "slip_requests"), {
                     uid: currentUser.uid,
                     studentCode: currentProfile.studentCode || "JD-STUDENT",
@@ -2497,217 +2519,369 @@
                     unitLabels,
                     isFullPack: isFull11,
                     promoCode: activePromo ? activePromo.code : "",
-                    amount: finalPayable,
-                    referenceNote: refNote,
-                    slipImage: selectedSlipBase64,
-                    slipFileName: selectedSlipFileName,
-                    method: "Bank Slip",
-                    status: "pending",
+                    amount: 0,
+                    referenceNote: "100% Free Promo Code",
+                    slipImage: "",
+                    slipFileName: "",
+                    method: "Promo Code (Free)",
+                    status: "approved",
                     createdAt: serverTimestamp()
                 });
 
-                document.getElementById("slipUploadForm").reset();
-                selectedSlipBase64 = "";
-                selectedSlipFileName = "";
-                document.getElementById("slipFileNameLabel").textContent = "Slip ඡායාරූපය තෝරන්න (Click to Choose Slip)";
-                document.getElementById("slipPreviewImg").style.display = "none";
+                await setDoc(doc(db, "students", currentUser.uid), updatedProfile, { merge: true });
+                localStorage.setItem("jd_student_profile", JSON.stringify(updatedProfile));
+                currentProfile = updatedProfile;
+                renderUnitsGrid();
 
-                document.getElementById("successHeadingText").textContent = "Slip Uploaded Successfully!";
-                document.getElementById("successPaidAmountText").textContent = `Amount: ${formatRs(finalPayable)} • ID: ${currentProfile.studentCode || ""}`;
-                document.getElementById("successSubText").textContent =
-                    "ඔබගේ Student ID එක සමඟ Slip එක Admin Panel වෙත යොමු කරන ලදී. Admin Approve කළ වහාම පාඩම් සක්‍රිය වේ.";
+                document.getElementById("successHeadingText").textContent = "Free Promo Activated!";
+                document.getElementById("successPaidAmountText").textContent = "Amount: Rs. 0 /= (Approved)";
+                document.getElementById("successSubText").textContent = "ඔබගේ පාඩම් සක්‍රිය කර ඇත. දැන් Paid Classes tab එකෙන් නැරඹිය හැක.";
                 document.getElementById("paymentSuccessBox").classList.add("show");
-
                 await loadSlipAndPaymentHistory(currentUser.uid);
-            } catch (err) {
-                alert("Slip upload error: " + err.message);
-            } finally {
-                submitBtn.disabled = false;
-            }
-        });
-
-        async function loadSlipAndPaymentHistory(uid) {
-            const listEl = document.getElementById("paymentHistoryList");
-            if (!listEl) return;
-
-            try {
-                const slipSnap = await getDocs(query(collection(db, "slip_requests"), where("uid", "==", uid)));
-                const oldPaySnap = await getDocs(query(collection(db, "payments"), where("uid", "==", uid)));
-
-                const items = [];
-                let approvedSum = 0;
-
-                slipSnap.forEach((d) => {
-                    const p = d.data();
-                    if (p.status === "approved") approvedSum += Number(p.amount || 0);
-                    items.push({
-                        label: p.isFullPack ? "All 11 Units (50% OFF Full Pack)" : `${(p.units || []).length} Unit(s)`,
-                        sub: `${formatRs(p.amount)} • ${p.method || "Bank Slip"}${p.referenceNote ? " • " + p.referenceNote : ""}`,
-                        status: p.status || "pending"
-                    });
-                });
-
-                oldPaySnap.forEach((d) => {
-                    const p = d.data();
-                    approvedSum += Number(p.amount || 0);
-                    items.push({
-                        label: p.isFullPack ? "All 11 Units (50% OFF Full Pack)" : `${(p.units || []).length} Unit(s)`,
-                        sub: `${formatRs(p.amount)} • Card •••• ${p.cardLast4 || ""}`,
-                        status: "approved"
-                    });
-                });
-
-                if (items.length === 0) {
-                    listEl.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">තවමත් ගෙවීම් වාර්තා නොමැත.</p>`;
-                    return;
-                }
-
-                listEl.innerHTML = items.map((it) => {
-                    let badgeHtml = `<span class="badge-pending-yellow"><i class="fa-solid fa-hourglass-half"></i> Pending Approval</span>`;
-                    if (it.status === "approved") {
-                        badgeHtml = `<span class="badge-paid-green"><i class="fa-solid fa-check"></i> Approved</span>`;
-                    } else if (it.status === "rejected") {
-                        badgeHtml = `<span class="badge-rejected-red"><i class="fa-solid fa-xmark"></i> Rejected</span>`;
-                    }
-                    return `
-                        <div class="history-item">
-                            <div>
-                                <strong style="color:#fff;">${it.label}</strong>
-                                <div style="font-size:0.75rem; color:var(--text-muted);">${it.sub}</div>
-                            </div>
-                            ${badgeHtml}
-                        </div>
-                    `;
-                }).join("");
-
-                const profilePaid = Number(currentProfile.totalPaidCost || 0);
-                updateTotalPaidUI(Math.max(profilePaid, approvedSum));
-            } catch (err) {
-                console.warn("History load notice:", err);
-            }
-        }
-
-        function renderProfile(profile) {
-            currentProfile = {
-                totalPaidCost: 0,
-                enrolledUnits: [],
-                ...profile
-            };
-
-            const name = currentProfile.name || "Student";
-            const batch = currentProfile.batch || "2027";
-            const school = (currentProfile.school || "").trim();
-            const phone = currentProfile.phone || "";
-            const code = currentProfile.studentCode || "JD-STUDENT";
-
-            document.getElementById("dashStudentName").textContent = name;
-            document.getElementById("dashStudentCode").textContent = code;
-            document.getElementById("slipStudentIdBadge").textContent = `ID: ${code}`;
-            document.getElementById("slipGuideIdText").textContent = code;
-            document.getElementById("displayCardHolder").textContent = name.toUpperCase();
-            document.getElementById("dashBatchBadge").innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${batch} A/L`;
-            document.getElementById("statBatchDisplay").textContent = `${batch} A/L Physics`;
-
-            const schoolBadge = document.getElementById("dashSchoolBadge");
-            if (school) {
-                document.getElementById("dashSchoolText").textContent = school;
-                schoolBadge.style.display = "inline-flex";
-            } else {
-                schoolBadge.style.display = "none";
-            }
-
-            document.getElementById("dashPhoneText").textContent = phone || "Not Set";
-
-            const avatarEl = document.getElementById("dashAvatar");
-            if (currentProfile.photoURL) {
-                avatarEl.innerHTML = `<img src="${currentProfile.photoURL}" alt="${name}">`;
-            } else {
-                avatarEl.textContent = name.charAt(0).toUpperCase();
-            }
-
-            updateTotalPaidUI(currentProfile.totalPaidCost || 0);
-            renderUnitsGrid();
-        }
-
-        renderFreeVideosGrid();
-        renderPaymentChecklist();
-        recalculatePayment();
-
-        const cached = localStorage.getItem("jd_student_profile");
-        if (cached) {
-            try { renderProfile(JSON.parse(cached)); } catch (_) {}
-        } else {
-            renderUnitsGrid();
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "../login.html";
                 return;
             }
-            currentUser = user;
 
-            // Real-time listener: Admin Approve / Reject / Remove කළ වහාම Student Dashboard එක auto-update වේ
-            onSnapshot(doc(db, "students", user.uid), (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    localStorage.setItem("jd_student_profile", JSON.stringify(data));
-                    renderProfile(data);
-                }
+            const refNote = (document.getElementById("slipReferenceInput").value || "").trim();
+            await addDoc(collection(db, "slip_requests"), {
+                uid: currentUser.uid,
+                studentCode: currentProfile.studentCode || "JD-STUDENT",
+                studentName: currentProfile.name || "Student",
+                studentEmail: currentUser.email || "",
+                studentPhone: currentProfile.phone || "",
+                batch: currentProfile.batch || "2027",
+                units: unitListArr,
+                unitLabels,
+                isFullPack: isFull11,
+                promoCode: activePromo ? activePromo.code : "",
+                amount: finalPayable,
+                referenceNote: refNote,
+                slipImage: selectedSlipBase64,
+                slipFileName: selectedSlipFileName,
+                method: "Bank Slip",
+                status: "pending",
+                createdAt: serverTimestamp()
             });
 
-            onSnapshot(query(collection(db, "slip_requests"), where("uid", "==", user.uid)), () => {
-                loadSlipAndPaymentHistory(user.uid);
+            document.getElementById("slipUploadForm").reset();
+            selectedSlipBase64 = "";
+            selectedSlipFileName = "";
+            document.getElementById("slipFileNameLabel").textContent = "Slip ඡායාරූපය තෝරන්න (Click to Choose Slip)";
+            document.getElementById("slipPreviewImg").style.display = "none";
+
+            document.getElementById("successHeadingText").textContent = "Slip Uploaded Successfully!";
+            document.getElementById("successPaidAmountText").textContent = `Amount: ${formatRs(finalPayable)} • ID: ${currentProfile.studentCode || ""}`;
+            document.getElementById("successSubText").textContent =
+                "ඔබගේ Student ID එක සමඟ Slip එක Admin Panel වෙත යොමු කරන ලදී. Admin Approve / Reject කළ වහාම ඔබේ Inbox එකට පණිවිඩයක් ලැබේ.";
+            document.getElementById("paymentSuccessBox").classList.add("show");
+
+            await loadSlipAndPaymentHistory(currentUser.uid);
+        } catch (err) {
+            alert("Slip upload error: " + err.message);
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+
+    async function loadSlipAndPaymentHistory(uid) {
+        const listEl = document.getElementById("paymentHistoryList");
+        if (!listEl) return;
+
+        try {
+            const slipSnap = await getDocs(query(collection(db, "slip_requests"), where("uid", "==", uid)));
+            const oldPaySnap = await getDocs(query(collection(db, "payments"), where("uid", "==", uid)));
+
+            const items = [];
+            let approvedSum = 0;
+
+            slipSnap.forEach((d) => {
+                const p = d.data();
+                if (p.status === "approved") approvedSum += Number(p.amount || 0);
+                items.push({
+                    label: p.isFullPack ? "All 11 Units (50% OFF Full Pack)" : `${(p.units || []).length} Unit(s)`,
+                    sub: `${formatRs(p.amount)} • ${p.method || "Bank Slip"}${p.referenceNote ? " • " + p.referenceNote : ""}`,
+                    status: p.status || "pending"
+                });
             });
 
-            try {
-                const snap = await getDoc(doc(db, "students", user.uid));
-                if (snap.exists()) {
-                    const data = snap.data();
-                    localStorage.setItem("jd_student_profile", JSON.stringify(data));
-                    renderProfile(data);
+            oldPaySnap.forEach((d) => {
+                const p = d.data();
+                approvedSum += Number(p.amount || 0);
+                items.push({
+                    label: p.isFullPack ? "All 11 Units (50% OFF Full Pack)" : `${(p.units || []).length} Unit(s)`,
+                    sub: `${formatRs(p.amount)} • Card •••• ${p.cardLast4 || ""}`,
+                    status: "approved"
+                });
+            });
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">තවමත් ගෙවීම් වාර්තා නොමැත.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = items.map((it) => {
+                let badgeHtml = `<span class="badge-pending-yellow"><i class="fa-solid fa-hourglass-half"></i> Pending Approval</span>`;
+                if (it.status === "approved") {
+                    badgeHtml = `<span class="badge-paid-green"><i class="fa-solid fa-check"></i> Approved</span>`;
+                } else if (it.status === "rejected") {
+                    badgeHtml = `<span class="badge-rejected-red"><i class="fa-solid fa-xmark"></i> Rejected</span>`;
                 }
-                await loadSlipAndPaymentHistory(user.uid);
-            } catch (err) {
-                console.warn("Firestore sync notice:", err);
+                return `
+                    <div class="history-item">
+                        <div>
+                            <strong style="color:#fff;">${it.label}</strong>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">${it.sub}</div>
+                        </div>
+                        ${badgeHtml}
+                    </div>
+                `;
+            }).join("");
+
+            const profilePaid = Number(currentProfile.totalPaidCost || 0);
+            updateTotalPaidUI(Math.max(profilePaid, approvedSum));
+        } catch (err) {
+            console.warn("History load notice:", err);
+        }
+    }
+
+    // ============================================================
+    // STUDENT INBOX RENDER & REAL-TIME LISTENER
+    // ============================================================
+    function renderInboxUI() {
+        const badge = document.getElementById("inboxUnreadBadge");
+        const container = document.getElementById("inboxMessagesContainer");
+
+        const sorted = [...inboxMessages].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        const unreadCount = sorted.filter((m) => !m.read).length;
+
+        if (unreadCount > 0) {
+            badge.textContent = unreadCount;
+            badge.classList.add("show");
+        } else {
+            badge.classList.remove("show");
+        }
+
+        if (sorted.length === 0) {
+            container.innerHTML = `<p style="font-size:0.82rem; color:var(--text-muted);">තවමත් පණිවිඩ නොමැත.</p>`;
+            return;
+        }
+
+        container.innerHTML = sorted.map((m) => {
+            const isReject = m.type === "rejected";
+            const icon = isReject
+                ? `<i class="fa-solid fa-circle-xmark" style="color:#ff859d;"></i>`
+                : `<i class="fa-solid fa-circle-check" style="color:var(--neon-green);"></i>`;
+            return `
+                <div class="inbox-msg-card ${!m.read ? "unread" : ""} ${isReject ? "rejected-msg" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;">
+                        <strong style="color:#fff; font-size:0.9rem;">${icon} ${m.title || "Notification"}</strong>
+                        <span style="font-size:0.7rem; color:var(--text-muted);">${m.dateText || ""}</span>
+                    </div>
+                    <p style="font-size:0.81rem; color:#dce2f0; line-height:1.55;">${m.body || ""}</p>
+                </div>
+            `;
+        }).join("");
+    }
+
+    const inboxModal = document.getElementById("studentInboxModal");
+    document.getElementById("openInboxBtn")?.addEventListener("click", async () => {
+        inboxModal.classList.add("open");
+        // Mark unread messages as read
+        for (const msg of inboxMessages) {
+            if (!msg.read && msg.id) {
+                try {
+                    await updateDoc(doc(db, "student_inbox", msg.id), { read: true });
+                } catch (_) {}
+            }
+        }
+    });
+
+    document.getElementById("closeInboxBtn")?.addEventListener("click", () => {
+        inboxModal.classList.remove("open");
+    });
+
+    // ============================================================
+    // PROFILE RENDER & PHOTO UPLOAD IN EDIT MODAL
+    // ============================================================
+    function renderProfile(profile) {
+        currentProfile = {
+            totalPaidCost: 0,
+            enrolledUnits: [],
+            ...profile
+        };
+
+        const name = currentProfile.name || "Student";
+        const batch = currentProfile.batch || "2027";
+        const school = (currentProfile.school || "").trim();
+        const phone = currentProfile.phone || "";
+        const code = currentProfile.studentCode || "JD-STUDENT";
+
+        document.getElementById("dashStudentName").textContent = name;
+        document.getElementById("dashStudentCode").textContent = code;
+        document.getElementById("slipStudentIdBadge").textContent = `ID: ${code}`;
+        document.getElementById("slipGuideIdText").textContent = code;
+        document.getElementById("displayCardHolder").textContent = name.toUpperCase();
+        document.getElementById("dashBatchBadge").innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${batch} A/L`;
+        document.getElementById("statBatchDisplay").textContent = `${batch} A/L Physics`;
+
+        const schoolBadge = document.getElementById("dashSchoolBadge");
+        if (school) {
+            document.getElementById("dashSchoolText").textContent = school;
+            schoolBadge.style.display = "inline-flex";
+        } else {
+            schoolBadge.style.display = "none";
+        }
+
+        document.getElementById("dashPhoneText").textContent = phone || "Not Set";
+
+        const avatarEl = document.getElementById("dashAvatar");
+        if (currentProfile.photoURL) {
+            avatarEl.innerHTML = `<img src="${currentProfile.photoURL}" alt="${name}">`;
+        } else {
+            avatarEl.textContent = name.charAt(0).toUpperCase();
+        }
+
+        updateTotalPaidUI(currentProfile.totalPaidCost || 0);
+        renderUnitsGrid();
+    }
+
+    // Load CMS Content from Firestore (Admin Panel updates reflect live)
+    onSnapshot(doc(db, "portal_content", "main"), (snap) => {
+        if (snap.exists()) {
+            const cms = snap.data();
+            if (Array.isArray(cms.paidUnits) && cms.paidUnits.length > 0) {
+                PHYSICS_UNITS = cms.paidUnits;
+            }
+            if (Array.isArray(cms.freeVideos)) {
+                FREE_VIDEO_LESSONS = cms.freeVideos;
+            }
+            if (Array.isArray(cms.tutesPapers)) {
+                TUTES_PAPERS_LIST = cms.tutesPapers;
+            }
+        }
+        renderUnitsGrid();
+        renderFreeVideosGrid();
+        renderTutesPapersGrid();
+        renderPaymentChecklist();
+        recalculatePayment();
+    }, () => {
+        renderUnitsGrid();
+        renderFreeVideosGrid();
+        renderTutesPapersGrid();
+        renderPaymentChecklist();
+        recalculatePayment();
+    });
+
+    const cached = localStorage.getItem("jd_student_profile");
+    if (cached) {
+        try { renderProfile(JSON.parse(cached)); } catch (_) {}
+    } else {
+        renderUnitsGrid();
+        renderFreeVideosGrid();
+        renderTutesPapersGrid();
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            window.location.href = "../login.html";
+            return;
+        }
+        currentUser = user;
+
+        onSnapshot(doc(db, "students", user.uid), (snap) => {
+            if (snap.exists()) {
+                const data = snap.data();
+                localStorage.setItem("jd_student_profile", JSON.stringify(data));
+                renderProfile(data);
             }
         });
 
-        document.getElementById("logoutBtn")?.addEventListener("click", async () => {
-            localStorage.removeItem("jd_student_profile");
-            await signOut(auth);
-            window.location.href = "../login.html";
+        onSnapshot(query(collection(db, "slip_requests"), where("uid", "==", user.uid)), () => {
+            loadSlipAndPaymentHistory(user.uid);
         });
 
-        // Edit Profile Modal
-        const modal = document.getElementById("editProfileModal");
-        document.getElementById("openEditProfileBtn")?.addEventListener("click", () => {
-            document.getElementById("editNameInput").value = currentProfile.name || "";
-            document.getElementById("editBatchSelect").value = currentProfile.batch || "2027";
-            document.getElementById("editSchoolInput").value = currentProfile.school || "";
-            document.getElementById("editPhoneInput").value = currentProfile.phone || "";
-            modal.classList.add("open");
+        // Real-time Inbox listener (Admin Approve / Reject messages)
+        onSnapshot(query(collection(db, "student_inbox"), where("uid", "==", user.uid)), (snap) => {
+            inboxMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderInboxUI();
         });
 
-        document.getElementById("closeModalBtn")?.addEventListener("click", () => {
-            modal.classList.remove("open");
-        });
+        try {
+            const snap = await getDoc(doc(db, "students", user.uid));
+            if (snap.exists()) {
+                const data = snap.data();
+                localStorage.setItem("jd_student_profile", JSON.stringify(data));
+                renderProfile(data);
+            }
+            await loadSlipAndPaymentHistory(user.uid);
+        } catch (err) {
+            console.warn("Firestore sync notice:", err);
+        }
+    });
 
-        document.getElementById("saveProfileBtn")?.addEventListener("click", async () => {
-            if (!currentUser) return;
+    document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+        localStorage.removeItem("jd_student_profile");
+        await signOut(auth);
+        window.location.href = "../login.html";
+    });
+
+    // Edit Profile Modal + Avatar Photo Upload
+    const modal = document.getElementById("editProfileModal");
+    const editAvatarPreview = document.getElementById("editAvatarPreview");
+
+    document.getElementById("openEditProfileBtn")?.addEventListener("click", () => {
+        pendingAvatarBase64 = currentProfile.photoURL || "";
+        document.getElementById("editNameInput").value = currentProfile.name || "";
+        document.getElementById("editBatchSelect").value = currentProfile.batch || "2027";
+        document.getElementById("editSchoolInput").value = currentProfile.school || "";
+        document.getElementById("editPhoneInput").value = currentProfile.phone || "";
+
+        if (pendingAvatarBase64) {
+            editAvatarPreview.innerHTML = `<img src="${pendingAvatarBase64}" alt="Avatar">`;
+        } else {
+            editAvatarPreview.textContent = (currentProfile.name || "S").charAt(0).toUpperCase();
+        }
+        modal.classList.add("open");
+    });
+
+    document.getElementById("editAvatarFileInput")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+            pendingAvatarBase64 = await compressImageFile(file, 320, 0.78);
+            editAvatarPreview.innerHTML = `<img src="${pendingAvatarBase64}" alt="Preview">`;
+        } catch (err) {
+            alert("Profile photo error: " + err.message);
+        }
+    });
+
+    document.getElementById("closeModalBtn")?.addEventListener("click", () => {
+        modal.classList.remove("open");
+    });
+
+    document.getElementById("saveProfileBtn")?.addEventListener("click", async () => {
+        if (!currentUser) return;
+        const saveBtn = document.getElementById("saveProfileBtn");
+        saveBtn.disabled = true;
+        try {
             const updated = {
                 ...currentProfile,
                 name: document.getElementById("editNameInput").value.trim() || currentProfile.name,
                 batch: document.getElementById("editBatchSelect").value,
                 school: document.getElementById("editSchoolInput").value.trim(),
                 phone: document.getElementById("editPhoneInput").value.trim(),
+                photoURL: pendingAvatarBase64 || currentProfile.photoURL || "",
                 updatedAt: new Date().toISOString()
             };
             await setDoc(doc(db, "students", currentUser.uid), updated, { merge: true });
             localStorage.setItem("jd_student_profile", JSON.stringify(updated));
             renderProfile(updated);
             modal.classList.remove("open");
-        });
-    </script>
+        } catch (err) {
+            alert("Profile update error: " + err.message);
+        } finally {
+            saveBtn.disabled = false;
+        }
+    });
+</script>
 </body>
 </html>
