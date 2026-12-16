@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard & CMS | JD SMART PHYSICS</title>
 
-    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-    <link href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap)" rel="stylesheet">
-    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
@@ -606,8 +606,8 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "[https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js)";
-        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "[https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js)";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBj51Myb0uuR3nwGsrGGtYn1um3XrCnQok",
@@ -623,7 +623,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Default seed structures (matches dashboard.html)
+        // Default seed structures (ඔබේ මුල් data එහෙමම තබා ඇත)
         const DEFAULT_FREE_VIDEOS = [
             {
                 id: "free01",
@@ -631,7 +631,7 @@
                 titleSi: "A/L Physics Practicals - සම්පූර්ණ හැඳින්වීම",
                 descSi: "ප්‍රායෝගික පරීක්ෂණ වල වැදගත් කරුණු සහ ගණනය කිරීම් සරලව.",
                 thumbnail: "",
-                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+                youtubeUrl: "https://www.youtube.com"
             },
             {
                 id: "free02",
@@ -639,7 +639,7 @@
                 titleSi: "Past Paper MCQ Smart Shortcuts",
                 descSi: "බහුවරණ ප්‍රශ්න ඉක්මනින් හා නිවැරදිව විසඳන ක්‍රම.",
                 thumbnail: "",
-                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+                youtubeUrl: "https://www.youtube.com"
             },
             {
                 id: "free03",
@@ -647,7 +647,7 @@
                 titleSi: "Free Live Seminar Recording",
                 descSi: "සම්මන්ත්‍රණයේ පටිගත කළ වීඩියෝ පාඩම YouTube හරහා නරඹන්න.",
                 thumbnail: "",
-                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+                youtubeUrl: "https://www.youtube.com"
             }
         ];
 
@@ -659,7 +659,7 @@
                 titleSi: "සිද්ධාන්ත නිබන්ධන (Theory Tutes Pack)",
                 descSi: "පාඩම් 11ටම අදාළ සිද්ධාන්ත නිබන්ධන සහ අභ්‍යාස පොත් PDF ලෙස ලබාගන්න.",
                 btnText: "Tutes PDF ලබාගන්න",
-                linkUrl: "[https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes](https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes)."
+                linkUrl: "https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes."
             },
             {
                 id: "tute02",
@@ -668,7 +668,7 @@
                 titleSi: "ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු (Marking Schemes)",
                 descSi: "සතිපතා Paper Class ප්‍රශ්න පත්‍ර සහ සම්පූර්ණ ලකුණු දීමේ පටිපාටි.",
                 btnText: "ප්‍රශ්න පත්‍ර ලබාගන්න",
-                linkUrl: "[https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Model%20Papers](https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Model%20Papers)."
+                linkUrl: "https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20latest%20Model%20Papers."
             }
         ];
 
@@ -1252,7 +1252,7 @@
                 titleSi: "New Free Physics Lesson",
                 descSi: "වීඩියෝ පාඩම පිළිබඳ කෙටි විස්තරය.",
                 thumbnail: "",
-                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+                youtubeUrl: "https://www.youtube.com"
             });
             renderFreeVideosEditor();
         });
@@ -1337,7 +1337,7 @@
                 titleSi: "Unit PDF Tute / Model Paper",
                 descSi: "PDF නිබන්ධනය මෙතැනින් ලබාගන්න.",
                 btnText: "Download PDF",
-                linkUrl: "[https://drive.google.com](https://drive.google.com)"
+                linkUrl: "https://drive.google.com"
             });
             renderTutesPapersEditor();
         });
