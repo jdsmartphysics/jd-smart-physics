@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - Slip Verification | JD SMART PHYSICS</title>
+    <title>Admin Dashboard & CMS | JD SMART PHYSICS</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
         .admin-wrap {
             min-height: 100vh;
-            padding: 100px 0 60px;
+            padding: 98px 0 70px;
             position: relative;
             z-index: 2;
         }
@@ -53,36 +53,163 @@
             border-radius: 20px;
             background: rgba(16, 20, 31, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .admin-stats-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
             margin-bottom: 20px;
         }
 
         .a-stat-box {
-            padding: 16px 18px;
+            padding: 15px 17px;
             border-radius: 16px;
             background: rgba(16, 20, 31, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .a-stat-box span {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             display: block;
         }
 
         .a-stat-box h3 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             color: #fff;
             margin-top: 4px;
         }
 
+        /* Admin Tabs */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 16px;
+            background: rgba(10, 14, 23, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 22px;
+        }
+
+        .a-tab-btn {
+            padding: 10px 16px;
+            border-radius: 11px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .a-tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(255, 42, 85, 0.22));
+            border-color: rgba(0, 255, 136, 0.45);
+            color: #ffffff;
+        }
+
+        .a-sec {
+            display: none;
+        }
+
+        .a-sec.active {
+            display: block;
+        }
+
+        .cms-panel {
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(16, 20, 31, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            margin-bottom: 20px;
+        }
+
+        .cms-input, .cms-select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .cms-label {
+            display: block;
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .cms-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .cms-grid-3 {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .cms-grid-2, .cms-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .subpart-edit-row {
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            margin-bottom: 12px;
+        }
+
+        .action-green-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #00e67a, #00b862);
+            color: #040806;
+            font-weight: 800;
+            font-size: 0.84rem;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .action-red-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255, 42, 85, 0.18);
+            border: 1px solid rgba(255, 42, 85, 0.45);
+            color: #ff859d;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Slips & Students Cards */
         .filter-toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -99,12 +226,12 @@
         }
 
         .f-pill {
-            padding: 8px 15px;
+            padding: 8px 14px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #cbd5e1;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -115,19 +242,9 @@
             color: var(--neon-green);
         }
 
-        .search-id-input {
-            padding: 9px 14px;
-            border-radius: 11px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
-            font-size: 0.85rem;
-            min-width: 240px;
-        }
-
         .slips-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
             gap: 18px;
         }
 
@@ -139,19 +256,12 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
-        }
-
-        .slip-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
+            gap: 12px;
         }
 
         .id-chip {
             font-family: var(--font-display);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
             padding: 4px 10px;
             border-radius: 999px;
@@ -163,31 +273,20 @@
         }
 
         .status-chip {
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 800;
             padding: 4px 10px;
             border-radius: 999px;
             text-transform: uppercase;
         }
 
-        .status-chip.pending {
-            background: rgba(250, 204, 21, 0.18);
-            color: #fde047;
-        }
-
-        .status-chip.approved {
-            background: rgba(0, 255, 136, 0.18);
-            color: var(--neon-green);
-        }
-
-        .status-chip.rejected {
-            background: rgba(255, 42, 85, 0.18);
-            color: #ff859d;
-        }
+        .status-chip.pending { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+        .status-chip.approved { background: rgba(0, 255, 136, 0.18); color: var(--neon-green); }
+        .status-chip.rejected { background: rgba(255, 42, 85, 0.18); color: #ff859d; }
 
         .slip-thumb-wrap {
             width: 100%;
-            height: 190px;
+            height: 185px;
             border-radius: 13px;
             background: #080c14;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -196,7 +295,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            position: relative;
         }
 
         .slip-thumb-wrap img {
@@ -206,7 +304,7 @@
         }
 
         .slip-meta-box {
-            font-size: 0.81rem;
+            font-size: 0.8rem;
             color: #cbd5e1;
             background: rgba(0, 0, 0, 0.3);
             padding: 11px 13px;
@@ -232,32 +330,13 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            transition: 0.2s;
         }
 
-        .a-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+        .a-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .a-btn.approve { background: linear-gradient(135deg, #00e67a, #00b862); color: #040806; }
+        .a-btn.reject { background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047; }
+        .a-btn.remove { background: rgba(255, 42, 85, 0.2); border: 1px solid rgba(255, 42, 85, 0.45); color: #ff859d; }
 
-        .a-btn.approve {
-            background: linear-gradient(135deg, #00e67a, #00b862);
-            color: #040806;
-        }
-
-        .a-btn.reject {
-            background: rgba(250, 204, 21, 0.18);
-            border: 1px solid rgba(250, 204, 21, 0.45);
-            color: #fde047;
-        }
-
-        .a-btn.remove {
-            background: rgba(255, 42, 85, 0.2);
-            border: 1px solid rgba(255, 42, 85, 0.45);
-            color: #ff859d;
-        }
-
-        /* Full Slip Zoom Modal */
         .zoom-modal {
             display: none;
             position: fixed;
@@ -269,25 +348,8 @@
             padding: 20px;
         }
 
-        .zoom-modal.open {
-            display: flex;
-        }
-
-        .zoom-modal img {
-            max-width: 95vw;
-            max-height: 88vh;
-            border-radius: 14px;
-            border: 2px solid var(--neon-green);
-        }
-
-        @media (max-width: 600px) {
-            .slips-grid {
-                grid-template-columns: 1fr;
-            }
-            .search-id-input {
-                width: 100%;
-            }
-        }
+        .zoom-modal.open { display: flex; }
+        .zoom-modal img { max-width: 95vw; max-height: 88vh; border-radius: 14px; border: 2px solid var(--neon-green); }
     </style>
 </head>
 <body class="dark-theme">
@@ -301,7 +363,7 @@
                 <img src="../assets/images/jd-logo.jpeg" alt="JD Logo" class="nav-logo">
                 <div class="brand-title">
                     <span class="jd-text">JD SMART</span>
-                    <span class="physics-text">ADMIN PANEL</span>
+                    <span class="physics-text">ADMIN CMS</span>
                 </div>
             </a>
 
@@ -326,29 +388,30 @@
                 <i class="fa-solid fa-shield-halved" style="font-size:2.4rem; color:var(--neon-green); margin-bottom:10px;"></i>
                 <h2 style="color:#fff; font-size:1.3rem;">JD Smart Physics Admin</h2>
                 <p style="color:var(--text-muted); font-size:0.83rem; margin-top:4px;">
-                    Payment Slips පරීක්ෂා කර Approve / Reject / Remove කිරීමට Admin Passcode එක ඇතුළත් කරන්න.
+                    Slips, Paid Videos, Free Videos, Tutes සහ Students පාලනය කිරීමට Passcode එක ඇතුළත් කරන්න.
                 </p>
                 <form id="adminUnlockForm">
                     <input type="password" id="adminPassInput" placeholder="Enter Admin Passcode" required>
-                    <button type="submit" class="glass-btn" style="width:100%; justify-content:center; background:linear-gradient(135deg,#00e67a,#00b862); color:#040806; font-weight:800;">
-                        <i class="fa-solid fa-unlock"></i> Unlock Admin Board
+                    <button type="submit" class="action-green-btn" style="width:100%;">
+                        <i class="fa-solid fa-unlock"></i> Unlock Admin Dashboard
                     </button>
                 </form>
             </div>
 
-            <!-- Admin Main Board -->
+            <!-- Main Admin Panel -->
             <div id="adminMainBoard" style="display:none;">
                 <div class="admin-top-bar">
                     <div>
-                        <h1 style="color:#fff; font-size:1.35rem; font-weight:800;">
-                            <i class="fa-solid fa-receipt neon-green-text"></i> Student Payment Slips & Unit Approvals
+                        <h1 style="color:#fff; font-size:1.3rem; font-weight:800;">
+                            <i class="fa-solid fa-sliders neon-green-text"></i> JD Smart Physics - Admin Control & Content Manager
                         </h1>
-                        <p style="color:var(--text-muted); font-size:0.83rem;">
-                            Approve කළ වහාම Student ගේ Account එකේ Units Unlock වී Total Paid Cost update වේ.
+                        <p style="color:var(--text-muted); font-size:0.82rem;">
+                            Approve/Reject කළ විට Student Inbox එකට auto message යන අතර, පාඩම්/වීඩියෝ/PDF වෙනස්කම් සජීවීව update වේ.
                         </p>
                     </div>
                 </div>
 
+                <!-- Overview Stats -->
                 <div class="admin-stats-row">
                     <div class="a-stat-box">
                         <span>Pending Slips</span>
@@ -359,8 +422,8 @@
                         <h3 id="countApproved" style="color:var(--neon-green);">0</h3>
                     </div>
                     <div class="a-stat-box">
-                        <span>Rejected Slips</span>
-                        <h3 id="countRejected" style="color:#ff859d;">0</h3>
+                        <span>Registered Students</span>
+                        <h3 id="countStudents" style="color:#38bdf8;">0</h3>
                     </div>
                     <div class="a-stat-box">
                         <span>Total Approved Revenue</span>
@@ -368,22 +431,172 @@
                     </div>
                 </div>
 
-                <div class="filter-toolbar">
-                    <div class="filter-pills">
-                        <button type="button" class="f-pill active" data-status="all">All Requests</button>
-                        <button type="button" class="f-pill" data-status="pending">Pending</button>
-                        <button type="button" class="f-pill" data-status="approved">Approved</button>
-                        <button type="button" class="f-pill" data-status="rejected">Rejected</button>
+                <!-- Admin Navigation Tabs -->
+                <div class="admin-tabs">
+                    <button type="button" class="a-tab-btn active" data-target="secAdminSlips">
+                        <i class="fa-solid fa-receipt"></i> Slips & Approvals
+                    </button>
+                    <button type="button" class="a-tab-btn" data-target="secAdminPaid">
+                        <i class="fa-solid fa-crown"></i> Paid Class & Video Lessons
+                    </button>
+                    <button type="button" class="a-tab-btn" data-target="secAdminFree">
+                        <i class="fa-solid fa-gift"></i> Free Class & Video Lessons
+                    </button>
+                    <button type="button" class="a-tab-btn" data-target="secAdminTutes">
+                        <i class="fa-solid fa-file-pdf"></i> Tute PDF & Past Papers
+                    </button>
+                    <button type="button" class="a-tab-btn" data-target="secAdminStudents">
+                        <i class="fa-solid fa-users"></i> Students & Quick Unlock
+                    </button>
+                </div>
+
+                <!-- ==========================================
+                     TAB 1: SLIPS & APPROVALS
+                ========================================== -->
+                <div class="a-sec active" id="secAdminSlips">
+                    <div class="filter-toolbar">
+                        <div class="filter-pills">
+                            <button type="button" class="f-pill active" data-status="all">All Requests</button>
+                            <button type="button" class="f-pill" data-status="pending">Pending</button>
+                            <button type="button" class="f-pill" data-status="approved">Approved</button>
+                            <button type="button" class="f-pill" data-status="rejected">Rejected</button>
+                        </div>
+
+                        <input type="text" id="searchStudentInput" class="cms-input" style="max-width:270px;" placeholder="Search Student ID (JD-...) or Name">
                     </div>
 
-                    <input type="text" id="searchStudentInput" class="search-id-input" placeholder="Search by Student ID (JD-...) or Name">
+                    <div class="slips-grid" id="adminSlipsGrid">
+                        <p style="color:var(--text-muted);">Loading payment slips...</p>
+                    </div>
                 </div>
 
-                <div class="slips-grid" id="adminSlipsGrid">
-                    <p style="color:var(--text-muted);">Loading payment slips...</p>
+                <!-- ==========================================
+                     TAB 2: PAID CLASS & VIDEO LESSONS MANAGER
+                ========================================== -->
+                <div class="a-sec" id="secAdminPaid">
+                    <div class="cms-panel">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                            <div>
+                                <h2 style="color:#fff; font-size:1.12rem;">Paid Class & Video Lessons (පාඩම් සහ අනු කොටස් පාලනය)</h2>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Unit එකක් තෝරා Thumbnail/Title වෙනස් කරන්න, අනු කොටස් (Sub-parts) අඩු වැඩි කර YouTube Video ID/Link දාන්න.</p>
+                            </div>
+                            <button type="button" class="action-green-btn" id="savePaidUnitsBtn">
+                                <i class="fa-solid fa-floppy-disk"></i> Save All Paid Units
+                            </button>
+                        </div>
+
+                        <div class="cms-grid-2" style="margin-bottom:16px;">
+                            <div>
+                                <label class="cms-label">Select Unit (පාඩම තෝරන්න)</label>
+                                <select id="paidUnitSelector" class="cms-select" style="background:#121724;"></select>
+                            </div>
+                            <div>
+                                <label class="cms-label">Unit Access Mode</label>
+                                <select id="paidUnitFreeAllSelect" class="cms-select" style="background:#121724;">
+                                    <option value="false">Paid Unit (Rs. 4,000 - Unlock Required)</option>
+                                    <option value="true">Free for All Students</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="cms-grid-2" style="margin-bottom:14px;">
+                            <div>
+                                <label class="cms-label">Unit Sinhala Title</label>
+                                <input type="text" id="paidUnitTitleSi" class="cms-input">
+                            </div>
+                            <div>
+                                <label class="cms-label">Unit English Title</label>
+                                <input type="text" id="paidUnitTitleEn" class="cms-input">
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:18px;">
+                            <label class="cms-label">Unit Cover Thumbnail (Image Path/URL හෝ Image Upload කරන්න)</label>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <input type="text" id="paidUnitThumbInput" class="cms-input" style="flex:1; min-width:220px;" placeholder="../assets/images/... or https://...">
+                                <label for="paidUnitThumbFile" class="glass-btn" style="cursor:pointer;">
+                                    <i class="fa-solid fa-image"></i> Upload Image
+                                </label>
+                                <input type="file" id="paidUnitThumbFile" accept="image/*" style="display:none;">
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3 style="color:#fff; font-size:0.98rem;">පාඩමේ අනු කොටස් (Sub-parts) — දැනට: <span id="subpartCountBadge" style="color:var(--neon-green);">0</span></h3>
+                            <button type="button" class="action-green-btn" id="addSubpartBtn" style="padding:8px 13px; font-size:0.8rem;">
+                                <i class="fa-solid fa-plus"></i> අනු කොටසක් එකතු කරන්න (+ Add Part)
+                            </button>
+                        </div>
+
+                        <div id="paidSubpartsEditorList"></div>
+                    </div>
                 </div>
+
+                <!-- ==========================================
+                     TAB 3: FREE CLASS & VIDEO LESSONS MANAGER
+                ========================================== -->
+                <div class="a-sec" id="secAdminFree">
+                    <div class="cms-panel">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                            <div>
+                                <h2 style="color:#fff; font-size:1.12rem;">Free Class & Video Lessons Manager</h2>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Free Videos add/edit/remove කර Thumbnail සහ YouTube link දාන්න.</p>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button type="button" class="glass-btn" id="addFreeVideoBtn">
+                                    <i class="fa-solid fa-plus"></i> Add Free Video
+                                </button>
+                                <button type="button" class="action-green-btn" id="saveFreeVideosBtn">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Free Videos
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="freeVideosEditorList"></div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 4: TUTE PDF & PAST PAPERS MANAGER
+                ========================================== -->
+                <div class="a-sec" id="secAdminTutes">
+                    <div class="cms-panel">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                            <div>
+                                <h2 style="color:#fff; font-size:1.12rem;">PDF Tutes & Past Papers Manager</h2>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">PDF Tutes / Past Papers cards add/edit/remove කර Google Drive / PDF / WhatsApp links දාන්න.</p>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button type="button" class="glass-btn" id="addTutePaperBtn">
+                                    <i class="fa-solid fa-plus"></i> Add Tute / Paper
+                                </button>
+                                <button type="button" class="action-green-btn" id="saveTutesPapersBtn">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Tutes & Papers
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="tutesPapersEditorList"></div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 5: STUDENTS & DIRECT UNLOCK
+                ========================================== -->
+                <div class="a-sec" id="secAdminStudents">
+                    <div class="cms-panel">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+                            <div>
+                                <h2 style="color:#fff; font-size:1.12rem;">Registered Students & Manual Access</h2>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Student ID එකෙන් සොයා direct unit unlock හෝ message යවන්න.</p>
+                            </div>
+                            <input type="text" id="searchRegStudentInput" class="cms-input" style="max-width:260px;" placeholder="Search Student ID or Name">
+                        </div>
+                        <div class="slips-grid" id="adminStudentsGrid"></div>
+                    </div>
+                </div>
+
             </div>
-
         </div>
     </main>
 
@@ -393,8 +606,8 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-        import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+        import { initializeApp } from "[https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js)";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "[https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js)";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBj51Myb0uuR3nwGsrGGtYn1um3XrCnQok",
@@ -406,25 +619,147 @@
             measurementId: "G-71LNL4QQ3P"
         };
 
-        // Admin Panel Passcode (ඔබට කැමති passcode එකකට වෙනස් කළ හැක)
         const ADMIN_PASSCODE = "JDSMARTADMIN2026";
-
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        // Default seed structures (matches dashboard.html)
+        const DEFAULT_FREE_VIDEOS = [
+            {
+                id: "free01",
+                tag: "FREE VIDEO • YOUTUBE",
+                titleSi: "A/L Physics Practicals - සම්පූර්ණ හැඳින්වීම",
+                descSi: "ප්‍රායෝගික පරීක්ෂණ වල වැදගත් කරුණු සහ ගණනය කිරීම් සරලව.",
+                thumbnail: "",
+                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+            },
+            {
+                id: "free02",
+                tag: "FREE MCQ REVIEW • YOUTUBE",
+                titleSi: "Past Paper MCQ Smart Shortcuts",
+                descSi: "බහුවරණ ප්‍රශ්න ඉක්මනින් හා නිවැරදිව විසඳන ක්‍රම.",
+                thumbnail: "",
+                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+            },
+            {
+                id: "free03",
+                tag: "FREE SEMINAR • YOUTUBE",
+                titleSi: "Free Live Seminar Recording",
+                descSi: "සම්මන්ත්‍රණයේ පටිගත කළ වීඩියෝ පාඩම YouTube හරහා නරඹන්න.",
+                thumbnail: "",
+                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+            }
+        ];
+
+        const DEFAULT_TUTES_PAPERS = [
+            {
+                id: "tute01",
+                tag: "PDF TUTES",
+                isRed: false,
+                titleSi: "සිද්ධාන්ත නිබන්ධන (Theory Tutes Pack)",
+                descSi: "පාඩම් 11ටම අදාළ සිද්ධාන්ත නිබන්ධන සහ අභ්‍යාස පොත් PDF ලෙස ලබාගන්න.",
+                btnText: "Tutes PDF ලබාගන්න",
+                linkUrl: "[https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes](https://wa.me/94775081599?text=Sir,%20please%20send%20me%20the%20Theory%20PDF%20Tutes)."
+            },
+            {
+                id: "tute02",
+                tag: "PAST & MODEL PAPERS",
+                isRed: true,
+                titleSi: "ඉලක්කගත ප්‍රශ්න පත්‍ර සහ පිළිතුරු (Marking Schemes)",
+                descSi: "සතිපතා Paper Class ප්‍රශ්න පත්‍ර සහ සම්පූර්ණ ලකුණු දීමේ පටිපාටි.",
+                btnText: "ප්‍රශ්න පත්‍ර ලබාගන්න",
+                linkUrl: "[https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Model%20Papers](https://wa.me/94775081599?text=Sir,%20please%20send%20latest%20Model%20Papers)."
+            }
+        ];
+
+        const DEFAULT_PAID_UNITS = [
+            { id: "unit01", num: "UNIT 01", si: "මිනුම්", en: "Measurement", thumbnail: "../assets/images/minum-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - මිනුම්`, titleEn: `Part ${String(i + 1).padStart(2, "0")} - Measurement`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            {
+                id: "unit02", num: "UNIT 02", si: "යාන්ත්‍ර විද්‍යාව", en: "Mechanics", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", freeAll: false,
+                subparts: [
+                    { partNo: 1, titleSi: "කොටස 01 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 01]", titleEn: "Part 01 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama01.jpg", youtubeId: "rAGEyrcaw1w" },
+                    { partNo: 2, titleSi: "කොටස 02 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 02]", titleEn: "Part 02 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama02.jpg", youtubeId: "eP05J1e1Abg" },
+                    { partNo: 3, titleSi: "කොටස 03 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 03]", titleEn: "Part 03 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama03.jpg", youtubeId: "9RTgncs-rgk" },
+                    { partNo: 4, titleSi: "කොටස 04 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 04]", titleEn: "Part 04 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama04.jpg", youtubeId: "KW60zAMJ6Nk" },
+                    { partNo: 5, titleSi: "කොටස 05 - යාන්ත්‍ර විද්‍යාව [නිව්ටන් නියම-Part 05]", titleEn: "Part 05 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/niwtan-niyama05.jpg", youtubeId: "teHJsotjbOk" },
+                    { partNo: 6, titleSi: "කොටස 06 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 06 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+                    { partNo: 7, titleSi: "කොටස 07 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 07 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+                    { partNo: 8, titleSi: "කොටස 08 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 08 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+                    { partNo: 9, titleSi: "කොටස 09 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 09 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" },
+                    { partNo: 10, titleSi: "කොටස 10 - යාන්ත්‍ර විද්‍යාව", titleEn: "Part 10 - Mechanics", duration: "1 hr 45 min", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", youtubeId: "" }
+                ]
+            },
+            { id: "unit03", num: "UNIT 03", si: "දෝලන හා තරංග", en: "Oscillations & Waves", thumbnail: "../assets/images/dolana-ha-tharanga-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - දෝලන හා තරංග`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit04", num: "UNIT 04", si: "තාප භෞතික විද්‍යාව", en: "Thermal Physics", thumbnail: "../assets/images/tha-bawthika-vidyawa-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - තාප භෞතික විද්‍යාව`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit05", num: "UNIT 05", si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර", en: "Gravitational Fields", thumbnail: "../assets/images/guruthwakarshana-ksheshthra-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit06", num: "UNIT 06", si: "ස්ථිති විද්‍යුත් ක්ෂේත්‍ර", en: "Electrostatic Fields", thumbnail: "../assets/images/sthithi-vidyuth-kshethra-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - ස්ථිති විද්‍යුත් ක්ෂේත්‍ර`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit07", num: "UNIT 07", si: "චුම්බක ක්ෂේත්‍ර", en: "Magnetic Fields", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - චුම්බක ක්ෂේත්‍ර`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit08", num: "UNIT 08", si: "ධාරා විද්‍යුතය", en: "Current Electricity", thumbnail: "../assets/images/dara-vidyuthaya.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - ධාරා විද්‍යුතය`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit09", num: "UNIT 09", si: "ඉලෙක්ට්‍රොනික විද්‍යාව", en: "Electronics", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - ඉලෙක්ට්‍රොනික විද්‍යාව`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit10", num: "UNIT 10", si: "පදාර්ථයේ යාන්ත්‍රික ගුණ", en: "Mechanical Properties of Matter", thumbnail: "../assets/images/yanthra-vidyawa-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - පදාර්ථයේ යාන්ත්‍රික ගුණ`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) },
+            { id: "unit11", num: "UNIT 11", si: "පදාර්ථය හා විකිරණය", en: "Matter & Radiation", thumbnail: "../assets/images/padarthaya-ha-vikiranaya-full-pack.png", freeAll: false, subparts: Array.from({ length: 10 }, (_, i) => ({ partNo: i + 1, titleSi: `කොටස ${String(i + 1).padStart(2, "0")} - පදාර්ථය හා විකිරණය`, titleEn: `Part ${String(i + 1).padStart(2, "0")}`, duration: "1 hr 45 min", thumbnail: "", youtubeId: "" })) }
+        ];
+
         let allSlips = [];
+        let allStudents = [];
+        let paidUnitsState = JSON.parse(JSON.stringify(DEFAULT_PAID_UNITS));
+        let freeVideosState = JSON.parse(JSON.stringify(DEFAULT_FREE_VIDEOS));
+        let tutesPapersState = JSON.parse(JSON.stringify(DEFAULT_TUTES_PAPERS));
+        let selectedPaidUnitIdx = 0;
         let currentFilter = "all";
         let searchTerm = "";
+        let studentSearchTerm = "";
 
         function formatRs(val) {
             return `Rs. ${Number(val || 0).toLocaleString("en-US")} /=`;
+        }
+
+        function compressImage(file, maxWidth = 700, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Send Inbox Message to Student
+        async function sendStudentInboxMessage(uid, type, title, body) {
+            if (!uid) return;
+            const nowStr = new Date().toLocaleString("en-GB", {
+                day: "2-digit", month: "short", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
+            });
+            await addDoc(collection(db, "student_inbox"), {
+                uid,
+                type,
+                title,
+                body,
+                read: false,
+                dateText: nowStr,
+                createdAtMs: Date.now(),
+                createdAt: serverTimestamp()
+            });
         }
 
         function unlockAdminUI() {
             document.getElementById("adminLockBox").style.display = "none";
             document.getElementById("adminMainBoard").style.display = "block";
             document.getElementById("adminLogoutBtn").style.display = "inline-flex";
-            startListeningSlips();
+            initRealtimeAdminData();
         }
 
         if (sessionStorage.getItem("jd_admin_unlocked") === "true") {
@@ -433,8 +768,7 @@
 
         document.getElementById("adminUnlockForm")?.addEventListener("submit", (e) => {
             e.preventDefault();
-            const val = document.getElementById("adminPassInput").value.trim();
-            if (val === ADMIN_PASSCODE) {
+            if (document.getElementById("adminPassInput").value.trim() === ADMIN_PASSCODE) {
                 sessionStorage.setItem("jd_admin_unlocked", "true");
                 unlockAdminUI();
             } else {
@@ -447,48 +781,77 @@
             window.location.reload();
         });
 
-        function startListeningSlips() {
-            const q = query(collection(db, "slip_requests"), orderBy("createdAt", "desc"));
-            onSnapshot(q, (snapshot) => {
-                allSlips = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.querySelectorAll(".a-tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".a-tab-btn").forEach((b) => b.classList.remove("active"));
+                document.querySelectorAll(".a-sec").forEach((s) => s.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById(btn.dataset.target)?.classList.add("active");
+            });
+        });
+
+        function initRealtimeAdminData() {
+            // 1. Slips listener
+            onSnapshot(collection(db, "slip_requests"), (snap) => {
+                allSlips = snap.docs
+                    .map((d) => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
                 updateStats();
                 renderSlipsGrid();
-            }, (err) => {
-                // Fallback without orderBy if index/field missing
-                onSnapshot(collection(db, "slip_requests"), (snap2) => {
-                    allSlips = snap2.docs.map((d) => ({ id: d.id, ...d.data() }));
-                    updateStats();
-                    renderSlipsGrid();
-                });
+            });
+
+            // 2. Students listener
+            onSnapshot(collection(db, "students"), (snap) => {
+                allStudents = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+                document.getElementById("countStudents").textContent = allStudents.length;
+                renderStudentsGrid();
+            });
+
+            // 3. CMS Content listener
+            onSnapshot(doc(db, "portal_content", "main"), (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (Array.isArray(data.paidUnits) && data.paidUnits.length > 0) {
+                        paidUnitsState = data.paidUnits;
+                    }
+                    if (Array.isArray(data.freeVideos)) {
+                        freeVideosState = data.freeVideos;
+                    }
+                    if (Array.isArray(data.tutesPapers)) {
+                        tutesPapersState = data.tutesPapers;
+                    }
+                }
+                initPaidUnitSelector();
+                renderFreeVideosEditor();
+                renderTutesPapersEditor();
             });
         }
 
         function updateStats() {
-            let pending = 0, approved = 0, rejected = 0, revenue = 0;
+            let pending = 0, approved = 0, revenue = 0;
             allSlips.forEach((s) => {
                 if (s.status === "approved") {
                     approved++;
                     revenue += Number(s.amount || 0);
-                } else if (s.status === "rejected") {
-                    rejected++;
-                } else {
+                } else if (s.status !== "rejected") {
                     pending++;
                 }
             });
-
             document.getElementById("countPending").textContent = pending;
             document.getElementById("countApproved").textContent = approved;
-            document.getElementById("countRejected").textContent = rejected;
             document.getElementById("totalApprovedRevenue").textContent = formatRs(revenue);
         }
 
+        // ============================================================
+        // 1. SLIPS APPROVAL / REJECTION / REMOVE + INBOX MESSAGE
+        // ============================================================
         function renderSlipsGrid() {
             const grid = document.getElementById("adminSlipsGrid");
             const filtered = allSlips.filter((s) => {
-                const matchStatus = currentFilter === "all" || (s.status || "pending") === currentFilter;
+                const st = s.status || "pending";
+                const matchStatus = currentFilter === "all" || st === currentFilter;
                 const hay = `${s.studentCode || ""} ${s.studentName || ""} ${s.studentPhone || ""}`.toLowerCase();
-                const matchSearch = !searchTerm || hay.includes(searchTerm);
-                return matchStatus && matchSearch;
+                return matchStatus && (!searchTerm || hay.includes(searchTerm));
             });
 
             if (filtered.length === 0) {
@@ -504,25 +867,21 @@
 
                 const imgHtml = s.slipImage
                     ? `<img src="${s.slipImage}" alt="Slip" onclick="window.openZoomSlip('${s.id}')">`
-                    : `<span style="color:var(--text-muted); font-size:0.8rem;"><i class="fa-solid fa-image-slash"></i> No Slip Image (${s.method || ""})</span>`;
+                    : `<span style="color:var(--text-muted); font-size:0.8rem;">No Slip Image (${s.method || ""})</span>`;
 
                 return `
                     <div class="slip-admin-card">
                         <div>
-                            <div class="slip-card-header">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                                 <div>
                                     <span class="id-chip">ID: ${s.studentCode || "N/A"}</span>
-                                    <h3 style="color:#fff; font-size:1.02rem;">${s.studentName || "Unknown Student"}</h3>
-                                    <div style="font-size:0.76rem; color:var(--text-muted);">
-                                        ${s.batch || ""} A/L • ${s.studentPhone || "No Phone"}
-                                    </div>
+                                    <h3 style="color:#fff; font-size:1rem;">${s.studentName || "Unknown Student"}</h3>
+                                    <div style="font-size:0.75rem; color:var(--text-muted);">${s.batch || ""} A/L • ${s.studentPhone || ""}</div>
                                 </div>
                                 <span class="status-chip ${st}">${st}</span>
                             </div>
 
-                            <div class="slip-thumb-wrap" style="margin:12px 0;">
-                                ${imgHtml}
-                            </div>
+                            <div class="slip-thumb-wrap" style="margin:11px 0;">${imgHtml}</div>
 
                             <div class="slip-meta-box">
                                 <div><strong>Amount:</strong> <span style="color:var(--neon-green); font-weight:800;">${formatRs(s.amount)}</span> ${s.promoCode ? `(${s.promoCode})` : ""}</div>
@@ -554,11 +913,10 @@
             document.getElementById("slipZoomModal").classList.add("open");
         };
 
-        // 1. APPROVE -> Student Account එකේ Units Unlock + Total Paid Cost Update
         window.approveSlipRequest = async function(slipId) {
             const item = allSlips.find((x) => x.id === slipId);
             if (!item || !item.uid) return;
-            if (!confirm(`Student ID: ${item.studentCode} (${item.studentName}) ගේ Slip එක Approve කර පාඩම් Unlock කරන්නද?`)) return;
+            if (!confirm(`Student ID: ${item.studentCode} (${item.studentName}) ගේ Slip එක Approve කරන්නද?`)) return;
 
             try {
                 const studentRef = doc(db, "students", item.uid);
@@ -580,17 +938,29 @@
                     reviewedAt: new Date().toISOString()
                 });
 
-                alert(`✓ Approved! ${item.studentCode} ගිණුම යාවත්කාලීන කරන ලදී.`);
+                const unitNames = item.isFullPack
+                    ? "All 11 Units (Full Pack)"
+                    : (item.unitLabels || newUnits).join(", ");
+
+                await sendStudentInboxMessage(
+                    item.uid,
+                    "approved",
+                    "Payment Slip Approved! (පාඩම් සක්‍රිය කරන ලදී)",
+                    `ඔබගේ ${formatRs(item.amount)} ගෙවීම් රිසිට්පත (ID: ${item.studentCode}) Admin විසින් අනුමත කරන ලදී. දැන් ඔබට [${unitNames}] පාඩම් නැරඹිය හැක.`
+                );
+
+                alert(`✓ Approved! ${item.studentCode} ගිණුම update කර Inbox පණිවිඩය යවන ලදී.`);
             } catch (err) {
                 alert("Approve error: " + err.message);
             }
         };
 
-        // 2. REJECT -> Request status rejected කිරීම (කලින් approve කර තිබුණා නම් units/amount revert කරයි)
         window.rejectSlipRequest = async function(slipId) {
             const item = allSlips.find((x) => x.id === slipId);
             if (!item) return;
-            if (!confirm(`Student ID: ${item.studentCode} ගේ Slip එක Reject කරන්නද?`)) return;
+
+            const reason = prompt(`Student ID: ${item.studentCode} ගේ Slip එක Reject කිරීමට හේතුව (විකල්පයි):`, "පැහැදිලි Bank Slip ඡායාරූපයක් නැවත upload කරන්න.");
+            if (reason === null) return;
 
             try {
                 if (item.status === "approved" && item.uid) {
@@ -611,18 +981,27 @@
 
                 await updateDoc(doc(db, "slip_requests", slipId), {
                     status: "rejected",
+                    rejectReason: reason,
                     reviewedAt: new Date().toISOString()
                 });
+
+                await sendStudentInboxMessage(
+                    item.uid,
+                    "rejected",
+                    "Payment Slip Rejected (රිසිට්පත ප්‍රතික්ෂේප විය)",
+                    `ඔබ upload කළ ${formatRs(item.amount)} රිසිට්පත (ID: ${item.studentCode}) ප්‍රතික්ෂේප වී ඇත. හේතුව: ${reason || "කරුණාකර නිවැරදි Slip එකක් නැවත upload කරන්න."}`
+                );
+
+                alert(`Rejected! ${item.studentCode} ගේ Inbox එකට දැනුම් දෙන ලදී.`);
             } catch (err) {
                 alert("Reject error: " + err.message);
             }
         };
 
-        // 3. REMOVE -> Slip Request එක ඉවත් කර (approve කර තිබුණා නම්) Student Account එකෙන්ද එම පාඩම් ඉවත් කිරීම
         window.removeSlipRequest = async function(slipId) {
             const item = allSlips.find((x) => x.id === slipId);
             if (!item) return;
-            if (!confirm(`Student ID: ${item.studentCode} ගේ මෙම වාර්තාව සම්පූර්ණයෙන්ම Remove කරන්නද? (Approve කර තිබුණා නම් අදාළ පාඩම්ද Lock වේ)`)) return;
+            if (!confirm(`Student ID: ${item.studentCode} ගේ මෙම Slip වාර්තාව සම්පූර්ණයෙන් Remove කරන්නද?`)) return;
 
             try {
                 if (item.status === "approved" && item.uid) {
@@ -640,7 +1019,6 @@
                         }, { merge: true });
                     }
                 }
-
                 await deleteDoc(doc(db, "slip_requests", slipId));
             } catch (err) {
                 alert("Remove error: " + err.message);
@@ -659,6 +1037,388 @@
         document.getElementById("searchStudentInput")?.addEventListener("input", (e) => {
             searchTerm = (e.target.value || "").trim().toLowerCase();
             renderSlipsGrid();
+        });
+
+        // ============================================================
+        // 2. PAID UNITS & SUB-PARTS CMS EDITOR
+        // ============================================================
+        function initPaidUnitSelector() {
+            const sel = document.getElementById("paidUnitSelector");
+            if (!sel) return;
+            sel.innerHTML = paidUnitsState.map((u, idx) =>
+                `<option value="${idx}" ${idx === selectedPaidUnitIdx ? "selected" : ""}>${u.num} - ${u.si} (${(u.subparts || []).length} Parts)</option>`
+            ).join("");
+            loadSelectedPaidUnitForm();
+        }
+
+        function loadSelectedPaidUnitForm() {
+            const u = paidUnitsState[selectedPaidUnitIdx];
+            if (!u) return;
+            document.getElementById("paidUnitFreeAllSelect").value = String(Boolean(u.freeAll));
+            document.getElementById("paidUnitTitleSi").value = u.si || "";
+            document.getElementById("paidUnitTitleEn").value = u.en || "";
+            document.getElementById("paidUnitThumbInput").value = u.thumbnail || "";
+            renderSubpartsEditor();
+        }
+
+        function syncCurrentPaidUnitFromInputs() {
+            const u = paidUnitsState[selectedPaidUnitIdx];
+            if (!u) return;
+            u.freeAll = document.getElementById("paidUnitFreeAllSelect").value === "true";
+            u.si = document.getElementById("paidUnitTitleSi").value.trim() || u.si;
+            u.en = document.getElementById("paidUnitTitleEn").value.trim() || u.en;
+            u.thumbnail = document.getElementById("paidUnitThumbInput").value.trim();
+        }
+
+        function renderSubpartsEditor() {
+            const u = paidUnitsState[selectedPaidUnitIdx];
+            const list = document.getElementById("paidSubpartsEditorList");
+            if (!u || !list) return;
+
+            u.subparts = u.subparts || [];
+            document.getElementById("subpartCountBadge").textContent = u.subparts.length;
+
+            list.innerHTML = u.subparts.map((sp, idx) => `
+                <div class="subpart-edit-row">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="color:var(--neon-green); font-size:0.86rem;">Part ${String(idx + 1).padStart(2, "0")}</strong>
+                        <button type="button" class="action-red-btn" onclick="window.removePaidSubpart(${idx})">
+                            <i class="fa-solid fa-trash"></i> Remove Part
+                        </button>
+                    </div>
+                    <div class="cms-grid-3" style="margin-bottom:8px;">
+                        <div>
+                            <label class="cms-label">Part Sinhala Title</label>
+                            <input type="text" class="cms-input" value="${(sp.titleSi || "").replace(/"/g, "&quot;")}" onchange="window.updatePaidSubpartField(${idx}, 'titleSi', this.value)">
+                        </div>
+                        <div>
+                            <label class="cms-label">Duration</label>
+                            <input type="text" class="cms-input" value="${(sp.duration || "").replace(/"/g, "&quot;")}" onchange="window.updatePaidSubpartField(${idx}, 'duration', this.value)">
+                        </div>
+                        <div>
+                            <label class="cms-label">YouTube Video ID or Link</label>
+                            <input type="text" class="cms-input" placeholder="e.g. KW60zAMJ6Nk" value="${(sp.youtubeId || "").replace(/"/g, "&quot;")}" onchange="window.updatePaidSubpartField(${idx}, 'youtubeId', this.value)">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="cms-label">Part Thumbnail (Path/URL or Upload)</label>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <input type="text" class="cms-input" style="flex:1; min-width:200px;" value="${(sp.thumbnail || "").replace(/"/g, "&quot;")}" onchange="window.updatePaidSubpartField(${idx}, 'thumbnail', this.value)">
+                            <label class="glass-btn" style="cursor:pointer; font-size:0.78rem;">
+                                <i class="fa-solid fa-upload"></i> Upload
+                                <input type="file" accept="image/*" style="display:none;" onchange="window.uploadSubpartThumbFile(${idx}, this)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("paidUnitSelector")?.addEventListener("change", (e) => {
+            syncCurrentPaidUnitFromInputs();
+            selectedPaidUnitIdx = Number(e.target.value || 0);
+            loadSelectedPaidUnitForm();
+        });
+
+        document.getElementById("paidUnitThumbFile")?.addEventListener("change", async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const dataUrl = await compressImage(file, 720, 0.72);
+            document.getElementById("paidUnitThumbInput").value = dataUrl;
+            syncCurrentPaidUnitFromInputs();
+        });
+
+        window.updatePaidSubpartField = function(partIdx, field, val) {
+            const u = paidUnitsState[selectedPaidUnitIdx];
+            if (!u?.subparts?.[partIdx]) return;
+            u.subparts[partIdx][field] = val.trim();
+        };
+
+        window.uploadSubpartThumbFile = async function(partIdx, inputEl) {
+            const file = inputEl.files?.[0];
+            if (!file) return;
+            const dataUrl = await compressImage(file, 640, 0.72);
+            paidUnitsState[selectedPaidUnitIdx].subparts[partIdx].thumbnail = dataUrl;
+            renderSubpartsEditor();
+        };
+
+        window.removePaidSubpart = function(partIdx) {
+            const u = paidUnitsState[selectedPaidUnitIdx];
+            if (!u) return;
+            u.subparts.splice(partIdx, 1);
+            u.subparts.forEach((p, i) => { p.partNo = i + 1; });
+            renderSubpartsEditor();
+        };
+
+        document.getElementById("addSubpartBtn")?.addEventListener("click", () => {
+            const u = paidUnitsState[selectedPaidUnitIdx];
+            if (!u) return;
+            const nextNo = (u.subparts?.length || 0) + 1;
+            u.subparts.push({
+                partNo: nextNo,
+                titleSi: `කොටස ${String(nextNo).padStart(2, "0")} - ${u.si}`,
+                titleEn: `Part ${String(nextNo).padStart(2, "0")} - ${u.en}`,
+                duration: "1 hr 45 min",
+                thumbnail: u.thumbnail || "",
+                youtubeId: ""
+            });
+            renderSubpartsEditor();
+        });
+
+        document.getElementById("savePaidUnitsBtn")?.addEventListener("click", async () => {
+            syncCurrentPaidUnitFromInputs();
+            try {
+                await setDoc(doc(db, "portal_content", "main"), {
+                    paidUnits: paidUnitsState,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                initPaidUnitSelector();
+                alert("✓ Paid Class & Video Lessons සාර්ථකව Save කර Student Dashboard එකට update කරන ලදී!");
+            } catch (err) {
+                alert("Save error: " + err.message);
+            }
+        });
+
+        // ============================================================
+        // 3. FREE VIDEOS CMS EDITOR
+        // ============================================================
+        function renderFreeVideosEditor() {
+            const list = document.getElementById("freeVideosEditorList");
+            if (!list) return;
+
+            list.innerHTML = freeVideosState.map((fv, idx) => `
+                <div class="subpart-edit-row">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="color:var(--neon-green);">Free Video #${idx + 1}</strong>
+                        <button type="button" class="action-red-btn" onclick="window.removeFreeVideo(${idx})">
+                            <i class="fa-solid fa-trash"></i> Remove
+                        </button>
+                    </div>
+                    <div class="cms-grid-2" style="margin-bottom:8px;">
+                        <div>
+                            <label class="cms-label">Tag Badge</label>
+                            <input type="text" class="cms-input" value="${(fv.tag || "").replace(/"/g, "&quot;")}" onchange="window.updateFreeVideoField(${idx}, 'tag', this.value)">
+                        </div>
+                        <div>
+                            <label class="cms-label">Video Title</label>
+                            <input type="text" class="cms-input" value="${(fv.titleSi || "").replace(/"/g, "&quot;")}" onchange="window.updateFreeVideoField(${idx}, 'titleSi', this.value)">
+                        </div>
+                    </div>
+                    <div style="margin-bottom:8px;">
+                        <label class="cms-label">Description</label>
+                        <input type="text" class="cms-input" value="${(fv.descSi || "").replace(/"/g, "&quot;")}" onchange="window.updateFreeVideoField(${idx}, 'descSi', this.value)">
+                    </div>
+                    <div class="cms-grid-2">
+                        <div>
+                            <label class="cms-label">YouTube URL</label>
+                            <input type="text" class="cms-input" value="${(fv.youtubeUrl || "").replace(/"/g, "&quot;")}" onchange="window.updateFreeVideoField(${idx}, 'youtubeUrl', this.value)">
+                        </div>
+                        <div>
+                            <label class="cms-label">Thumbnail Image (URL or Upload)</label>
+                            <div style="display:flex; gap:8px;">
+                                <input type="text" class="cms-input" value="${(fv.thumbnail || "").replace(/"/g, "&quot;")}" onchange="window.updateFreeVideoField(${idx}, 'thumbnail', this.value)">
+                                <label class="glass-btn" style="cursor:pointer; font-size:0.78rem;">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <input type="file" accept="image/*" style="display:none;" onchange="window.uploadFreeVideoThumb(${idx}, this)">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        window.updateFreeVideoField = function(idx, field, val) {
+            if (!freeVideosState[idx]) return;
+            freeVideosState[idx][field] = val.trim();
+        };
+
+        window.uploadFreeVideoThumb = async function(idx, inputEl) {
+            const file = inputEl.files?.[0];
+            if (!file) return;
+            freeVideosState[idx].thumbnail = await compressImage(file, 720, 0.72);
+            renderFreeVideosEditor();
+        };
+
+        window.removeFreeVideo = function(idx) {
+            freeVideosState.splice(idx, 1);
+            renderFreeVideosEditor();
+        };
+
+        document.getElementById("addFreeVideoBtn")?.addEventListener("click", () => {
+            freeVideosState.push({
+                id: "free_" + Date.now(),
+                tag: "FREE VIDEO • YOUTUBE",
+                titleSi: "New Free Physics Lesson",
+                descSi: "වීඩියෝ පාඩම පිළිබඳ කෙටි විස්තරය.",
+                thumbnail: "",
+                youtubeUrl: "[https://www.youtube.com](https://www.youtube.com)"
+            });
+            renderFreeVideosEditor();
+        });
+
+        document.getElementById("saveFreeVideosBtn")?.addEventListener("click", async () => {
+            try {
+                await setDoc(doc(db, "portal_content", "main"), {
+                    freeVideos: freeVideosState,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                alert("✓ Free Videos සාර්ථකව Save කර Student Dashboard එකට update කරන ලදී!");
+            } catch (err) {
+                alert("Save error: " + err.message);
+            }
+        });
+
+        // ============================================================
+        // 4. TUTE PDF & PAST PAPERS CMS EDITOR
+        // ============================================================
+        function renderTutesPapersEditor() {
+            const list = document.getElementById("tutesPapersEditorList");
+            if (!list) return;
+
+            list.innerHTML = tutesPapersState.map((tp, idx) => `
+                <div class="subpart-edit-row">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="color:var(--neon-green);">Tute / Paper Card #${idx + 1}</strong>
+                        <button type="button" class="action-red-btn" onclick="window.removeTutePaper(${idx})">
+                            <i class="fa-solid fa-trash"></i> Remove
+                        </button>
+                    </div>
+                    <div class="cms-grid-3" style="margin-bottom:8px;">
+                        <div>
+                            <label class="cms-label">Tag Label</label>
+                            <input type="text" class="cms-input" value="${(tp.tag || "").replace(/"/g, "&quot;")}" onchange="window.updateTutePaperField(${idx}, 'tag', this.value)">
+                        </div>
+                        <div>
+                            <label class="cms-label">Button Style</label>
+                            <select class="cms-select" style="background:#121724;" onchange="window.updateTutePaperField(${idx}, 'isRed', this.value === 'true')">
+                                <option value="false" ${!tp.isRed ? "selected" : ""}>Neon Green Button</option>
+                                <option value="true" ${tp.isRed ? "selected" : ""}>Neon Red Button</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="cms-label">Button Text</label>
+                            <input type="text" class="cms-input" value="${(tp.btnText || "").replace(/"/g, "&quot;")}" onchange="window.updateTutePaperField(${idx}, 'btnText', this.value)">
+                        </div>
+                    </div>
+                    <div class="cms-grid-2">
+                        <div>
+                            <label class="cms-label">Card Title</label>
+                            <input type="text" class="cms-input" value="${(tp.titleSi || "").replace(/"/g, "&quot;")}" onchange="window.updateTutePaperField(${idx}, 'titleSi', this.value)">
+                        </div>
+                        <div>
+                            <label class="cms-label">PDF / Google Drive / WhatsApp Link</label>
+                            <input type="text" class="cms-input" value="${(tp.linkUrl || "").replace(/"/g, "&quot;")}" onchange="window.updateTutePaperField(${idx}, 'linkUrl', this.value)">
+                        </div>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <label class="cms-label">Description</label>
+                        <input type="text" class="cms-input" value="${(tp.descSi || "").replace(/"/g, "&quot;")}" onchange="window.updateTutePaperField(${idx}, 'descSi', this.value)">
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        window.updateTutePaperField = function(idx, field, val) {
+            if (!tutesPapersState[idx]) return;
+            tutesPapersState[idx][field] = typeof val === "string" ? val.trim() : val;
+        };
+
+        window.removeTutePaper = function(idx) {
+            tutesPapersState.splice(idx, 1);
+            renderTutesPapersEditor();
+        };
+
+        document.getElementById("addTutePaperBtn")?.addEventListener("click", () => {
+            tutesPapersState.push({
+                id: "tute_" + Date.now(),
+                tag: "PDF TUTES",
+                isRed: false,
+                titleSi: "Unit PDF Tute / Model Paper",
+                descSi: "PDF නිබන්ධනය මෙතැනින් ලබාගන්න.",
+                btnText: "Download PDF",
+                linkUrl: "[https://drive.google.com](https://drive.google.com)"
+            });
+            renderTutesPapersEditor();
+        });
+
+        document.getElementById("saveTutesPapersBtn")?.addEventListener("click", async () => {
+            try {
+                await setDoc(doc(db, "portal_content", "main"), {
+                    tutesPapers: tutesPapersState,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                alert("✓ Tutes & Past Papers සාර්ථකව Save කර Student Dashboard එකට update කරන ලදී!");
+            } catch (err) {
+                alert("Save error: " + err.message);
+            }
+        });
+
+        // ============================================================
+        // 5. REGISTERED STUDENTS & DIRECT UNLOCK
+        // ============================================================
+        function renderStudentsGrid() {
+            const grid = document.getElementById("adminStudentsGrid");
+            if (!grid) return;
+
+            const filtered = allStudents.filter((st) => {
+                const hay = `${st.studentCode || ""} ${st.name || ""} ${st.phone || ""} ${st.batch || ""}`.toLowerCase();
+                return !studentSearchTerm || hay.includes(studentSearchTerm);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color:var(--text-muted);">Registered Students හමු නොවීය.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((st) => {
+                const enrolled = Array.isArray(st.enrolledUnits) ? st.enrolledUnits : [];
+                return `
+                    <div class="slip-admin-card">
+                        <div>
+                            <span class="id-chip">${st.studentCode || "JD-STUDENT"}</span>
+                            <h3 style="color:#fff; font-size:1rem;">${st.name || "Student"}</h3>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">
+                                ${st.batch || "2027"} A/L • ${st.phone || "No Phone"} • ${st.school || ""}
+                            </div>
+                            <div class="slip-meta-box">
+                                <div><strong>Active Units (${enrolled.length}):</strong> ${enrolled.length ? enrolled.join(", ") : "None"}</div>
+                                <div><strong>Total Paid:</strong> <span style="color:var(--neon-green);">${formatRs(st.totalPaidCost || 0)}</span></div>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="a-btn approve" style="flex:1;" onclick="window.directUnlockAllUnits('${st.uid}')">
+                                <i class="fa-solid fa-unlock"></i> Unlock All 11
+                            </button>
+                            <button type="button" class="a-btn reject" style="flex:1;" onclick="window.sendDirectMsgToStudent('${st.uid}', '${(st.name || "").replace(/'/g, "")}')">
+                                <i class="fa-solid fa-envelope"></i> Send Inbox Msg
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.directUnlockAllUnits = async function(uid) {
+            if (!confirm("මෙම ශිෂ්‍යයාට පාඩම් 11ම සෘජුවම Unlock කරන්නද?")) return;
+            await setDoc(doc(db, "students", uid), {
+                enrolledUnits: ["ALL"],
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+            await sendStudentInboxMessage(uid, "approved", "All 11 Units Unlocked!", "Admin විසින් ඔබගේ ගිණුමට පාඩම් 11ම සක්‍රිය කර ඇත.");
+            alert("✓ All 11 Units Unlocked!");
+        };
+
+        window.sendDirectMsgToStudent = async function(uid, name) {
+            const msg = prompt(`${name} ගේ Inbox එකට යැවිය යුතු පණිවිඩය ලියන්න:`);
+            if (!msg) return;
+            await sendStudentInboxMessage(uid, "approved", "Message from JD Smart Physics", msg);
+            alert("✓ Inbox Message Sent!");
+        };
+
+        document.getElementById("searchRegStudentInput")?.addEventListener("input", (e) => {
+            studentSearchTerm = (e.target.value || "").trim().toLowerCase();
+            renderStudentsGrid();
         });
     </script>
 </body>
