@@ -1,1 +1,665 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Slip Verification | JD SMART PHYSICS</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .admin-wrap {
+            min-height: 100vh;
+            padding: 100px 0 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .admin-lock-card {
+            max-width: 420px;
+            margin: 60px auto;
+            padding: 30px 26px;
+            border-radius: 22px;
+            background: rgba(16, 20, 31, 0.88);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .admin-lock-card input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 0.95rem;
+            margin: 14px 0;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .admin-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            border-radius: 20px;
+            background: rgba(16, 20, 31, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            margin-bottom: 20px;
+        }
+
+        .admin-stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .a-stat-box {
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: rgba(16, 20, 31, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .a-stat-box span {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .a-stat-box h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 4px;
+        }
+
+        .filter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .f-pill {
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .f-pill.active {
+            background: rgba(0, 255, 136, 0.18);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .search-id-input {
+            padding: 9px 14px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 0.85rem;
+            min-width: 240px;
+        }
+
+        .slips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 18px;
+        }
+
+        .slip-admin-card {
+            border-radius: 20px;
+            background: rgba(16, 20, 31, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .slip-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .id-chip {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 42, 85, 0.16);
+            border: 1px solid rgba(255, 42, 85, 0.45);
+            color: #ff859d;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .status-chip {
+            font-size: 0.73rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .status-chip.pending {
+            background: rgba(250, 204, 21, 0.18);
+            color: #fde047;
+        }
+
+        .status-chip.approved {
+            background: rgba(0, 255, 136, 0.18);
+            color: var(--neon-green);
+        }
+
+        .status-chip.rejected {
+            background: rgba(255, 42, 85, 0.18);
+            color: #ff859d;
+        }
+
+        .slip-thumb-wrap {
+            width: 100%;
+            height: 190px;
+            border-radius: 13px;
+            background: #080c14;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .slip-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slip-meta-box {
+            font-size: 0.81rem;
+            color: #cbd5e1;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 11px 13px;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+        .admin-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .a-btn {
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .a-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .a-btn.approve {
+            background: linear-gradient(135deg, #00e67a, #00b862);
+            color: #040806;
+        }
+
+        .a-btn.reject {
+            background: rgba(250, 204, 21, 0.18);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fde047;
+        }
+
+        .a-btn.remove {
+            background: rgba(255, 42, 85, 0.2);
+            border: 1px solid rgba(255, 42, 85, 0.45);
+            color: #ff859d;
+        }
+
+        /* Full Slip Zoom Modal */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .zoom-modal.open {
+            display: flex;
+        }
+
+        .zoom-modal img {
+            max-width: 95vw;
+            max-height: 88vh;
+            border-radius: 14px;
+            border: 2px solid var(--neon-green);
+        }
+
+        @media (max-width: 600px) {
+            .slips-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-id-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <div class="ambient-glow glow-red"></div>
+    <div class="ambient-glow glow-green"></div>
+
+    <header class="glass-navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="brand-box">
+                <img src="../assets/images/jd-logo.jpeg" alt="JD Logo" class="nav-logo">
+                <div class="brand-title">
+                    <span class="jd-text">JD SMART</span>
+                    <span class="physics-text">ADMIN PANEL</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <a href="dashboard.html" class="glass-btn">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span>Student Dashboard</span>
+                </a>
+                <button id="adminLogoutBtn" class="glass-btn" style="display:none; border-color:rgba(255,42,85,0.5); color:#ff859d;">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Lock Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-wrap">
+        <div class="container">
+
+            <!-- Admin Passcode Gate -->
+            <div class="admin-lock-card" id="adminLockBox">
+                <i class="fa-solid fa-shield-halved" style="font-size:2.4rem; color:var(--neon-green); margin-bottom:10px;"></i>
+                <h2 style="color:#fff; font-size:1.3rem;">JD Smart Physics Admin</h2>
+                <p style="color:var(--text-muted); font-size:0.83rem; margin-top:4px;">
+                    Payment Slips පරීක්ෂා කර Approve / Reject / Remove කිරීමට Admin Passcode එක ඇතුළත් කරන්න.
+                </p>
+                <form id="adminUnlockForm">
+                    <input type="password" id="adminPassInput" placeholder="Enter Admin Passcode" required>
+                    <button type="submit" class="glass-btn" style="width:100%; justify-content:center; background:linear-gradient(135deg,#00e67a,#00b862); color:#040806; font-weight:800;">
+                        <i class="fa-solid fa-unlock"></i> Unlock Admin Board
+                    </button>
+                </form>
+            </div>
+
+            <!-- Admin Main Board -->
+            <div id="adminMainBoard" style="display:none;">
+                <div class="admin-top-bar">
+                    <div>
+                        <h1 style="color:#fff; font-size:1.35rem; font-weight:800;">
+                            <i class="fa-solid fa-receipt neon-green-text"></i> Student Payment Slips & Unit Approvals
+                        </h1>
+                        <p style="color:var(--text-muted); font-size:0.83rem;">
+                            Approve කළ වහාම Student ගේ Account එකේ Units Unlock වී Total Paid Cost update වේ.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="admin-stats-row">
+                    <div class="a-stat-box">
+                        <span>Pending Slips</span>
+                        <h3 id="countPending" style="color:#fde047;">0</h3>
+                    </div>
+                    <div class="a-stat-box">
+                        <span>Approved Slips</span>
+                        <h3 id="countApproved" style="color:var(--neon-green);">0</h3>
+                    </div>
+                    <div class="a-stat-box">
+                        <span>Rejected Slips</span>
+                        <h3 id="countRejected" style="color:#ff859d;">0</h3>
+                    </div>
+                    <div class="a-stat-box">
+                        <span>Total Approved Revenue</span>
+                        <h3 id="totalApprovedRevenue" style="color:var(--neon-green);">Rs. 0 /=</h3>
+                    </div>
+                </div>
+
+                <div class="filter-toolbar">
+                    <div class="filter-pills">
+                        <button type="button" class="f-pill active" data-status="all">All Requests</button>
+                        <button type="button" class="f-pill" data-status="pending">Pending</button>
+                        <button type="button" class="f-pill" data-status="approved">Approved</button>
+                        <button type="button" class="f-pill" data-status="rejected">Rejected</button>
+                    </div>
+
+                    <input type="text" id="searchStudentInput" class="search-id-input" placeholder="Search by Student ID (JD-...) or Name">
+                </div>
+
+                <div class="slips-grid" id="adminSlipsGrid">
+                    <p style="color:var(--text-muted);">Loading payment slips...</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Full Slip Image Zoom Modal -->
+    <div class="zoom-modal" id="slipZoomModal" onclick="this.classList.remove('open')">
+        <img id="zoomedSlipImg" src="" alt="Full Slip Preview">
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBj51Myb0uuR3nwGsrGGtYn1um3XrCnQok",
+            authDomain: "jd-smart-physics.firebaseapp.com",
+            projectId: "jd-smart-physics",
+            storageBucket: "jd-smart-physics.firebasestorage.app",
+            messagingSenderId: "1028776723975",
+            appId: "1:1028776723975:web:a83ec3675bf2d8a51b8ca2",
+            measurementId: "G-71LNL4QQ3P"
+        };
+
+        // Admin Panel Passcode (ඔබට කැමති passcode එකකට වෙනස් කළ හැක)
+        const ADMIN_PASSCODE = "JDSMARTADMIN2026";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let allSlips = [];
+        let currentFilter = "all";
+        let searchTerm = "";
+
+        function formatRs(val) {
+            return `Rs. ${Number(val || 0).toLocaleString("en-US")} /=`;
+        }
+
+        function unlockAdminUI() {
+            document.getElementById("adminLockBox").style.display = "none";
+            document.getElementById("adminMainBoard").style.display = "block";
+            document.getElementById("adminLogoutBtn").style.display = "inline-flex";
+            startListeningSlips();
+        }
+
+        if (sessionStorage.getItem("jd_admin_unlocked") === "true") {
+            unlockAdminUI();
+        }
+
+        document.getElementById("adminUnlockForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = document.getElementById("adminPassInput").value.trim();
+            if (val === ADMIN_PASSCODE) {
+                sessionStorage.setItem("jd_admin_unlocked", "true");
+                unlockAdminUI();
+            } else {
+                alert("වැරදි Admin Passcode එකකි!");
+            }
+        });
+
+        document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
+            sessionStorage.removeItem("jd_admin_unlocked");
+            window.location.reload();
+        });
+
+        function startListeningSlips() {
+            const q = query(collection(db, "slip_requests"), orderBy("createdAt", "desc"));
+            onSnapshot(q, (snapshot) => {
+                allSlips = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+                updateStats();
+                renderSlipsGrid();
+            }, (err) => {
+                // Fallback without orderBy if index/field missing
+                onSnapshot(collection(db, "slip_requests"), (snap2) => {
+                    allSlips = snap2.docs.map((d) => ({ id: d.id, ...d.data() }));
+                    updateStats();
+                    renderSlipsGrid();
+                });
+            });
+        }
+
+        function updateStats() {
+            let pending = 0, approved = 0, rejected = 0, revenue = 0;
+            allSlips.forEach((s) => {
+                if (s.status === "approved") {
+                    approved++;
+                    revenue += Number(s.amount || 0);
+                } else if (s.status === "rejected") {
+                    rejected++;
+                } else {
+                    pending++;
+                }
+            });
+
+            document.getElementById("countPending").textContent = pending;
+            document.getElementById("countApproved").textContent = approved;
+            document.getElementById("countRejected").textContent = rejected;
+            document.getElementById("totalApprovedRevenue").textContent = formatRs(revenue);
+        }
+
+        function renderSlipsGrid() {
+            const grid = document.getElementById("adminSlipsGrid");
+            const filtered = allSlips.filter((s) => {
+                const matchStatus = currentFilter === "all" || (s.status || "pending") === currentFilter;
+                const hay = `${s.studentCode || ""} ${s.studentName || ""} ${s.studentPhone || ""}`.toLowerCase();
+                const matchSearch = !searchTerm || hay.includes(searchTerm);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color:var(--text-muted);">අදාළ Payment Slips හමු නොවීය.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((s) => {
+                const st = s.status || "pending";
+                const unitsText = s.isFullPack
+                    ? "All 11 Units (50% OFF Full Pack)"
+                    : (Array.isArray(s.unitLabels) && s.unitLabels.length ? s.unitLabels.join(", ") : (s.units || []).join(", "));
+
+                const imgHtml = s.slipImage
+                    ? `<img src="${s.slipImage}" alt="Slip" onclick="window.openZoomSlip('${s.id}')">`
+                    : `<span style="color:var(--text-muted); font-size:0.8rem;"><i class="fa-solid fa-image-slash"></i> No Slip Image (${s.method || ""})</span>`;
+
+                return `
+                    <div class="slip-admin-card">
+                        <div>
+                            <div class="slip-card-header">
+                                <div>
+                                    <span class="id-chip">ID: ${s.studentCode || "N/A"}</span>
+                                    <h3 style="color:#fff; font-size:1.02rem;">${s.studentName || "Unknown Student"}</h3>
+                                    <div style="font-size:0.76rem; color:var(--text-muted);">
+                                        ${s.batch || ""} A/L • ${s.studentPhone || "No Phone"}
+                                    </div>
+                                </div>
+                                <span class="status-chip ${st}">${st}</span>
+                            </div>
+
+                            <div class="slip-thumb-wrap" style="margin:12px 0;">
+                                ${imgHtml}
+                            </div>
+
+                            <div class="slip-meta-box">
+                                <div><strong>Amount:</strong> <span style="color:var(--neon-green); font-weight:800;">${formatRs(s.amount)}</span> ${s.promoCode ? `(${s.promoCode})` : ""}</div>
+                                <div><strong>Units:</strong> ${unitsText}</div>
+                                ${s.referenceNote ? `<div><strong>Ref Note:</strong> ${s.referenceNote}</div>` : ""}
+                            </div>
+                        </div>
+
+                        <div class="admin-btn-row">
+                            <button type="button" class="a-btn approve" ${st === "approved" ? "disabled" : ""} onclick="window.approveSlipRequest('${s.id}')">
+                                <i class="fa-solid fa-check"></i> Approve
+                            </button>
+                            <button type="button" class="a-btn reject" ${st === "rejected" ? "disabled" : ""} onclick="window.rejectSlipRequest('${s.id}')">
+                                <i class="fa-solid fa-xmark"></i> Reject
+                            </button>
+                            <button type="button" class="a-btn remove" onclick="window.removeSlipRequest('${s.id}')">
+                                <i class="fa-solid fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.openZoomSlip = function(slipId) {
+            const item = allSlips.find((x) => x.id === slipId);
+            if (!item?.slipImage) return;
+            document.getElementById("zoomedSlipImg").src = item.slipImage;
+            document.getElementById("slipZoomModal").classList.add("open");
+        };
+
+        // 1. APPROVE -> Student Account එකේ Units Unlock + Total Paid Cost Update
+        window.approveSlipRequest = async function(slipId) {
+            const item = allSlips.find((x) => x.id === slipId);
+            if (!item || !item.uid) return;
+            if (!confirm(`Student ID: ${item.studentCode} (${item.studentName}) ගේ Slip එක Approve කර පාඩම් Unlock කරන්නද?`)) return;
+
+            try {
+                const studentRef = doc(db, "students", item.uid);
+                const studentSnap = await getDoc(studentRef);
+                const existing = studentSnap.exists() ? studentSnap.data() : { enrolledUnits: [], totalPaidCost: 0 };
+
+                const newUnits = Array.isArray(item.units) ? item.units : [];
+                const mergedUnits = Array.from(new Set([...(existing.enrolledUnits || []), ...newUnits]));
+                const updatedPaid = Number(existing.totalPaidCost || 0) + Number(item.amount || 0);
+
+                await setDoc(studentRef, {
+                    enrolledUnits: mergedUnits,
+                    totalPaidCost: updatedPaid,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                await updateDoc(doc(db, "slip_requests", slipId), {
+                    status: "approved",
+                    reviewedAt: new Date().toISOString()
+                });
+
+                alert(`✓ Approved! ${item.studentCode} ගිණුම යාවත්කාලීන කරන ලදී.`);
+            } catch (err) {
+                alert("Approve error: " + err.message);
+            }
+        };
+
+        // 2. REJECT -> Request status rejected කිරීම (කලින් approve කර තිබුණා නම් units/amount revert කරයි)
+        window.rejectSlipRequest = async function(slipId) {
+            const item = allSlips.find((x) => x.id === slipId);
+            if (!item) return;
+            if (!confirm(`Student ID: ${item.studentCode} ගේ Slip එක Reject කරන්නද?`)) return;
+
+            try {
+                if (item.status === "approved" && item.uid) {
+                    const studentRef = doc(db, "students", item.uid);
+                    const studentSnap = await getDoc(studentRef);
+                    if (studentSnap.exists()) {
+                        const existing = studentSnap.data();
+                        const removeSet = new Set(item.units || []);
+                        const remainingUnits = (existing.enrolledUnits || []).filter((u) => !removeSet.has(u));
+                        const reducedPaid = Math.max(0, Number(existing.totalPaidCost || 0) - Number(item.amount || 0));
+                        await setDoc(studentRef, {
+                            enrolledUnits: remainingUnits,
+                            totalPaidCost: reducedPaid,
+                            updatedAt: new Date().toISOString()
+                        }, { merge: true });
+                    }
+                }
+
+                await updateDoc(doc(db, "slip_requests", slipId), {
+                    status: "rejected",
+                    reviewedAt: new Date().toISOString()
+                });
+            } catch (err) {
+                alert("Reject error: " + err.message);
+            }
+        };
+
+        // 3. REMOVE -> Slip Request එක ඉවත් කර (approve කර තිබුණා නම්) Student Account එකෙන්ද එම පාඩම් ඉවත් කිරීම
+        window.removeSlipRequest = async function(slipId) {
+            const item = allSlips.find((x) => x.id === slipId);
+            if (!item) return;
+            if (!confirm(`Student ID: ${item.studentCode} ගේ මෙම වාර්තාව සම්පූර්ණයෙන්ම Remove කරන්නද? (Approve කර තිබුණා නම් අදාළ පාඩම්ද Lock වේ)`)) return;
+
+            try {
+                if (item.status === "approved" && item.uid) {
+                    const studentRef = doc(db, "students", item.uid);
+                    const studentSnap = await getDoc(studentRef);
+                    if (studentSnap.exists()) {
+                        const existing = studentSnap.data();
+                        const removeSet = new Set(item.units || []);
+                        const remainingUnits = (existing.enrolledUnits || []).filter((u) => !removeSet.has(u));
+                        const reducedPaid = Math.max(0, Number(existing.totalPaidCost || 0) - Number(item.amount || 0));
+                        await setDoc(studentRef, {
+                            enrolledUnits: remainingUnits,
+                            totalPaidCost: reducedPaid,
+                            updatedAt: new Date().toISOString()
+                        }, { merge: true });
+                    }
+                }
+
+                await deleteDoc(doc(db, "slip_requests", slipId));
+            } catch (err) {
+                alert("Remove error: " + err.message);
+            }
+        };
+
+        document.querySelectorAll(".f-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".f-pill").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.dataset.status;
+                renderSlipsGrid();
+            });
+        });
+
+        document.getElementById("searchStudentInput")?.addEventListener("input", (e) => {
+            searchTerm = (e.target.value || "").trim().toLowerCase();
+            renderSlipsGrid();
+        });
+    </script>
+</body>
+</html>
